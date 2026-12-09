@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,13 +18,13 @@ T = TypeVar("T", bound="CosmosDbRepositoryRestoreOptions")
 
 @_attrs_define
 class CosmosDbRepositoryRestoreOptions:
-    r"""
+    """
     Attributes:
         service_account_id (UUID): Specifies the system ID assigned in the Veeam Backup for Microsoft Azure REST API to
             a service account whose permissions will be used to perform the restore operation.
         target_cosmos_db_account_id (str): Specifies the Microsoft Azure ID assigned to a Cosmos DB for PostgreSQL
             cluster or a Cosmos DB for MongoDB account to which the database will be restored.
-        database_account_id (None | str | Unset): \[Applies to Cosmos DB for PostgreSQL accounts only] Specifies the
+        database_account_id (None | str | Unset): \\[Applies to Cosmos DB for PostgreSQL accounts only] Specifies the
             system ID assigned in the Veeam Backup for Microsoft Azure REST API to a database account that will be used to
             access the restored database.
         reason (str | Unset): Specifies a reason for restoring the database.
@@ -73,7 +73,7 @@ class CosmosDbRepositoryRestoreOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mongo_db_restore_options import MongoDbRestoreOptions
 
         d = dict(src_dict)
@@ -88,7 +88,9 @@ class CosmosDbRepositoryRestoreOptions:
                 return data
             return cast(None | str | Unset, data)
 
-        database_account_id = _parse_database_account_id(d.pop("DatabaseAccountId", UNSET))
+        database_account_id = _parse_database_account_id(
+            d.pop("DatabaseAccountId", UNSET)
+        )
 
         reason = d.pop("Reason", UNSET)
 
@@ -97,7 +99,9 @@ class CosmosDbRepositoryRestoreOptions:
         if isinstance(_mongo_db_restore_options, Unset):
             mongo_db_restore_options = UNSET
         else:
-            mongo_db_restore_options = MongoDbRestoreOptions.from_dict(_mongo_db_restore_options)
+            mongo_db_restore_options = MongoDbRestoreOptions.from_dict(
+                _mongo_db_restore_options
+            )
 
         cosmos_db_repository_restore_options = cls(
             service_account_id=service_account_id,

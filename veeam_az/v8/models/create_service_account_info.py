@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -89,7 +89,7 @@ class CreateServiceAccountInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ad_group_settings import AdGroupSettings
         from ..models.azure_account_info import AzureAccountInfo
         from ..models.azure_authentication_result import AzureAuthenticationResult
@@ -98,7 +98,9 @@ class CreateServiceAccountInfo:
         d = dict(src_dict)
         service_account = AzureAccountInfo.from_dict(d.pop("serviceAccount"))
 
-        azure_authentication_result = AzureAuthenticationResult.from_dict(d.pop("azureAuthenticationResult"))
+        azure_authentication_result = AzureAuthenticationResult.from_dict(
+            d.pop("azureAuthenticationResult")
+        )
 
         _ad_group_settings = d.pop("adGroupSettings", UNSET)
         ad_group_settings: AdGroupSettings | Unset
@@ -143,7 +145,9 @@ class CreateServiceAccountInfo:
         if isinstance(_management_group_settings, Unset):
             management_group_settings = UNSET
         else:
-            management_group_settings = ManagementGroupSettings.from_dict(_management_group_settings)
+            management_group_settings = ManagementGroupSettings.from_dict(
+                _management_group_settings
+            )
 
         create_service_account_info = cls(
             service_account=service_account,

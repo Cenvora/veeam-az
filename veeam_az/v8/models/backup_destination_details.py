@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -55,7 +55,7 @@ class BackupDestinationDetails:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_destinations(data: object) -> list[BackupDestination] | None | Unset:
@@ -69,7 +69,9 @@ class BackupDestinationDetails:
                 destinations_type_0 = []
                 _destinations_type_0 = data
                 for destinations_type_0_item_data in _destinations_type_0:
-                    destinations_type_0_item = BackupDestination(destinations_type_0_item_data)
+                    destinations_type_0_item = BackupDestination(
+                        destinations_type_0_item_data
+                    )
 
                     destinations_type_0.append(destinations_type_0_item)
 

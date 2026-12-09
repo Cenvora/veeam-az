@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.daily_file_share_schedule import DailyFileShareSchedule
-    from ..models.file_share_policy_backup_items_from_client import FileSharePolicyBackupItemsFromClient
-    from ..models.file_share_policy_excluded_items_from_client import FileSharePolicyExcludedItemsFromClient
+    from ..models.file_share_policy_backup_items_from_client import (
+        FileSharePolicyBackupItemsFromClient,
+    )
+    from ..models.file_share_policy_excluded_items_from_client import (
+        FileSharePolicyExcludedItemsFromClient,
+    )
     from ..models.monthly_file_share_schedule import MonthlyFileShareSchedule
     from ..models.policy_notification_settings import PolicyNotificationSettings
     from ..models.policy_region_from_client import PolicyRegionFromClient
@@ -25,7 +29,7 @@ T = TypeVar("T", bound="NewFileSharePolicyFromClient")
 
 @_attrs_define
 class NewFileSharePolicyFromClient:
-    r"""
+    """
     Attributes:
         tenant_id (str): Specifies a Microsoft Azure ID assigned to a tenant with which the service account used to
             protect Azure resources is associated.
@@ -36,7 +40,7 @@ class NewFileSharePolicyFromClient:
         is_enabled (bool | None): Defines whether the policy is enabled.
         backup_type (BackupTypeNullable): Defines whether you want to include to the backup scope all resources residing
             in the specified Azure regions and to which the specified service account has access.
-        selected_items (FileSharePolicyBackupItemsFromClient | Unset): \[Applies if the *SelectedItems* value is
+        selected_items (FileSharePolicyBackupItemsFromClient | Unset): \\[Applies if the *SelectedItems* value is
             specified for the `backupType` parameter] Specifies information on Azure resources to protect by the backup
             policy.
         excluded_items (FileSharePolicyExcludedItemsFromClient | Unset): Specifies Azure file shares to exclude from the
@@ -158,10 +162,14 @@ class NewFileSharePolicyFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.daily_file_share_schedule import DailyFileShareSchedule
-        from ..models.file_share_policy_backup_items_from_client import FileSharePolicyBackupItemsFromClient
-        from ..models.file_share_policy_excluded_items_from_client import FileSharePolicyExcludedItemsFromClient
+        from ..models.file_share_policy_backup_items_from_client import (
+            FileSharePolicyBackupItemsFromClient,
+        )
+        from ..models.file_share_policy_excluded_items_from_client import (
+            FileSharePolicyExcludedItemsFromClient,
+        )
         from ..models.monthly_file_share_schedule import MonthlyFileShareSchedule
         from ..models.policy_notification_settings import PolicyNotificationSettings
         from ..models.policy_region_from_client import PolicyRegionFromClient
@@ -196,14 +204,18 @@ class NewFileSharePolicyFromClient:
         if isinstance(_selected_items, Unset):
             selected_items = UNSET
         else:
-            selected_items = FileSharePolicyBackupItemsFromClient.from_dict(_selected_items)
+            selected_items = FileSharePolicyBackupItemsFromClient.from_dict(
+                _selected_items
+            )
 
         _excluded_items = d.pop("excludedItems", UNSET)
         excluded_items: FileSharePolicyExcludedItemsFromClient | Unset
         if isinstance(_excluded_items, Unset):
             excluded_items = UNSET
         else:
-            excluded_items = FileSharePolicyExcludedItemsFromClient.from_dict(_excluded_items)
+            excluded_items = FileSharePolicyExcludedItemsFromClient.from_dict(
+                _excluded_items
+            )
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
@@ -226,7 +238,9 @@ class NewFileSharePolicyFromClient:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
         def _parse_enable_indexing(data: object) -> bool | None | Unset:
             if data is None:

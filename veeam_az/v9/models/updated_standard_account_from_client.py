@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -9,7 +9,9 @@ from ..models.standard_account_kind import StandardAccountKind
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.standard_account_sql_options_from_client import StandardAccountSqlOptionsFromClient
+    from ..models.standard_account_sql_options_from_client import (
+        StandardAccountSqlOptionsFromClient,
+    )
 
 
 T = TypeVar("T", bound="UpdatedStandardAccountFromClient")
@@ -86,8 +88,10 @@ class UpdatedStandardAccountFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.standard_account_sql_options_from_client import StandardAccountSqlOptionsFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.standard_account_sql_options_from_client import (
+            StandardAccountSqlOptionsFromClient,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -131,7 +135,9 @@ class UpdatedStandardAccountFromClient:
         if isinstance(_sql_options_from_client, Unset):
             sql_options_from_client = UNSET
         else:
-            sql_options_from_client = StandardAccountSqlOptionsFromClient.from_dict(_sql_options_from_client)
+            sql_options_from_client = StandardAccountSqlOptionsFromClient.from_dict(
+                _sql_options_from_client
+            )
 
         updated_standard_account_from_client = cls(
             name=name,

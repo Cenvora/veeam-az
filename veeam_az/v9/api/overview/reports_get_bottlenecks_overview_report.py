@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -23,8 +23,14 @@ def _get_kwargs() -> dict[str, Any]:
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> BottlenecksOverviewReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    BottlenecksOverviewReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = BottlenecksOverviewReport.from_dict(response.json())
 
@@ -52,8 +58,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[BottlenecksOverviewReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    BottlenecksOverviewReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,7 +76,12 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-) -> Response[BottlenecksOverviewReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    BottlenecksOverviewReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Bottlenecks Report
 
      The HTTP GET request to the `/overview/bottlenecks` endpoint retrieves information on possible
@@ -73,7 +89,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[BottlenecksOverviewReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -91,7 +107,13 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-) -> BottlenecksOverviewReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    BottlenecksOverviewReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Bottlenecks Report
 
      The HTTP GET request to the `/overview/bottlenecks` endpoint retrieves information on possible
@@ -99,7 +121,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         BottlenecksOverviewReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -113,7 +135,12 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-) -> Response[BottlenecksOverviewReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    BottlenecksOverviewReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Bottlenecks Report
 
      The HTTP GET request to the `/overview/bottlenecks` endpoint retrieves information on possible
@@ -121,7 +148,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[BottlenecksOverviewReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -137,7 +164,13 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-) -> BottlenecksOverviewReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    BottlenecksOverviewReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Bottlenecks Report
 
      The HTTP GET request to the `/overview/bottlenecks` endpoint retrieves information on possible
@@ -145,7 +178,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         BottlenecksOverviewReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

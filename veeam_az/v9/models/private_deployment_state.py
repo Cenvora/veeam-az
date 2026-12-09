@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -15,7 +15,7 @@ T = TypeVar("T", bound="PrivateDeploymentState")
 
 @_attrs_define
 class PrivateDeploymentState:
-    r"""Specifies the backup appliance deployment settings.
+    """Specifies the backup appliance deployment settings.
 
     Attributes:
         message_service (MessageService | Unset): Specifies the messaging service that will be used to transfer data.
@@ -38,7 +38,7 @@ class PrivateDeploymentState:
             more information, see the <a
             href="https://helpcenter.veeam.com/docs/vbr/userguide/azure_app_private_network.html?ver=13">Veeam Backup for
             Microsoft Azure User Guide.</a>
-        private_dns_zone_resource_group_id (None | str | Unset): \[Applies only if you have selected the
+        private_dns_zone_resource_group_id (None | str | Unset): \\[Applies only if you have selected the
             *ManageARecords* value for the `privateDnsZoneSetting` parameter] Specifies the Microsoft Azure ID assigned to
             the resource group to which the private DNS zones that will be used for private network deployment belong or in
             which these DNS zones will be created.
@@ -50,7 +50,7 @@ class PrivateDeploymentState:
             existing network configuration of the Veeam storage accounts. </li></ul>
         is_updating (bool | Unset): Defines whether any of the backup appliance deployment settings is currently being
             updated.
-        error (None | str | Unset): \[Applies only if the private network deployment functionality configuration
+        error (None | str | Unset): \\[Applies only if the private network deployment functionality configuration
             completes with an error] Information on the error.
     """
 
@@ -104,7 +104,9 @@ class PrivateDeploymentState:
         if private_dns_zone_setting is not UNSET:
             field_dict["privateDnsZoneSetting"] = private_dns_zone_setting
         if private_dns_zone_resource_group_id is not UNSET:
-            field_dict["privateDnsZoneResourceGroupId"] = private_dns_zone_resource_group_id
+            field_dict["privateDnsZoneResourceGroupId"] = (
+                private_dns_zone_resource_group_id
+            )
         if auto_create_service_endpoints is not UNSET:
             field_dict["autoCreateServiceEndpoints"] = auto_create_service_endpoints
         if storage_account_public_access is not UNSET:
@@ -117,7 +119,7 @@ class PrivateDeploymentState:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _message_service = d.pop("messageService", UNSET)
         message_service: MessageService | Unset
@@ -135,7 +137,9 @@ class PrivateDeploymentState:
         else:
             private_dns_zone_setting = PrivateDnsSetting(_private_dns_zone_setting)
 
-        def _parse_private_dns_zone_resource_group_id(data: object) -> None | str | Unset:
+        def _parse_private_dns_zone_resource_group_id(
+            data: object,
+        ) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -153,7 +157,9 @@ class PrivateDeploymentState:
         if isinstance(_storage_account_public_access, Unset):
             storage_account_public_access = UNSET
         else:
-            storage_account_public_access = StorageAccountPublicAccess(_storage_account_public_access)
+            storage_account_public_access = StorageAccountPublicAccess(
+                _storage_account_public_access
+            )
 
         is_updating = d.pop("isUpdating", UNSET)
 

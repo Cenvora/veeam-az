@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StandardAccountSort(str, Enum):
+class StandardAccountSort(StrEnum):
     DESCRIPTIONASC = "DescriptionAsc"
     DESCRIPTIONDESC = "DescriptionDesc"
     NAMEASC = "NameAsc"

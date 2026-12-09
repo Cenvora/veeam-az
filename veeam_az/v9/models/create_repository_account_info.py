@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -47,7 +47,7 @@ class CreateRepositoryAccountInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_account_info import AzureAccountInfo
         from ..models.azure_authentication_result import AzureAuthenticationResult
 
@@ -64,7 +64,9 @@ class CreateRepositoryAccountInfo:
         if isinstance(_azure_authentication_result, Unset):
             azure_authentication_result = UNSET
         else:
-            azure_authentication_result = AzureAuthenticationResult.from_dict(_azure_authentication_result)
+            azure_authentication_result = AzureAuthenticationResult.from_dict(
+                _azure_authentication_result
+            )
 
         create_repository_account_info = cls(
             repository_account=repository_account,

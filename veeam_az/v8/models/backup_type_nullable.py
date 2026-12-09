@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupTypeNullable(str, Enum):
+class BackupTypeNullable(StrEnum):
     ALLSUBSCRIPTIONS = "AllSubscriptions"
     SELECTEDITEMS = "SelectedItems"
     UNKNOWN = "Unknown"

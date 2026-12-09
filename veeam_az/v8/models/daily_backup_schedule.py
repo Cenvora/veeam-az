@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -63,7 +63,7 @@ class DailyBackupSchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.repository_retention_settings import RepositoryRetentionSettings
 
         d = dict(src_dict)
@@ -99,7 +99,9 @@ class DailyBackupSchedule:
                 return data
             return cast(None | str | Unset, data)
 
-        target_repository_id = _parse_target_repository_id(d.pop("targetRepositoryId", UNSET))
+        target_repository_id = _parse_target_repository_id(
+            d.pop("targetRepositoryId", UNSET)
+        )
 
         daily_backup_schedule = cls(
             hours=hours,

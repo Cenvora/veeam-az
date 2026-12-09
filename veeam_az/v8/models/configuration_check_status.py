@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ConfigurationCheckStatus(str, Enum):
+class ConfigurationCheckStatus(StrEnum):
     CANCELLED = "Cancelled"
     CANCELLING = "Cancelling"
     FAILED = "Failed"

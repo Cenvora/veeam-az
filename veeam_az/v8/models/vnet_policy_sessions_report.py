@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.job_session_type import JobSessionType
 from ..models.job_status import JobStatus
@@ -105,7 +104,7 @@ class VnetPolicySessionsReport:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_session_id(data: object) -> None | str | Unset:
@@ -138,9 +137,13 @@ class VnetPolicySessionsReport:
                 return data
             return cast(None | str | Unset, data)
 
-        localized_session_type = _parse_localized_session_type(d.pop("localizedSessionType", UNSET))
+        localized_session_type = _parse_localized_session_type(
+            d.pop("localizedSessionType", UNSET)
+        )
 
-        def _parse_execution_start_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_execution_start_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -148,16 +151,20 @@ class VnetPolicySessionsReport:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                execution_start_time_type_0 = isoparse(data)
+                execution_start_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return execution_start_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        execution_start_time = _parse_execution_start_time(d.pop("executionStartTime", UNSET))
+        execution_start_time = _parse_execution_start_time(
+            d.pop("executionStartTime", UNSET)
+        )
 
-        def _parse_execution_stop_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_execution_stop_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -165,14 +172,16 @@ class VnetPolicySessionsReport:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                execution_stop_time_type_0 = isoparse(data)
+                execution_stop_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return execution_stop_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        execution_stop_time = _parse_execution_stop_time(d.pop("executionStopTime", UNSET))
+        execution_stop_time = _parse_execution_stop_time(
+            d.pop("executionStopTime", UNSET)
+        )
 
         def _parse_execution_duration(data: object) -> None | str | Unset:
             if data is None:
@@ -181,7 +190,9 @@ class VnetPolicySessionsReport:
                 return data
             return cast(None | str | Unset, data)
 
-        execution_duration = _parse_execution_duration(d.pop("executionDuration", UNSET))
+        execution_duration = _parse_execution_duration(
+            d.pop("executionDuration", UNSET)
+        )
 
         changes = d.pop("changes", UNSET)
 

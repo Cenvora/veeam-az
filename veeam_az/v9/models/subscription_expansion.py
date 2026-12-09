@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionExpansion(str, Enum):
+class SubscriptionExpansion(StrEnum):
     ALL = "All"
     EXPIRINGAZUREACCOUNT = "ExpiringAzureAccount"
     NONE = "None"

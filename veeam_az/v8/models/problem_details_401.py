@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.problem_details_401_extensions_type_0 import ProblemDetails401ExtensionsType0
+    from ..models.problem_details_401_extensions_type_0 import (
+        ProblemDetails401ExtensionsType0,
+    )
 
 
 T = TypeVar("T", bound="ProblemDetails401")
@@ -32,7 +34,9 @@ class ProblemDetails401:
     type_: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.problem_details_401_extensions_type_0 import ProblemDetails401ExtensionsType0
+        from ..models.problem_details_401_extensions_type_0 import (
+            ProblemDetails401ExtensionsType0,
+        )
 
         extensions: dict[str, Any] | None | Unset
         if isinstance(self.extensions, Unset):
@@ -79,12 +83,16 @@ class ProblemDetails401:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.problem_details_401_extensions_type_0 import ProblemDetails401ExtensionsType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.problem_details_401_extensions_type_0 import (
+            ProblemDetails401ExtensionsType0,
+        )
 
         d = dict(src_dict)
 
-        def _parse_extensions(data: object) -> None | ProblemDetails401ExtensionsType0 | Unset:
+        def _parse_extensions(
+            data: object,
+        ) -> None | ProblemDetails401ExtensionsType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

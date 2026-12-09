@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StorageAccountPublicAccess(str, Enum):
+class StorageAccountPublicAccess(StrEnum):
     DISABLED = "Disabled"
     DONOTMODIFY = "DoNotModify"
     ENABLED = "Enabled"

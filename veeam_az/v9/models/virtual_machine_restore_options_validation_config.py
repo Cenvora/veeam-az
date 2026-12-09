@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -55,12 +55,16 @@ class VirtualMachineRestoreOptionsValidationConfig:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.virtual_machine_restore_options import VirtualMachineRestoreOptions
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.virtual_machine_restore_options import (
+            VirtualMachineRestoreOptions,
+        )
 
         d = dict(src_dict)
 
-        def _parse_validation_steps(data: object) -> list[VirtualMachineValidationSteps] | None | Unset:
+        def _parse_validation_steps(
+            data: object,
+        ) -> list[VirtualMachineValidationSteps] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -71,7 +75,9 @@ class VirtualMachineRestoreOptionsValidationConfig:
                 validation_steps_type_0 = []
                 _validation_steps_type_0 = data
                 for validation_steps_type_0_item_data in _validation_steps_type_0:
-                    validation_steps_type_0_item = VirtualMachineValidationSteps(validation_steps_type_0_item_data)
+                    validation_steps_type_0_item = VirtualMachineValidationSteps(
+                        validation_steps_type_0_item_data
+                    )
 
                     validation_steps_type_0.append(validation_steps_type_0_item)
 

@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -30,8 +30,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AsyncOperationOfObject | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    AsyncOperationOfObject
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     if response.status_code == 200:
         response_200 = AsyncOperationOfObject.from_dict(response.json())
 
@@ -64,8 +71,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AsyncOperationOfObject | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    AsyncOperationOfObject
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -78,7 +91,13 @@ def sync_detailed(
     operation_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[AsyncOperationOfObject | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+) -> Response[
+    AsyncOperationOfObject
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     """Asynchronous Operations
 
      The HTTP GET request to the `/operations/{operationId}` endpoint retrieves information on a specific
@@ -89,7 +108,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfObject | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -110,7 +129,14 @@ def sync(
     operation_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> AsyncOperationOfObject | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    AsyncOperationOfObject
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Asynchronous Operations
 
      The HTTP GET request to the `/operations/{operationId}` endpoint retrieves information on a specific
@@ -121,7 +147,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfObject | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -137,7 +163,13 @@ async def asyncio_detailed(
     operation_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[AsyncOperationOfObject | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+) -> Response[
+    AsyncOperationOfObject
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     """Asynchronous Operations
 
      The HTTP GET request to the `/operations/{operationId}` endpoint retrieves information on a specific
@@ -148,7 +180,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfObject | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -167,7 +199,14 @@ async def asyncio(
     operation_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> AsyncOperationOfObject | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    AsyncOperationOfObject
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Asynchronous Operations
 
      The HTTP GET request to the `/operations/{operationId}` endpoint retrieves information on a specific
@@ -178,7 +217,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfObject | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

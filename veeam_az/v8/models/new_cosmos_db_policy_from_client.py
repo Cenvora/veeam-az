@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,9 +12,15 @@ from ..models.policy_cosmos_db_backup_workload import PolicyCosmosDbBackupWorklo
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cosmos_db_policy_backup_items_from_client import CosmosDbPolicyBackupItemsFromClient
-    from ..models.cosmos_db_policy_excluded_items_from_client import CosmosDbPolicyExcludedItemsFromClient
-    from ..models.cosmos_db_processing_credentials_type_0 import CosmosDbProcessingCredentialsType0
+    from ..models.cosmos_db_policy_backup_items_from_client import (
+        CosmosDbPolicyBackupItemsFromClient,
+    )
+    from ..models.cosmos_db_policy_excluded_items_from_client import (
+        CosmosDbPolicyExcludedItemsFromClient,
+    )
+    from ..models.cosmos_db_processing_credentials_type_0 import (
+        CosmosDbProcessingCredentialsType0,
+    )
     from ..models.daily_cosmos_db_schedule import DailyCosmosDbSchedule
     from ..models.health_check_schedule import HealthCheckSchedule
     from ..models.monthly_cosmos_db_schedule import MonthlyCosmosDbSchedule
@@ -30,7 +36,7 @@ T = TypeVar("T", bound="NewCosmosDbPolicyFromClient")
 
 @_attrs_define
 class NewCosmosDbPolicyFromClient:
-    r"""
+    """
     Attributes:
         tenant_id (str): Specifies a Microsoft Azure ID assigned to a tenant with which the service account used to
             protect Azure resources is associated.
@@ -62,7 +68,7 @@ class NewCosmosDbPolicyFromClient:
         monthly_schedule (MonthlyCosmosDbSchedule | Unset): /[Applies only to backup policies that have the *Backup to
             repository* option enabled] Specifies monthly schedule settings for the backup policy.
         yearly_schedule (YearlySchedule | Unset): Specifies the yearly schedule settings for the backup policy.
-        health_check_schedule (HealthCheckSchedule | Unset): \[Applies if backup creation is enabled for the backup
+        health_check_schedule (HealthCheckSchedule | Unset): \\[Applies if backup creation is enabled for the backup
             policy] Specifies the health check schedule settings.
         default_backup_account_id (None | str | Unset): /[Applies only to backup policies that have the *Backup to
             repository* option enabled] Specifies the system ID assigned in the Veeam Backup for Microsoft Azure REST API to
@@ -94,7 +100,9 @@ class NewCosmosDbPolicyFromClient:
     credentials_list: CosmosDbProcessingCredentialsType0 | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.cosmos_db_processing_credentials_type_0 import CosmosDbProcessingCredentialsType0
+        from ..models.cosmos_db_processing_credentials_type_0 import (
+            CosmosDbProcessingCredentialsType0,
+        )
 
         tenant_id = self.tenant_id
 
@@ -142,7 +150,9 @@ class NewCosmosDbPolicyFromClient:
         if isinstance(self.create_private_endpoint_to_workload_automatically, Unset):
             create_private_endpoint_to_workload_automatically = UNSET
         else:
-            create_private_endpoint_to_workload_automatically = self.create_private_endpoint_to_workload_automatically
+            create_private_endpoint_to_workload_automatically = (
+                self.create_private_endpoint_to_workload_automatically
+            )
 
         backup_workloads: list[str] | None | Unset
         if isinstance(self.backup_workloads, Unset):
@@ -238,10 +248,16 @@ class NewCosmosDbPolicyFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cosmos_db_policy_backup_items_from_client import CosmosDbPolicyBackupItemsFromClient
-        from ..models.cosmos_db_policy_excluded_items_from_client import CosmosDbPolicyExcludedItemsFromClient
-        from ..models.cosmos_db_processing_credentials_type_0 import CosmosDbProcessingCredentialsType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cosmos_db_policy_backup_items_from_client import (
+            CosmosDbPolicyBackupItemsFromClient,
+        )
+        from ..models.cosmos_db_policy_excluded_items_from_client import (
+            CosmosDbPolicyExcludedItemsFromClient,
+        )
+        from ..models.cosmos_db_processing_credentials_type_0 import (
+            CosmosDbProcessingCredentialsType0,
+        )
         from ..models.daily_cosmos_db_schedule import DailyCosmosDbSchedule
         from ..models.health_check_schedule import HealthCheckSchedule
         from ..models.monthly_cosmos_db_schedule import MonthlyCosmosDbSchedule
@@ -279,14 +295,18 @@ class NewCosmosDbPolicyFromClient:
         if isinstance(_selected_items, Unset):
             selected_items = UNSET
         else:
-            selected_items = CosmosDbPolicyBackupItemsFromClient.from_dict(_selected_items)
+            selected_items = CosmosDbPolicyBackupItemsFromClient.from_dict(
+                _selected_items
+            )
 
         _excluded_items = d.pop("excludedItems", UNSET)
         excluded_items: CosmosDbPolicyExcludedItemsFromClient | Unset
         if isinstance(_excluded_items, Unset):
             excluded_items = UNSET
         else:
-            excluded_items = CosmosDbPolicyExcludedItemsFromClient.from_dict(_excluded_items)
+            excluded_items = CosmosDbPolicyExcludedItemsFromClient.from_dict(
+                _excluded_items
+            )
 
         _continuous_backup_type = d.pop("continuousBackupType", UNSET)
         continuous_backup_type: PolicyCosmosDbBackupTier | Unset
@@ -316,20 +336,28 @@ class NewCosmosDbPolicyFromClient:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
-        def _parse_create_private_endpoint_to_workload_automatically(data: object) -> bool | None | Unset:
+        def _parse_create_private_endpoint_to_workload_automatically(
+            data: object,
+        ) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(bool | None | Unset, data)
 
-        create_private_endpoint_to_workload_automatically = _parse_create_private_endpoint_to_workload_automatically(
-            d.pop("createPrivateEndpointToWorkloadAutomatically", UNSET)
+        create_private_endpoint_to_workload_automatically = (
+            _parse_create_private_endpoint_to_workload_automatically(
+                d.pop("createPrivateEndpointToWorkloadAutomatically", UNSET)
+            )
         )
 
-        def _parse_backup_workloads(data: object) -> list[PolicyCosmosDbBackupWorkload] | None | Unset:
+        def _parse_backup_workloads(
+            data: object,
+        ) -> list[PolicyCosmosDbBackupWorkload] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -340,7 +368,9 @@ class NewCosmosDbPolicyFromClient:
                 backup_workloads_type_0 = []
                 _backup_workloads_type_0 = data
                 for backup_workloads_type_0_item_data in _backup_workloads_type_0:
-                    backup_workloads_type_0_item = PolicyCosmosDbBackupWorkload(backup_workloads_type_0_item_data)
+                    backup_workloads_type_0_item = PolicyCosmosDbBackupWorkload(
+                        backup_workloads_type_0_item_data
+                    )
 
                     backup_workloads_type_0.append(backup_workloads_type_0_item)
 
@@ -384,7 +414,9 @@ class NewCosmosDbPolicyFromClient:
         if isinstance(_health_check_schedule, Unset):
             health_check_schedule = UNSET
         else:
-            health_check_schedule = HealthCheckSchedule.from_dict(_health_check_schedule)
+            health_check_schedule = HealthCheckSchedule.from_dict(
+                _health_check_schedule
+            )
 
         def _parse_default_backup_account_id(data: object) -> None | str | Unset:
             if data is None:
@@ -393,9 +425,13 @@ class NewCosmosDbPolicyFromClient:
                 return data
             return cast(None | str | Unset, data)
 
-        default_backup_account_id = _parse_default_backup_account_id(d.pop("defaultBackupAccountId", UNSET))
+        default_backup_account_id = _parse_default_backup_account_id(
+            d.pop("defaultBackupAccountId", UNSET)
+        )
 
-        def _parse_credentials_list(data: object) -> CosmosDbProcessingCredentialsType0 | None | Unset:
+        def _parse_credentials_list(
+            data: object,
+        ) -> CosmosDbProcessingCredentialsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

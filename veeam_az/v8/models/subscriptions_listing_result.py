@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -101,8 +101,10 @@ class SubscriptionsListingResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.subscription_for_service_account import SubscriptionForServiceAccount
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.subscription_for_service_account import (
+            SubscriptionForServiceAccount,
+        )
 
         d = dict(src_dict)
         _environment = d.pop("environment", UNSET)
@@ -119,7 +121,9 @@ class SubscriptionsListingResult:
                 return data
             return cast(None | str | Unset, data)
 
-        appliance_tenant_id = _parse_appliance_tenant_id(d.pop("applianceTenantId", UNSET))
+        appliance_tenant_id = _parse_appliance_tenant_id(
+            d.pop("applianceTenantId", UNSET)
+        )
 
         def _parse_default_tenant_id(data: object) -> None | str | Unset:
             if data is None:
@@ -137,9 +141,13 @@ class SubscriptionsListingResult:
                 return data
             return cast(None | str | Unset, data)
 
-        default_tenant_name = _parse_default_tenant_name(d.pop("defaultTenantName", UNSET))
+        default_tenant_name = _parse_default_tenant_name(
+            d.pop("defaultTenantName", UNSET)
+        )
 
-        def _parse_subscriptions(data: object) -> list[SubscriptionForServiceAccount] | None | Unset:
+        def _parse_subscriptions(
+            data: object,
+        ) -> list[SubscriptionForServiceAccount] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -150,7 +158,9 @@ class SubscriptionsListingResult:
                 subscriptions_type_0 = []
                 _subscriptions_type_0 = data
                 for subscriptions_type_0_item_data in _subscriptions_type_0:
-                    subscriptions_type_0_item = SubscriptionForServiceAccount.from_dict(subscriptions_type_0_item_data)
+                    subscriptions_type_0_item = SubscriptionForServiceAccount.from_dict(
+                        subscriptions_type_0_item_data
+                    )
 
                     subscriptions_type_0.append(subscriptions_type_0_item)
 
@@ -176,7 +186,9 @@ class SubscriptionsListingResult:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        required_roles_hint = _parse_required_roles_hint(d.pop("requiredRolesHint", UNSET))
+        required_roles_hint = _parse_required_roles_hint(
+            d.pop("requiredRolesHint", UNSET)
+        )
 
         subscriptions_listing_result = cls(
             environment=environment,

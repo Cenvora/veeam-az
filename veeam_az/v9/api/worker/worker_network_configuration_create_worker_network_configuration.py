@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -11,7 +11,9 @@ from ...models.problem_details_403 import ProblemDetails403
 from ...models.problem_details_409 import ProblemDetails409
 from ...models.problem_details_415 import ProblemDetails415
 from ...models.worker_network_configuration import WorkerNetworkConfiguration
-from ...models.worker_network_configuration_from_client import WorkerNetworkConfigurationFromClient
+from ...models.worker_network_configuration_from_client import (
+    WorkerNetworkConfigurationFromClient,
+)
 from ...types import Response
 
 
@@ -35,7 +37,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     ProblemDetails400
     | ProblemDetails401
@@ -82,7 +84,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
     ProblemDetails400
     | ProblemDetails401
@@ -121,7 +123,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | ProblemDetails415 | WorkerNetworkConfiguration]
@@ -161,7 +163,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | ProblemDetails415 | WorkerNetworkConfiguration
@@ -195,7 +197,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | ProblemDetails415 | WorkerNetworkConfiguration]
@@ -233,7 +235,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | ProblemDetails415 | WorkerNetworkConfiguration

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VirtualMachineSort(str, Enum):
+class VirtualMachineSort(StrEnum):
     BACKUPPOLICYASC = "BackupPolicyAsc"
     BACKUPPOLICYDESC = "BackupPolicyDesc"
     DISKSIZEASC = "DiskSizeAsc"

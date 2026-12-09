@@ -3,7 +3,7 @@ from io import BytesIO
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -40,8 +40,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -74,8 +81,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -89,7 +98,9 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     account_id: UUID,
     subscription_id: UUID,
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+]:
     """Export Service Account Required Permissions
 
      The HTTP POST request to the `/accounts/azure/service/exportPermissions` endpoint exports a .JSON
@@ -102,7 +113,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -125,7 +136,14 @@ def sync(
     client: AuthenticatedClient | Client,
     account_id: UUID,
     subscription_id: UUID,
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     """Export Service Account Required Permissions
 
      The HTTP POST request to the `/accounts/azure/service/exportPermissions` endpoint exports a .JSON
@@ -138,7 +156,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
@@ -156,7 +174,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     account_id: UUID,
     subscription_id: UUID,
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+]:
     """Export Service Account Required Permissions
 
      The HTTP POST request to the `/accounts/azure/service/exportPermissions` endpoint exports a .JSON
@@ -169,7 +189,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -190,7 +210,14 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     account_id: UUID,
     subscription_id: UUID,
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     """Export Service Account Required Permissions
 
      The HTTP POST request to the `/accounts/azure/service/exportPermissions` endpoint exports a .JSON
@@ -203,7 +230,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ResourceGroupExpansion(str, Enum):
+class ResourceGroupExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     REGION = "Region"

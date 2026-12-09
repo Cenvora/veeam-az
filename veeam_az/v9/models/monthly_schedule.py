@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -19,15 +19,15 @@ T = TypeVar("T", bound="MonthlySchedule")
 
 @_attrs_define
 class MonthlySchedule:
-    r"""Specifies the monthly schedule settings for the backup policy.
+    """Specifies the monthly schedule settings for the backup policy.
 
     Attributes:
         start_time (int | None | Unset): Specifies the time when the backup policy will run.
         type_ (MonthlyTypeNullable | Unset): Specifies the day of the month when the backup policy will run.
-        day_of_week (DayOfWeekNullable | Unset): \[Applies if one of the *First*, *Second*, *Third*, *Fourth* or *Last*
+        day_of_week (DayOfWeekNullable | Unset): \\[Applies if one of the *First*, *Second*, *Third*, *Fourth* or *Last*
             values is specified for the `type` parameter] Specifies the days of the week when the backup policy will run.
-        day_of_month (int | None | Unset): \[Applies if the *SelectedDay* value is specified for the `type` parameter\]
-            Specifies the ordinal number of the day of the month when the backup policy will run.
+        day_of_month (int | None | Unset): \\[Applies if the *SelectedDay* value is specified for the `type`
+            parameter\\] Specifies the ordinal number of the day of the month when the backup policy will run.
         monthly_last_day (bool | None | Unset): Defines whether the backup policy will always run on the last day of the
             month.
         snapshot_schedule (MonthlySnapshotSchedule | Unset): Specifies the monthly schedule settings for cloud-native
@@ -100,7 +100,7 @@ class MonthlySchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.monthly_backup_schedule import MonthlyBackupSchedule
         from ..models.monthly_snapshot_schedule import MonthlySnapshotSchedule
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RepositoryEncryptionMethod(str, Enum):
+class RepositoryEncryptionMethod(StrEnum):
     KEYVAULT = "KeyVault"
     NONE = "None"
     PASSWORD = "Password"

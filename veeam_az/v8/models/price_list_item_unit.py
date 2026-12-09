@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PriceListItemUnit(str, Enum):
+class PriceListItemUnit(StrEnum):
     ONEGB = "OneGb"
     ONEGBPERMONTH = "OneGbPerMonth"
     ONEHOUR = "OneHour"

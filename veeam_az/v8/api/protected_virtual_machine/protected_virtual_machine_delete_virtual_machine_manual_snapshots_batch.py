@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any, cast
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -10,7 +10,9 @@ from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
 from ...models.problem_details_404 import ProblemDetails404
-from ...models.protected_data_batch_delete_snapshots_config import ProtectedDataBatchDeleteSnapshotsConfig
+from ...models.protected_data_batch_delete_snapshots_config import (
+    ProtectedDataBatchDeleteSnapshotsConfig,
+)
 from ...types import Response
 
 
@@ -34,8 +36,16 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    Any
+    | JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     if response.status_code == 202:
         response_202 = JobSession.from_dict(response.json())
 
@@ -72,8 +82,15 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any
+    | JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -86,7 +103,14 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ProtectedDataBatchDeleteSnapshotsConfig,
-) -> Response[Any | JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+) -> Response[
+    Any
+    | JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     """Remove Manual Snapshots of Protected Azure VMs
 
      The HTTP POST request to the `/protectedItem/virtualMachines/deleteManualSnapshots` endpoint deletes
@@ -98,7 +122,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -119,7 +143,15 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ProtectedDataBatchDeleteSnapshotsConfig,
-) -> Any | JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    Any
+    | JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Remove Manual Snapshots of Protected Azure VMs
 
      The HTTP POST request to the `/protectedItem/virtualMachines/deleteManualSnapshots` endpoint deletes
@@ -131,7 +163,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -147,7 +179,14 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ProtectedDataBatchDeleteSnapshotsConfig,
-) -> Response[Any | JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+) -> Response[
+    Any
+    | JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     """Remove Manual Snapshots of Protected Azure VMs
 
      The HTTP POST request to the `/protectedItem/virtualMachines/deleteManualSnapshots` endpoint deletes
@@ -159,7 +198,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -178,7 +217,15 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ProtectedDataBatchDeleteSnapshotsConfig,
-) -> Any | JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    Any
+    | JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Remove Manual Snapshots of Protected Azure VMs
 
      The HTTP POST request to the `/protectedItem/virtualMachines/deleteManualSnapshots` endpoint deletes
@@ -190,7 +237,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

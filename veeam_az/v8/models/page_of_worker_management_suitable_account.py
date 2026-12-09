@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.page_of_worker_management_suitable_account_links import PageOfWorkerManagementSuitableAccountLinks
-    from ..models.worker_management_suitable_account import WorkerManagementSuitableAccount
+    from ..models.page_of_worker_management_suitable_account_links import (
+        PageOfWorkerManagementSuitableAccountLinks,
+    )
+    from ..models.worker_management_suitable_account import (
+        WorkerManagementSuitableAccount,
+    )
 
 
 T = TypeVar("T", bound="PageOfWorkerManagementSuitableAccount")
@@ -76,9 +80,13 @@ class PageOfWorkerManagementSuitableAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.page_of_worker_management_suitable_account_links import PageOfWorkerManagementSuitableAccountLinks
-        from ..models.worker_management_suitable_account import WorkerManagementSuitableAccount
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.page_of_worker_management_suitable_account_links import (
+            PageOfWorkerManagementSuitableAccountLinks,
+        )
+        from ..models.worker_management_suitable_account import (
+            WorkerManagementSuitableAccount,
+        )
 
         d = dict(src_dict)
         offset = d.pop("offset")
@@ -99,14 +107,18 @@ class PageOfWorkerManagementSuitableAccount:
         if isinstance(_field_links, Unset):
             field_links = UNSET
         else:
-            field_links = PageOfWorkerManagementSuitableAccountLinks.from_dict(_field_links)
+            field_links = PageOfWorkerManagementSuitableAccountLinks.from_dict(
+                _field_links
+            )
 
         _results = d.pop("results", UNSET)
         results: list[WorkerManagementSuitableAccount] | Unset = UNSET
         if _results is not UNSET:
             results = []
             for results_item_data in _results:
-                results_item = WorkerManagementSuitableAccount.from_dict(results_item_data)
+                results_item = WorkerManagementSuitableAccount.from_dict(
+                    results_item_data
+                )
 
                 results.append(results_item)
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -30,7 +30,9 @@ class ManagementGroupsListingResult:
         elif isinstance(self.management_groups, list):
             management_groups = []
             for management_groups_type_0_item_data in self.management_groups:
-                management_groups_type_0_item = management_groups_type_0_item_data.to_dict()
+                management_groups_type_0_item = (
+                    management_groups_type_0_item_data.to_dict()
+                )
                 management_groups.append(management_groups_type_0_item)
 
         else:
@@ -45,12 +47,14 @@ class ManagementGroupsListingResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.management_group import ManagementGroup
 
         d = dict(src_dict)
 
-        def _parse_management_groups(data: object) -> list[ManagementGroup] | None | Unset:
+        def _parse_management_groups(
+            data: object,
+        ) -> list[ManagementGroup] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -61,7 +65,9 @@ class ManagementGroupsListingResult:
                 management_groups_type_0 = []
                 _management_groups_type_0 = data
                 for management_groups_type_0_item_data in _management_groups_type_0:
-                    management_groups_type_0_item = ManagementGroup.from_dict(management_groups_type_0_item_data)
+                    management_groups_type_0_item = ManagementGroup.from_dict(
+                        management_groups_type_0_item_data
+                    )
 
                     management_groups_type_0.append(management_groups_type_0_item)
 

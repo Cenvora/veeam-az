@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -42,7 +42,9 @@ class ConfigurationBackupRequest:
         if isinstance(self.should_send_completion_notification, Unset):
             should_send_completion_notification = UNSET
         else:
-            should_send_completion_notification = self.should_send_completion_notification
+            should_send_completion_notification = (
+                self.should_send_completion_notification
+            )
 
         field_dict: dict[str, Any] = {}
 
@@ -52,12 +54,14 @@ class ConfigurationBackupRequest:
         if notification_email is not UNSET:
             field_dict["notificationEmail"] = notification_email
         if should_send_completion_notification is not UNSET:
-            field_dict["shouldSendCompletionNotification"] = should_send_completion_notification
+            field_dict["shouldSendCompletionNotification"] = (
+                should_send_completion_notification
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _repository_id = d.pop("repositoryId", UNSET)
         repository_id: UUID | Unset
@@ -73,17 +77,23 @@ class ConfigurationBackupRequest:
                 return data
             return cast(None | str | Unset, data)
 
-        notification_email = _parse_notification_email(d.pop("notificationEmail", UNSET))
+        notification_email = _parse_notification_email(
+            d.pop("notificationEmail", UNSET)
+        )
 
-        def _parse_should_send_completion_notification(data: object) -> bool | None | Unset:
+        def _parse_should_send_completion_notification(
+            data: object,
+        ) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(bool | None | Unset, data)
 
-        should_send_completion_notification = _parse_should_send_completion_notification(
-            d.pop("shouldSendCompletionNotification", UNSET)
+        should_send_completion_notification = (
+            _parse_should_send_completion_notification(
+                d.pop("shouldSendCompletionNotification", UNSET)
+            )
         )
 
         configuration_backup_request = cls(

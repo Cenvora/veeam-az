@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.licensing_server_status import LicensingServerStatus
 from ..types import UNSET, Unset
@@ -16,8 +15,8 @@ T = TypeVar("T", bound="LicensingServerInfo")
 
 @_attrs_define
 class LicensingServerInfo:
-    r"""\[Applies if the backup appliance is managed by a Veeam Backup & Replication server] Information on the Veeam Backup
-    & Replication server managing the backup appliance.
+    """\\[Applies if the backup appliance is managed by a Veeam Backup & Replication server] Information on the Veeam
+    Backup & Replication server managing the backup appliance.
 
         Attributes:
             id (UUID | Unset): System ID assigned in the Veeam Backup for Microsoft Azure REST API to the managing Veeam
@@ -77,7 +76,7 @@ class LicensingServerInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _id = d.pop("id", UNSET)
         id: UUID | Unset
@@ -102,7 +101,9 @@ class LicensingServerInfo:
         else:
             status = LicensingServerStatus(_status)
 
-        def _parse_last_connection_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_last_connection_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -110,14 +111,16 @@ class LicensingServerInfo:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_connection_time_type_0 = isoparse(data)
+                last_connection_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_connection_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        last_connection_time = _parse_last_connection_time(d.pop("lastConnectionTime", UNSET))
+        last_connection_time = _parse_last_connection_time(
+            d.pop("lastConnectionTime", UNSET)
+        )
 
         is_expired = d.pop("isExpired", UNSET)
 

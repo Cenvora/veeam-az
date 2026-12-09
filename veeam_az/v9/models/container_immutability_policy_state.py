@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ContainerImmutabilityPolicyState(str, Enum):
+class ContainerImmutabilityPolicyState(StrEnum):
     LOCKED = "Locked"
     NOTPRESENT = "NotPresent"
     UNLOCKED = "Unlocked"

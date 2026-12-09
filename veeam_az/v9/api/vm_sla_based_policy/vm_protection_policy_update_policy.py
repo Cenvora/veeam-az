@@ -3,7 +3,7 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -12,7 +12,9 @@ from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
 from ...models.problem_details_404 import ProblemDetails404
 from ...models.problem_details_415 import ProblemDetails415
-from ...models.updated_vm_protection_policy_from_client import UpdatedVmProtectionPolicyFromClient
+from ...models.updated_vm_protection_policy_from_client import (
+    UpdatedVmProtectionPolicyFromClient,
+)
 from ...types import Response
 
 
@@ -39,8 +41,16 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails415 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    Any
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | ProblemDetails415
+    | None
+):
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
@@ -77,8 +87,15 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails415]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | ProblemDetails415
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -92,7 +109,14 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdatedVmProtectionPolicyFromClient,
-) -> Response[Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails415]:
+) -> Response[
+    Any
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | ProblemDetails415
+]:
     """Modify SLA-Based Backup Policy
 
      The HTTP PUT request to the `/policy/slaBased/virtualMachines/{policyId}` endpoint updates settings
@@ -104,7 +128,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails415]
@@ -127,7 +151,15 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: UpdatedVmProtectionPolicyFromClient,
-) -> Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails415 | None:
+) -> (
+    Any
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | ProblemDetails415
+    | None
+):
     """Modify SLA-Based Backup Policy
 
      The HTTP PUT request to the `/policy/slaBased/virtualMachines/{policyId}` endpoint updates settings
@@ -139,7 +171,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails415
@@ -157,7 +189,14 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdatedVmProtectionPolicyFromClient,
-) -> Response[Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails415]:
+) -> Response[
+    Any
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | ProblemDetails415
+]:
     """Modify SLA-Based Backup Policy
 
      The HTTP PUT request to the `/policy/slaBased/virtualMachines/{policyId}` endpoint updates settings
@@ -169,7 +208,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails415]
@@ -190,7 +229,15 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: UpdatedVmProtectionPolicyFromClient,
-) -> Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails415 | None:
+) -> (
+    Any
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | ProblemDetails415
+    | None
+):
     """Modify SLA-Based Backup Policy
 
      The HTTP PUT request to the `/policy/slaBased/virtualMachines/{policyId}` endpoint updates settings
@@ -202,7 +249,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails415

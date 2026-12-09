@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,7 +9,9 @@ from attrs import define as _attrs_define
 from ..models.azure_account_purpose import AzureAccountPurpose
 from ..models.subscription_availability import SubscriptionAvailability
 from ..models.subscription_permissions_state import SubscriptionPermissionsState
-from ..models.subscription_resource_providers_state import SubscriptionResourceProvidersState
+from ..models.subscription_resource_providers_state import (
+    SubscriptionResourceProvidersState,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -119,7 +121,9 @@ class SubscriptionForServiceAccount:
         elif isinstance(self.missing_purposes, list):
             missing_purposes = []
             for missing_purposes_type_0_item_data in self.missing_purposes:
-                missing_purposes_type_0_item = missing_purposes_type_0_item_data.to_dict()
+                missing_purposes_type_0_item = (
+                    missing_purposes_type_0_item_data.to_dict()
+                )
                 missing_purposes.append(missing_purposes_type_0_item)
 
         else:
@@ -158,7 +162,7 @@ class SubscriptionForServiceAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.missing_subscription_purpose import MissingSubscriptionPurpose
 
         d = dict(src_dict)
@@ -209,7 +213,9 @@ class SubscriptionForServiceAccount:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        missing_permissions = _parse_missing_permissions(d.pop("missingPermissions", UNSET))
+        missing_permissions = _parse_missing_permissions(
+            d.pop("missingPermissions", UNSET)
+        )
 
         def _parse_missing_data_actions(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -226,14 +232,18 @@ class SubscriptionForServiceAccount:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        missing_data_actions = _parse_missing_data_actions(d.pop("missingDataActions", UNSET))
+        missing_data_actions = _parse_missing_data_actions(
+            d.pop("missingDataActions", UNSET)
+        )
 
         _resource_providers_state = d.pop("resourceProvidersState", UNSET)
         resource_providers_state: SubscriptionResourceProvidersState | Unset
         if isinstance(_resource_providers_state, Unset):
             resource_providers_state = UNSET
         else:
-            resource_providers_state = SubscriptionResourceProvidersState(_resource_providers_state)
+            resource_providers_state = SubscriptionResourceProvidersState(
+                _resource_providers_state
+            )
 
         def _parse_missing_resource_providers(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -250,7 +260,9 @@ class SubscriptionForServiceAccount:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        missing_resource_providers = _parse_missing_resource_providers(d.pop("missingResourceProviders", UNSET))
+        missing_resource_providers = _parse_missing_resource_providers(
+            d.pop("missingResourceProviders", UNSET)
+        )
 
         _purposes = d.pop("purposes", UNSET)
         purposes: list[AzureAccountPurpose] | Unset = UNSET
@@ -261,7 +273,9 @@ class SubscriptionForServiceAccount:
 
                 purposes.append(purposes_item)
 
-        def _parse_missing_purposes(data: object) -> list[MissingSubscriptionPurpose] | None | Unset:
+        def _parse_missing_purposes(
+            data: object,
+        ) -> list[MissingSubscriptionPurpose] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

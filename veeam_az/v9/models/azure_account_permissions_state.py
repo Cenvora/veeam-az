@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureAccountPermissionsState(str, Enum):
+class AzureAccountPermissionsState(StrEnum):
     ALLPERMISSIONSAVAILABLE = "AllPermissionsAvailable"
     MISSINGPERMISSIONS = "MissingPermissions"
     MISSINGSUBSCRIPTIONS = "MissingSubscriptions"

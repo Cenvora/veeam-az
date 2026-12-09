@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DatabaseType(str, Enum):
+class DatabaseType(StrEnum):
     MANAGED = "Managed"
     UNKNOWN = "Unknown"
     UNMANAGED = "Unmanaged"

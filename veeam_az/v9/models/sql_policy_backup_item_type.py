@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SqlPolicyBackupItemType(str, Enum):
+class SqlPolicyBackupItemType(StrEnum):
     DATABASE = "Database"
     SQLSERVER = "SqlServer"
     UNKNOWN = "Unknown"

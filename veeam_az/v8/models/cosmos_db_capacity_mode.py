@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbCapacityMode(str, Enum):
+class CosmosDbCapacityMode(StrEnum):
     NONE = "None"
     PROVISIONED = "Provisioned"
     SERVERLESS = "Serverless"

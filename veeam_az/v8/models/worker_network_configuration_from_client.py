@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -113,7 +113,7 @@ class WorkerNetworkConfigurationFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         subnet = d.pop("subnet")
 
@@ -128,7 +128,9 @@ class WorkerNetworkConfigurationFromClient:
                 return data
             return cast(None | str | Unset, data)
 
-        network_security_group_id = _parse_network_security_group_id(d.pop("networkSecurityGroupId", UNSET))
+        network_security_group_id = _parse_network_security_group_id(
+            d.pop("networkSecurityGroupId", UNSET)
+        )
 
         def _parse_forbid_public_ip(data: object) -> bool | None | Unset:
             if data is None:

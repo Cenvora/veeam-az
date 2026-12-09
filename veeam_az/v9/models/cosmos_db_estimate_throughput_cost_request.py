@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.mongo_db_estimate_throughput_cost_settings import MongoDbEstimateThroughputCostSettings
+    from ..models.mongo_db_estimate_throughput_cost_settings import (
+        MongoDbEstimateThroughputCostSettings,
+    )
 
 
 T = TypeVar("T", bound="CosmosDbEstimateThroughputCostRequest")
@@ -37,8 +39,10 @@ class CosmosDbEstimateThroughputCostRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.mongo_db_estimate_throughput_cost_settings import MongoDbEstimateThroughputCostSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.mongo_db_estimate_throughput_cost_settings import (
+            MongoDbEstimateThroughputCostSettings,
+        )
 
         d = dict(src_dict)
         _mongo_db_settings = d.pop("mongoDbSettings", UNSET)
@@ -46,7 +50,9 @@ class CosmosDbEstimateThroughputCostRequest:
         if isinstance(_mongo_db_settings, Unset):
             mongo_db_settings = UNSET
         else:
-            mongo_db_settings = MongoDbEstimateThroughputCostSettings.from_dict(_mongo_db_settings)
+            mongo_db_settings = MongoDbEstimateThroughputCostSettings.from_dict(
+                _mongo_db_settings
+            )
 
         cosmos_db_estimate_throughput_cost_request = cls(
             mongo_db_settings=mongo_db_settings,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,8 +10,12 @@ from ..models.backup_type_nullable import BackupTypeNullable
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cosmos_db_policy_backup_items_from_client import CosmosDbPolicyBackupItemsFromClient
-    from ..models.cosmos_db_policy_excluded_items_from_client import CosmosDbPolicyExcludedItemsFromClient
+    from ..models.cosmos_db_policy_backup_items_from_client import (
+        CosmosDbPolicyBackupItemsFromClient,
+    )
+    from ..models.cosmos_db_policy_excluded_items_from_client import (
+        CosmosDbPolicyExcludedItemsFromClient,
+    )
 
 
 T = TypeVar("T", bound="ExpandToCosmosDbAccountOptions")
@@ -74,9 +78,13 @@ class ExpandToCosmosDbAccountOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cosmos_db_policy_backup_items_from_client import CosmosDbPolicyBackupItemsFromClient
-        from ..models.cosmos_db_policy_excluded_items_from_client import CosmosDbPolicyExcludedItemsFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cosmos_db_policy_backup_items_from_client import (
+            CosmosDbPolicyBackupItemsFromClient,
+        )
+        from ..models.cosmos_db_policy_excluded_items_from_client import (
+            CosmosDbPolicyExcludedItemsFromClient,
+        )
 
         d = dict(src_dict)
         tenant_id = UUID(d.pop("tenantId"))
@@ -92,14 +100,18 @@ class ExpandToCosmosDbAccountOptions:
         if isinstance(_selected_items, Unset):
             selected_items = UNSET
         else:
-            selected_items = CosmosDbPolicyBackupItemsFromClient.from_dict(_selected_items)
+            selected_items = CosmosDbPolicyBackupItemsFromClient.from_dict(
+                _selected_items
+            )
 
         _excluded_items = d.pop("excludedItems", UNSET)
         excluded_items: CosmosDbPolicyExcludedItemsFromClient | Unset
         if isinstance(_excluded_items, Unset):
             excluded_items = UNSET
         else:
-            excluded_items = CosmosDbPolicyExcludedItemsFromClient.from_dict(_excluded_items)
+            excluded_items = CosmosDbPolicyExcludedItemsFromClient.from_dict(
+                _excluded_items
+            )
 
         expand_to_cosmos_db_account_options = cls(
             tenant_id=tenant_id,

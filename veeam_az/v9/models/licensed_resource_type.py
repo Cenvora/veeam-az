@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LicensedResourceType(str, Enum):
+class LicensedResourceType(StrEnum):
     COSMOS_DB_APACHE_GREMLIN = "Cosmos DB Apache Gremlin"
     COSMOS_DB_MONGODB = "Cosmos DB MongoDB"
     COSMOS_DB_NOSQL = "Cosmos DB NoSQL"

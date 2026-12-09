@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -53,7 +53,9 @@ class ProtectedWorkloadsReport:
         if virtual_machines_total_count is not UNSET:
             field_dict["virtualMachinesTotalCount"] = virtual_machines_total_count
         if virtual_machines_protected_count is not UNSET:
-            field_dict["virtualMachinesProtectedCount"] = virtual_machines_protected_count
+            field_dict["virtualMachinesProtectedCount"] = (
+                virtual_machines_protected_count
+            )
         if sql_databases_total_count is not UNSET:
             field_dict["sqlDatabasesTotalCount"] = sql_databases_total_count
         if sql_databases_protected_count is not UNSET:
@@ -66,7 +68,7 @@ class ProtectedWorkloadsReport:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         virtual_machines_total_count = d.pop("virtualMachinesTotalCount", UNSET)
 

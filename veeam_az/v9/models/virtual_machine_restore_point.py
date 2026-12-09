@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.backup_destination import BackupDestination
 from ..models.data_retrieval_status import DataRetrievalStatus
@@ -24,7 +23,7 @@ T = TypeVar("T", bound="VirtualMachineRestorePoint")
 
 @_attrs_define
 class VirtualMachineRestorePoint:
-    r"""Information on each restore point.
+    """Information on each restore point.
 
     Attributes:
         id (UUID): System ID assigned to a restore point in the Veeam Backup for Microsoft Azure REST API.
@@ -51,7 +50,7 @@ class VirtualMachineRestorePoint:
         data_retrieval_status (DataRetrievalStatus | Unset): State of the data retrieval process.
         retrieved_data_expiration_date (datetime.datetime | None | Unset): Date and time when the retrieval period
             exceeds.
-        notify_before_retrieved_data_expiration_hours (int | None | Unset): \[Applies if a user wants to be notified
+        notify_before_retrieved_data_expiration_hours (int | None | Unset): \\[Applies if a user wants to be notified
             when data availability period is about to expire] Time when a notification will be sent (in hours remaining
             until the expiration).
         immutable_till (datetime.datetime | None | Unset): Date and time when immutability will be automatically
@@ -164,7 +163,9 @@ class VirtualMachineRestorePoint:
         if isinstance(self.retrieved_data_expiration_date, Unset):
             retrieved_data_expiration_date = UNSET
         elif isinstance(self.retrieved_data_expiration_date, datetime.datetime):
-            retrieved_data_expiration_date = self.retrieved_data_expiration_date.isoformat()
+            retrieved_data_expiration_date = (
+                self.retrieved_data_expiration_date.isoformat()
+            )
         else:
             retrieved_data_expiration_date = self.retrieved_data_expiration_date
 
@@ -172,7 +173,9 @@ class VirtualMachineRestorePoint:
         if isinstance(self.notify_before_retrieved_data_expiration_hours, Unset):
             notify_before_retrieved_data_expiration_hours = UNSET
         else:
-            notify_before_retrieved_data_expiration_hours = self.notify_before_retrieved_data_expiration_hours
+            notify_before_retrieved_data_expiration_hours = (
+                self.notify_before_retrieved_data_expiration_hours
+            )
 
         immutable_till: None | str | Unset
         if isinstance(self.immutable_till, Unset):
@@ -233,7 +236,9 @@ class VirtualMachineRestorePoint:
         if retrieved_data_expiration_date is not UNSET:
             field_dict["retrievedDataExpirationDate"] = retrieved_data_expiration_date
         if notify_before_retrieved_data_expiration_hours is not UNSET:
-            field_dict["notifyBeforeRetrievedDataExpirationHours"] = notify_before_retrieved_data_expiration_hours
+            field_dict["notifyBeforeRetrievedDataExpirationHours"] = (
+                notify_before_retrieved_data_expiration_hours
+            )
         if immutable_till is not UNSET:
             field_dict["immutableTill"] = immutable_till
         if access_tier is not UNSET:
@@ -244,7 +249,7 @@ class VirtualMachineRestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
         d = dict(src_dict)
@@ -273,9 +278,11 @@ class VirtualMachineRestorePoint:
         if isinstance(_point_in_time, Unset):
             point_in_time = UNSET
         else:
-            point_in_time = isoparse(_point_in_time)
+            point_in_time = datetime.datetime.fromisoformat(_point_in_time)
 
-        def _parse_point_in_time_local_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_point_in_time_local_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -283,14 +290,16 @@ class VirtualMachineRestorePoint:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                point_in_time_local_time_type_0 = isoparse(data)
+                point_in_time_local_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return point_in_time_local_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        point_in_time_local_time = _parse_point_in_time_local_time(d.pop("pointInTimeLocalTime", UNSET))
+        point_in_time_local_time = _parse_point_in_time_local_time(
+            d.pop("pointInTimeLocalTime", UNSET)
+        )
 
         backup_size_bytes = d.pop("backupSizeBytes", UNSET)
 
@@ -351,7 +360,9 @@ class VirtualMachineRestorePoint:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -367,7 +378,9 @@ class VirtualMachineRestorePoint:
         else:
             data_retrieval_status = DataRetrievalStatus(_data_retrieval_status)
 
-        def _parse_retrieved_data_expiration_date(data: object) -> datetime.datetime | None | Unset:
+        def _parse_retrieved_data_expiration_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -375,7 +388,9 @@ class VirtualMachineRestorePoint:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                retrieved_data_expiration_date_type_0 = isoparse(data)
+                retrieved_data_expiration_date_type_0 = datetime.datetime.fromisoformat(
+                    data
+                )
 
                 return retrieved_data_expiration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -386,15 +401,19 @@ class VirtualMachineRestorePoint:
             d.pop("retrievedDataExpirationDate", UNSET)
         )
 
-        def _parse_notify_before_retrieved_data_expiration_hours(data: object) -> int | None | Unset:
+        def _parse_notify_before_retrieved_data_expiration_hours(
+            data: object,
+        ) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        notify_before_retrieved_data_expiration_hours = _parse_notify_before_retrieved_data_expiration_hours(
-            d.pop("notifyBeforeRetrievedDataExpirationHours", UNSET)
+        notify_before_retrieved_data_expiration_hours = (
+            _parse_notify_before_retrieved_data_expiration_hours(
+                d.pop("notifyBeforeRetrievedDataExpirationHours", UNSET)
+            )
         )
 
         def _parse_immutable_till(data: object) -> datetime.datetime | None | Unset:
@@ -405,7 +424,7 @@ class VirtualMachineRestorePoint:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                immutable_till_type_0 = isoparse(data)
+                immutable_till_type_0 = datetime.datetime.fromisoformat(data)
 
                 return immutable_till_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -428,7 +447,9 @@ class VirtualMachineRestorePoint:
                 return data
             return cast(int | None | Unset, data)
 
-        latest_chain_size_bytes = _parse_latest_chain_size_bytes(d.pop("latestChainSizeBytes", UNSET))
+        latest_chain_size_bytes = _parse_latest_chain_size_bytes(
+            d.pop("latestChainSizeBytes", UNSET)
+        )
 
         virtual_machine_restore_point = cls(
             id=id,

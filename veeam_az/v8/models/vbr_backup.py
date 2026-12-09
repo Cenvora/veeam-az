@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -75,7 +75,7 @@ class VbrBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _id = d.pop("id", UNSET)
         id: UUID | Unset
@@ -108,7 +108,9 @@ class VbrBackup:
                 return data
             return cast(None | str | Unset, data)
 
-        last_policy_display_name = _parse_last_policy_display_name(d.pop("lastPolicyDisplayName", UNSET))
+        last_policy_display_name = _parse_last_policy_display_name(
+            d.pop("lastPolicyDisplayName", UNSET)
+        )
 
         def _parse_repository_id(data: object) -> None | str | Unset:
             if data is None:

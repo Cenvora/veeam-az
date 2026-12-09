@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -9,7 +9,9 @@ from ..models.virtual_machine_validation_steps import VirtualMachineValidationSt
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.virtual_machine_restore_options_with_restore_point import VirtualMachineRestoreOptionsWithRestorePoint
+    from ..models.virtual_machine_restore_options_with_restore_point import (
+        VirtualMachineRestoreOptionsWithRestorePoint,
+    )
 
 
 T = TypeVar("T", bound="BulkVmRestoreOptionsValidationConfig")
@@ -26,7 +28,9 @@ class BulkVmRestoreOptionsValidationConfig:
     """
 
     validation_steps: list[VirtualMachineValidationSteps] | None | Unset = UNSET
-    restore_options: list[VirtualMachineRestoreOptionsWithRestorePoint] | None | Unset = UNSET
+    restore_options: (
+        list[VirtualMachineRestoreOptionsWithRestorePoint] | None | Unset
+    ) = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         validation_steps: list[str] | None | Unset
@@ -64,14 +68,16 @@ class BulkVmRestoreOptionsValidationConfig:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.virtual_machine_restore_options_with_restore_point import (
             VirtualMachineRestoreOptionsWithRestorePoint,
         )
 
         d = dict(src_dict)
 
-        def _parse_validation_steps(data: object) -> list[VirtualMachineValidationSteps] | None | Unset:
+        def _parse_validation_steps(
+            data: object,
+        ) -> list[VirtualMachineValidationSteps] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -82,7 +88,9 @@ class BulkVmRestoreOptionsValidationConfig:
                 validation_steps_type_0 = []
                 _validation_steps_type_0 = data
                 for validation_steps_type_0_item_data in _validation_steps_type_0:
-                    validation_steps_type_0_item = VirtualMachineValidationSteps(validation_steps_type_0_item_data)
+                    validation_steps_type_0_item = VirtualMachineValidationSteps(
+                        validation_steps_type_0_item_data
+                    )
 
                     validation_steps_type_0.append(validation_steps_type_0_item)
 
@@ -93,7 +101,9 @@ class BulkVmRestoreOptionsValidationConfig:
 
         validation_steps = _parse_validation_steps(d.pop("validationSteps", UNSET))
 
-        def _parse_restore_options(data: object) -> list[VirtualMachineRestoreOptionsWithRestorePoint] | None | Unset:
+        def _parse_restore_options(
+            data: object,
+        ) -> list[VirtualMachineRestoreOptionsWithRestorePoint] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -104,8 +114,10 @@ class BulkVmRestoreOptionsValidationConfig:
                 restore_options_type_0 = []
                 _restore_options_type_0 = data
                 for restore_options_type_0_item_data in _restore_options_type_0:
-                    restore_options_type_0_item = VirtualMachineRestoreOptionsWithRestorePoint.from_dict(
-                        restore_options_type_0_item_data
+                    restore_options_type_0_item = (
+                        VirtualMachineRestoreOptionsWithRestorePoint.from_dict(
+                            restore_options_type_0_item_data
+                        )
                     )
 
                     restore_options_type_0.append(restore_options_type_0_item)
@@ -113,7 +125,9 @@ class BulkVmRestoreOptionsValidationConfig:
                 return restore_options_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[VirtualMachineRestoreOptionsWithRestorePoint] | None | Unset, data)
+            return cast(
+                list[VirtualMachineRestoreOptionsWithRestorePoint] | None | Unset, data
+            )
 
         restore_options = _parse_restore_options(d.pop("restoreOptions", UNSET))
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MessageService(str, Enum):
+class MessageService(StrEnum):
     QUEUESTORAGE = "QueueStorage"
     SERVICEBUS = "ServiceBus"
 

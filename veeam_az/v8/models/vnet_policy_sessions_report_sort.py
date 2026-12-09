@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetPolicySessionsReportSort(str, Enum):
+class VnetPolicySessionsReportSort(StrEnum):
     JOBSTATUSASC = "JobStatusAsc"
     JOBSTATUSDESC = "JobStatusDesc"
     TIMEASC = "TimeAsc"

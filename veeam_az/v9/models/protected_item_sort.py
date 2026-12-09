@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedItemSort(str, Enum):
+class ProtectedItemSort(StrEnum):
     IDASC = "IdAsc"
     IDDESC = "IdDesc"
     LASTBACKUPASC = "LastBackupAsc"

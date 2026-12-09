@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiskType(str, Enum):
+class DiskType(StrEnum):
     MANAGED = "Managed"
     UNKNOWN = "Unknown"
     UNMANAGED = "Unmanaged"

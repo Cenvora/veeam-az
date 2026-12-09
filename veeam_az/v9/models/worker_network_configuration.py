@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,7 +12,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.network_security_group import NetworkSecurityGroup
     from ..models.region import Region
-    from ..models.worker_network_configuration_links_type_0 import WorkerNetworkConfigurationLinksType0
+    from ..models.worker_network_configuration_links_type_0 import (
+        WorkerNetworkConfigurationLinksType0,
+    )
     from ..models.worker_virtual_network import WorkerVirtualNetwork
 
 
@@ -58,7 +60,9 @@ class WorkerNetworkConfiguration:
     field_links: None | Unset | WorkerNetworkConfigurationLinksType0 = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.worker_network_configuration_links_type_0 import WorkerNetworkConfigurationLinksType0
+        from ..models.worker_network_configuration_links_type_0 import (
+            WorkerNetworkConfigurationLinksType0,
+        )
 
         virtual_network: dict[str, Any] | Unset = UNSET
         if not isinstance(self.virtual_network, Unset):
@@ -149,10 +153,12 @@ class WorkerNetworkConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.network_security_group import NetworkSecurityGroup
         from ..models.region import Region
-        from ..models.worker_network_configuration_links_type_0 import WorkerNetworkConfigurationLinksType0
+        from ..models.worker_network_configuration_links_type_0 import (
+            WorkerNetworkConfigurationLinksType0,
+        )
         from ..models.worker_virtual_network import WorkerVirtualNetwork
 
         d = dict(src_dict)
@@ -175,7 +181,9 @@ class WorkerNetworkConfiguration:
         if isinstance(_network_security_group, Unset):
             network_security_group = UNSET
         else:
-            network_security_group = NetworkSecurityGroup.from_dict(_network_security_group)
+            network_security_group = NetworkSecurityGroup.from_dict(
+                _network_security_group
+            )
 
         forbid_public_ip = d.pop("forbidPublicIp", UNSET)
 
@@ -247,7 +255,9 @@ class WorkerNetworkConfiguration:
         else:
             configuration_type = WorkerNetworkConfigurationType(_configuration_type)
 
-        def _parse_field_links(data: object) -> None | Unset | WorkerNetworkConfigurationLinksType0:
+        def _parse_field_links(
+            data: object,
+        ) -> None | Unset | WorkerNetworkConfigurationLinksType0:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -255,7 +265,9 @@ class WorkerNetworkConfiguration:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                field_links_type_0 = WorkerNetworkConfigurationLinksType0.from_dict(data)
+                field_links_type_0 = WorkerNetworkConfigurationLinksType0.from_dict(
+                    data
+                )
 
                 return field_links_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

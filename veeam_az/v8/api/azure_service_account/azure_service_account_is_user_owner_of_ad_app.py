@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any, cast
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -66,7 +66,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     AsyncOperationOfBoolean
     | ProblemDetails400
@@ -124,7 +124,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
     AsyncOperationOfBoolean
     | ProblemDetails400
@@ -160,14 +160,14 @@ def sync_detailed(
     | ProblemDetails415
     | bool
 ]:
-    r"""Validate User
+    """Validate User
 
      The HTTP POST request to the `/accounts/azure/service/isUserOwnerOfAdApp` endpoint checks whether
     the Microsoft Azure account authenticated to the Microsoft Azure Cross-platform Command Line
     Interface (Azure CLI) is the owner of the specified Entra ID application.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         application_id (None | str | Unset):
@@ -178,7 +178,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfBoolean | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | bool]
@@ -216,14 +216,14 @@ def sync(
     | bool
     | None
 ):
-    r"""Validate User
+    """Validate User
 
      The HTTP POST request to the `/accounts/azure/service/isUserOwnerOfAdApp` endpoint checks whether
     the Microsoft Azure account authenticated to the Microsoft Azure Cross-platform Command Line
     Interface (Azure CLI) is the owner of the specified Entra ID application.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         application_id (None | str | Unset):
@@ -234,7 +234,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfBoolean | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | bool
@@ -266,14 +266,14 @@ async def asyncio_detailed(
     | ProblemDetails415
     | bool
 ]:
-    r"""Validate User
+    """Validate User
 
      The HTTP POST request to the `/accounts/azure/service/isUserOwnerOfAdApp` endpoint checks whether
     the Microsoft Azure account authenticated to the Microsoft Azure Cross-platform Command Line
     Interface (Azure CLI) is the owner of the specified Entra ID application.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         application_id (None | str | Unset):
@@ -284,7 +284,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfBoolean | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | bool]
@@ -320,14 +320,14 @@ async def asyncio(
     | bool
     | None
 ):
-    r"""Validate User
+    """Validate User
 
      The HTTP POST request to the `/accounts/azure/service/isUserOwnerOfAdApp` endpoint checks whether
     the Microsoft Azure account authenticated to the Microsoft Azure Cross-platform Command Line
     Interface (Azure CLI) is the owner of the specified Entra ID application.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         application_id (None | str | Unset):
@@ -338,7 +338,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfBoolean | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | bool

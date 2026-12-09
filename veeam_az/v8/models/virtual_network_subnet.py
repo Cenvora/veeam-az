@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -58,7 +58,7 @@ class VirtualNetworkSubnet:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.network_security_group import NetworkSecurityGroup
 
         d = dict(src_dict)
@@ -67,7 +67,9 @@ class VirtualNetworkSubnet:
         if isinstance(_network_security_group, Unset):
             network_security_group = UNSET
         else:
-            network_security_group = NetworkSecurityGroup.from_dict(_network_security_group)
+            network_security_group = NetworkSecurityGroup.from_dict(
+                _network_security_group
+            )
 
         def _parse_name(data: object) -> None | str | Unset:
             if data is None:

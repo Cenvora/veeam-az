@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RbacRoleNullable(str, Enum):
+class RbacRoleNullable(StrEnum):
     INTEGRATIONOPERATOR = "IntegrationOperator"
     PORTALADMIN = "PortalAdmin"
     PORTALOPERATOR = "PortalOperator"

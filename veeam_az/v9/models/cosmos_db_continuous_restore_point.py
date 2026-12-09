@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.data_retrieval_status import DataRetrievalStatus
 from ..models.restore_point_type import RestorePointType
@@ -21,7 +20,7 @@ T = TypeVar("T", bound="CosmosDbContinuousRestorePoint")
 
 @_attrs_define
 class CosmosDbContinuousRestorePoint:
-    r"""
+    """
     Attributes:
         id (UUID | Unset): System ID assigned to the restore point in the Veeam Backup for Microsoft Azure REST API.
         type_ (RestorePointType | Unset): Type of the restore point.
@@ -38,7 +37,7 @@ class CosmosDbContinuousRestorePoint:
         data_retrieval_status (DataRetrievalStatus | Unset): State of the data retrieval process.
         retrieved_data_expiration_date (datetime.datetime | None | Unset): Date and time when the retrieval period
             exceeds.
-        notify_before_retrieved_data_expiration_hours (int | None | Unset): \[Applies if a user wants to be notified
+        notify_before_retrieved_data_expiration_hours (int | None | Unset): \\[Applies if a user wants to be notified
             when data availability period is about to expire] Time when a notification will be sent (in hours remaining
             until the expiration).
         latest_chain_size_bytes (int | None | Unset): Size of the latest backup in an incremental backup chain.
@@ -112,7 +111,9 @@ class CosmosDbContinuousRestorePoint:
         if isinstance(self.retrieved_data_expiration_date, Unset):
             retrieved_data_expiration_date = UNSET
         elif isinstance(self.retrieved_data_expiration_date, datetime.datetime):
-            retrieved_data_expiration_date = self.retrieved_data_expiration_date.isoformat()
+            retrieved_data_expiration_date = (
+                self.retrieved_data_expiration_date.isoformat()
+            )
         else:
             retrieved_data_expiration_date = self.retrieved_data_expiration_date
 
@@ -120,7 +121,9 @@ class CosmosDbContinuousRestorePoint:
         if isinstance(self.notify_before_retrieved_data_expiration_hours, Unset):
             notify_before_retrieved_data_expiration_hours = UNSET
         else:
-            notify_before_retrieved_data_expiration_hours = self.notify_before_retrieved_data_expiration_hours
+            notify_before_retrieved_data_expiration_hours = (
+                self.notify_before_retrieved_data_expiration_hours
+            )
 
         latest_chain_size_bytes: int | None | Unset
         if isinstance(self.latest_chain_size_bytes, Unset):
@@ -162,7 +165,9 @@ class CosmosDbContinuousRestorePoint:
         if retrieved_data_expiration_date is not UNSET:
             field_dict["retrievedDataExpirationDate"] = retrieved_data_expiration_date
         if notify_before_retrieved_data_expiration_hours is not UNSET:
-            field_dict["notifyBeforeRetrievedDataExpirationHours"] = notify_before_retrieved_data_expiration_hours
+            field_dict["notifyBeforeRetrievedDataExpirationHours"] = (
+                notify_before_retrieved_data_expiration_hours
+            )
         if latest_chain_size_bytes is not UNSET:
             field_dict["latestChainSizeBytes"] = latest_chain_size_bytes
         if field_links is not UNSET:
@@ -171,7 +176,7 @@ class CosmosDbContinuousRestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
         d = dict(src_dict)
@@ -212,7 +217,7 @@ class CosmosDbContinuousRestorePoint:
         if isinstance(_point_in_time, Unset):
             point_in_time = UNSET
         else:
-            point_in_time = isoparse(_point_in_time)
+            point_in_time = datetime.datetime.fromisoformat(_point_in_time)
 
         backup_size_bytes = d.pop("backupSizeBytes", UNSET)
 
@@ -243,7 +248,9 @@ class CosmosDbContinuousRestorePoint:
         else:
             data_retrieval_status = DataRetrievalStatus(_data_retrieval_status)
 
-        def _parse_retrieved_data_expiration_date(data: object) -> datetime.datetime | None | Unset:
+        def _parse_retrieved_data_expiration_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -251,7 +258,9 @@ class CosmosDbContinuousRestorePoint:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                retrieved_data_expiration_date_type_0 = isoparse(data)
+                retrieved_data_expiration_date_type_0 = datetime.datetime.fromisoformat(
+                    data
+                )
 
                 return retrieved_data_expiration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -262,15 +271,19 @@ class CosmosDbContinuousRestorePoint:
             d.pop("retrievedDataExpirationDate", UNSET)
         )
 
-        def _parse_notify_before_retrieved_data_expiration_hours(data: object) -> int | None | Unset:
+        def _parse_notify_before_retrieved_data_expiration_hours(
+            data: object,
+        ) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        notify_before_retrieved_data_expiration_hours = _parse_notify_before_retrieved_data_expiration_hours(
-            d.pop("notifyBeforeRetrievedDataExpirationHours", UNSET)
+        notify_before_retrieved_data_expiration_hours = (
+            _parse_notify_before_retrieved_data_expiration_hours(
+                d.pop("notifyBeforeRetrievedDataExpirationHours", UNSET)
+            )
         )
 
         def _parse_latest_chain_size_bytes(data: object) -> int | None | Unset:
@@ -280,7 +293,9 @@ class CosmosDbContinuousRestorePoint:
                 return data
             return cast(int | None | Unset, data)
 
-        latest_chain_size_bytes = _parse_latest_chain_size_bytes(d.pop("latestChainSizeBytes", UNSET))
+        latest_chain_size_bytes = _parse_latest_chain_size_bytes(
+            d.pop("latestChainSizeBytes", UNSET)
+        )
 
         def _parse_field_links(data: object) -> LinksDictionaryType0 | None | Unset:
             if data is None:
@@ -290,7 +305,9 @@ class CosmosDbContinuousRestorePoint:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

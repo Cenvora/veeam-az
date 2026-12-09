@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -70,7 +70,9 @@ class Configuration:
 
         disks_per_worker_core_per_day = self.disks_per_worker_core_per_day
 
-        disks_gb_size_per_worker_core_per_day = self.disks_gb_size_per_worker_core_per_day
+        disks_gb_size_per_worker_core_per_day = (
+            self.disks_gb_size_per_worker_core_per_day
+        )
 
         m_bs_per_vm_per_day = self.m_bs_per_vm_per_day
 
@@ -78,9 +80,13 @@ class Configuration:
 
         disks_gb_size_per_mb_per_day = self.disks_gb_size_per_mb_per_day
 
-        resources_consumption_hard_issue_threshold = self.resources_consumption_hard_issue_threshold
+        resources_consumption_hard_issue_threshold = (
+            self.resources_consumption_hard_issue_threshold
+        )
 
-        resources_consumption_soft_issue_threshold = self.resources_consumption_soft_issue_threshold
+        resources_consumption_soft_issue_threshold = (
+            self.resources_consumption_soft_issue_threshold
+        )
 
         number_of_backups_per_backup_window = self.number_of_backups_per_backup_window
 
@@ -104,12 +110,14 @@ class Configuration:
             }
         )
         if number_of_backups_per_backup_window is not UNSET:
-            field_dict["NumberOfBackupsPerBackupWindow"] = number_of_backups_per_backup_window
+            field_dict["NumberOfBackupsPerBackupWindow"] = (
+                number_of_backups_per_backup_window
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         reserved_memory_in_mb = d.pop("ReservedMemoryInMB")
 
@@ -133,11 +141,17 @@ class Configuration:
 
         disks_gb_size_per_mb_per_day = d.pop("DisksGBSizePerMBPerDay")
 
-        resources_consumption_hard_issue_threshold = d.pop("ResourcesConsumptionHardIssueThreshold")
+        resources_consumption_hard_issue_threshold = d.pop(
+            "ResourcesConsumptionHardIssueThreshold"
+        )
 
-        resources_consumption_soft_issue_threshold = d.pop("ResourcesConsumptionSoftIssueThreshold")
+        resources_consumption_soft_issue_threshold = d.pop(
+            "ResourcesConsumptionSoftIssueThreshold"
+        )
 
-        number_of_backups_per_backup_window = d.pop("NumberOfBackupsPerBackupWindow", UNSET)
+        number_of_backups_per_backup_window = d.pop(
+            "NumberOfBackupsPerBackupWindow", UNSET
+        )
 
         configuration = cls(
             reserved_memory_in_mb=reserved_memory_in_mb,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -203,7 +203,7 @@ class VmSnapshot:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.availability_set import AvailabilitySet
         from ..models.availability_zone_info import AvailabilityZoneInfo
         from ..models.azure_subscription import AzureSubscription
@@ -234,7 +234,9 @@ class VmSnapshot:
                 return data
             return cast(None | str | Unset, data)
 
-        vm_azure_resource_id = _parse_vm_azure_resource_id(d.pop("vmAzureResourceId", UNSET))
+        vm_azure_resource_id = _parse_vm_azure_resource_id(
+            d.pop("vmAzureResourceId", UNSET)
+        )
 
         def _parse_service_account_id(data: object) -> None | str | Unset:
             if data is None:
@@ -295,7 +297,9 @@ class VmSnapshot:
                 data_disks_type_0 = []
                 _data_disks_type_0 = data
                 for data_disks_type_0_item_data in _data_disks_type_0:
-                    data_disks_type_0_item = VmDiskSnapshot.from_dict(data_disks_type_0_item_data)
+                    data_disks_type_0_item = VmDiskSnapshot.from_dict(
+                        data_disks_type_0_item_data
+                    )
 
                     data_disks_type_0.append(data_disks_type_0_item)
 
@@ -327,7 +331,9 @@ class VmSnapshot:
         if isinstance(_network_security_group, Unset):
             network_security_group = UNSET
         else:
-            network_security_group = NetworkSecurityGroup.from_dict(_network_security_group)
+            network_security_group = NetworkSecurityGroup.from_dict(
+                _network_security_group
+            )
 
         _availability_set = d.pop("availabilitySet", UNSET)
         availability_set: AvailabilitySet | Unset
@@ -351,7 +357,9 @@ class VmSnapshot:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

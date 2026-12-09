@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -14,11 +14,11 @@ T = TypeVar("T", bound="ConfigurationBackupSchedule")
 
 @_attrs_define
 class ConfigurationBackupSchedule:
-    r"""Schedule for the backup policy.
+    """Schedule for the backup policy.
 
     Attributes:
         daily_type (DailyTypeNullable | Unset): Specifies the days when the backup policy will run.
-        selected_days (list[DayOfWeek] | None | Unset): \[Applies if the *SelectedDays* value is specified for the
+        selected_days (list[DayOfWeek] | None | Unset): \\[Applies if the *SelectedDays* value is specified for the
             `DailyType` parameter] Specifies the days of the week when the backup policy will run.
         daily_time (None | str | Unset): Specifies the time when the backup policy will run.
     """
@@ -63,7 +63,7 @@ class ConfigurationBackupSchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _daily_type = d.pop("dailyType", UNSET)
         daily_type: DailyTypeNullable | Unset
@@ -83,7 +83,9 @@ class ConfigurationBackupSchedule:
                 selected_days_type_0 = []
                 _selected_days_type_0 = data
                 for selected_days_type_0_item_data in _selected_days_type_0:
-                    selected_days_type_0_item = DayOfWeek(selected_days_type_0_item_data)
+                    selected_days_type_0_item = DayOfWeek(
+                        selected_days_type_0_item_data
+                    )
 
                     selected_days_type_0.append(selected_days_type_0_item)
 

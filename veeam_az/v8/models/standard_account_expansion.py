@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StandardAccountExpansion(str, Enum):
+class StandardAccountExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     SERVERS = "Servers"

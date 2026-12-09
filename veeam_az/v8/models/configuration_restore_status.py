@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ConfigurationRestoreStatus(str, Enum):
+class ConfigurationRestoreStatus(StrEnum):
     CONFIGURATIONCHECK = "ConfigurationCheck"
     MAINTENANCEMODE = "MaintenanceMode"
     NEVEREXECUTED = "NeverExecuted"

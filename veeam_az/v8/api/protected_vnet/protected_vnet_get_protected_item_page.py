@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -51,8 +51,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfProtectedVnet
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfProtectedVnet.from_dict(response.json())
 
@@ -80,8 +86,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -96,7 +104,9 @@ def sync_detailed(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
     backup_destinations: list[VnetBackupDestination] | None | Unset = UNSET,
-) -> Response[PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Collection of Protected Azure Virtual Networks
 
      The HTTP GET request to the `/protectedItem/vnet` endpoint retrieves a list of virtual networks
@@ -109,7 +119,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -134,7 +144,13 @@ def sync(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
     backup_destinations: list[VnetBackupDestination] | None | Unset = UNSET,
-) -> PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfProtectedVnet
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Protected Azure Virtual Networks
 
      The HTTP GET request to the `/protectedItem/vnet` endpoint retrieves a list of virtual networks
@@ -147,7 +163,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -167,7 +183,9 @@ async def asyncio_detailed(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
     backup_destinations: list[VnetBackupDestination] | None | Unset = UNSET,
-) -> Response[PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Collection of Protected Azure Virtual Networks
 
      The HTTP GET request to the `/protectedItem/vnet` endpoint retrieves a list of virtual networks
@@ -180,7 +198,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -203,7 +221,13 @@ async def asyncio(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
     backup_destinations: list[VnetBackupDestination] | None | Unset = UNSET,
-) -> PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfProtectedVnet
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Protected Azure Virtual Networks
 
      The HTTP GET request to the `/protectedItem/vnet` endpoint retrieves a list of virtual networks
@@ -216,7 +240,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfProtectedVnet | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

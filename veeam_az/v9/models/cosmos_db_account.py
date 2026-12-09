@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.cosmos_db_account_status import CosmosDbAccountStatus
 from ..models.cosmos_db_account_type import CosmosDbAccountType
@@ -22,7 +21,7 @@ T = TypeVar("T", bound="CosmosDbAccount")
 
 @_attrs_define
 class CosmosDbAccount:
-    r"""Information on a Cosmos DB account.
+    """Information on a Cosmos DB account.
 
     Attributes:
         id (None | str | Unset): System ID assigned to the Cosmos DB account in the Veeam Backup for Microsoft Azure
@@ -39,7 +38,7 @@ class CosmosDbAccount:
         region_id (None | str | Unset): Microsoft Azure ID assigned to a region in which the Cosmos DB account resides.
         region_name (None | str | Unset): Name of the region in which the Cosmos DB account resides.
         resource_group_name (None | str | Unset): Name of the resource group to which the Cosmos DB account belongs.
-        postgres_version (None | str | Unset): \[Applies to Cosmos DB for PostgreSQL accounts only] PostgreSQL version
+        postgres_version (None | str | Unset): \\[Applies to Cosmos DB for PostgreSQL accounts only] PostgreSQL version
             of the Cosmos DB for PostgreSQL cluster.
         mongo_db_server_version (None | str | Unset):
         is_deleted (bool | Unset): Defines whether the Cosmos DB account is no longer present in Azure infrastructure.
@@ -195,7 +194,7 @@ class CosmosDbAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
         d = dict(src_dict)
@@ -241,7 +240,9 @@ class CosmosDbAccount:
         else:
             account_type = CosmosDbAccountType(_account_type)
 
-        def _parse_latest_restorable_timestamp(data: object) -> datetime.datetime | None | Unset:
+        def _parse_latest_restorable_timestamp(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -249,14 +250,18 @@ class CosmosDbAccount:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                latest_restorable_timestamp_type_0 = isoparse(data)
+                latest_restorable_timestamp_type_0 = datetime.datetime.fromisoformat(
+                    data
+                )
 
                 return latest_restorable_timestamp_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        latest_restorable_timestamp = _parse_latest_restorable_timestamp(d.pop("latestRestorableTimestamp", UNSET))
+        latest_restorable_timestamp = _parse_latest_restorable_timestamp(
+            d.pop("latestRestorableTimestamp", UNSET)
+        )
 
         def _parse_source_size_bytes(data: object) -> int | None | Unset:
             if data is None:
@@ -299,7 +304,9 @@ class CosmosDbAccount:
                 return data
             return cast(None | str | Unset, data)
 
-        resource_group_name = _parse_resource_group_name(d.pop("resourceGroupName", UNSET))
+        resource_group_name = _parse_resource_group_name(
+            d.pop("resourceGroupName", UNSET)
+        )
 
         def _parse_postgres_version(data: object) -> None | str | Unset:
             if data is None:
@@ -317,7 +324,9 @@ class CosmosDbAccount:
                 return data
             return cast(None | str | Unset, data)
 
-        mongo_db_server_version = _parse_mongo_db_server_version(d.pop("mongoDbServerVersion", UNSET))
+        mongo_db_server_version = _parse_mongo_db_server_version(
+            d.pop("mongoDbServerVersion", UNSET)
+        )
 
         is_deleted = d.pop("isDeleted", UNSET)
 
@@ -336,7 +345,9 @@ class CosmosDbAccount:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

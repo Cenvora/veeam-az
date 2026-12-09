@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SqlServerType(str, Enum):
+class SqlServerType(StrEnum):
     MANAGED = "Managed"
     UNKNOWN = "Unknown"
     UNMANAGED = "Unmanaged"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DataRetrievalPriority(str, Enum):
+class DataRetrievalPriority(StrEnum):
     HIGH = "High"
     NORMAL = "Normal"
     UNKNOWN = "Unknown"

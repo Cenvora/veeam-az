@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -62,7 +62,7 @@ class CostEstimationSqlTotals:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cost_estimation_total_value import CostEstimationTotalValue
 
         d = dict(src_dict)
@@ -85,14 +85,18 @@ class CostEstimationSqlTotals:
         if isinstance(_total_traffic_costs, Unset):
             total_traffic_costs = UNSET
         else:
-            total_traffic_costs = CostEstimationTotalValue.from_dict(_total_traffic_costs)
+            total_traffic_costs = CostEstimationTotalValue.from_dict(
+                _total_traffic_costs
+            )
 
         _total_transaction_costs = d.pop("totalTransactionCosts", UNSET)
         total_transaction_costs: CostEstimationTotalValue | Unset
         if isinstance(_total_transaction_costs, Unset):
             total_transaction_costs = UNSET
         else:
-            total_transaction_costs = CostEstimationTotalValue.from_dict(_total_transaction_costs)
+            total_transaction_costs = CostEstimationTotalValue.from_dict(
+                _total_transaction_costs
+            )
 
         cost_estimation_sql_totals = cls(
             total_costs=total_costs,

@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.backup_type_nullable import BackupTypeNullable
 from ..models.job_status import JobStatus
@@ -29,7 +28,7 @@ T = TypeVar("T", bound="Policy")
 
 @_attrs_define
 class Policy:
-    r"""
+    """
     Attributes:
         id (UUID): System ID assigned to a backup policy in the Veeam Backup for Microsoft Azure REST API.
         is_backup_configured (bool): Defines whether the backup policy creates backups of the processed Azure VMs.
@@ -63,7 +62,7 @@ class Policy:
         weekly_schedule (WeeklySchedule | Unset): Specifies the weekly schedule settings for the backup policy.
         monthly_schedule (MonthlySchedule | Unset): Specifies the monthly schedule settings for the backup policy.
         yearly_schedule (YearlySchedule | Unset): Specifies the yearly schedule settings for the backup policy.
-        health_check_schedule (HealthCheckSchedule | Unset): \[Applies if backup creation is enabled for the backup
+        health_check_schedule (HealthCheckSchedule | Unset): \\[Applies if backup creation is enabled for the backup
             policy] Specifies the health check schedule settings.
         cbt_reset_time_utc (datetime.datetime | None | Unset): Date and time when the changed block tracking (CBT)
             mechanism was last reset for the backup policy.
@@ -284,7 +283,7 @@ class Policy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.daily_schedule import DailySchedule
         from ..models.health_check_schedule import HealthCheckSchedule
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
@@ -343,7 +342,9 @@ class Policy:
         else:
             health_check_status = JobStatus(_health_check_status)
 
-        def _parse_next_execution_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_next_execution_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -351,14 +352,16 @@ class Policy:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_execution_time_type_0 = isoparse(data)
+                next_execution_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_execution_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        next_execution_time = _parse_next_execution_time(d.pop("nextExecutionTime", UNSET))
+        next_execution_time = _parse_next_execution_time(
+            d.pop("nextExecutionTime", UNSET)
+        )
 
         def _parse_converted_with_loss(data: object) -> bool | None | Unset:
             if data is None:
@@ -367,7 +370,9 @@ class Policy:
                 return data
             return cast(bool | None | Unset, data)
 
-        converted_with_loss = _parse_converted_with_loss(d.pop("convertedWithLoss", UNSET))
+        converted_with_loss = _parse_converted_with_loss(
+            d.pop("convertedWithLoss", UNSET)
+        )
 
         is_archive_backup_configured = d.pop("isArchiveBackupConfigured", UNSET)
 
@@ -381,7 +386,9 @@ class Policy:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -420,7 +427,9 @@ class Policy:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
         def _parse_is_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -478,7 +487,9 @@ class Policy:
         if isinstance(_health_check_schedule, Unset):
             health_check_schedule = UNSET
         else:
-            health_check_schedule = HealthCheckSchedule.from_dict(_health_check_schedule)
+            health_check_schedule = HealthCheckSchedule.from_dict(
+                _health_check_schedule
+            )
 
         def _parse_cbt_reset_time_utc(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -488,7 +499,7 @@ class Policy:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                cbt_reset_time_utc_type_0 = isoparse(data)
+                cbt_reset_time_utc_type_0 = datetime.datetime.fromisoformat(data)
 
                 return cbt_reset_time_utc_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

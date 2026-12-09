@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SqlRestorePointExpansion(str, Enum):
+class SqlRestorePointExpansion(StrEnum):
     ACCOUNTSINFO = "AccountsInfo"
     NONE = "None"
     REPOSITORYNAME = "RepositoryName"

@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -29,8 +29,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | ProblemDetails409
+    | None
+):
     if response.status_code == 202:
         response_202 = JobSession.from_dict(response.json())
 
@@ -63,8 +70,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | ProblemDetails409
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -77,7 +90,13 @@ def sync_detailed(
     repository_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409]:
+) -> Response[
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | ProblemDetails409
+]:
     """Remove Backup Repository
 
      The HTTP DELETE request to the `/repositories/{repositoryId}` endpoint removes a backup repository
@@ -88,7 +107,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409]
@@ -109,7 +128,14 @@ def sync(
     repository_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | None:
+) -> (
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | ProblemDetails409
+    | None
+):
     """Remove Backup Repository
 
      The HTTP DELETE request to the `/repositories/{repositoryId}` endpoint removes a backup repository
@@ -120,7 +146,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409
@@ -136,7 +162,13 @@ async def asyncio_detailed(
     repository_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409]:
+) -> Response[
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | ProblemDetails409
+]:
     """Remove Backup Repository
 
      The HTTP DELETE request to the `/repositories/{repositoryId}` endpoint removes a backup repository
@@ -147,7 +179,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409]
@@ -166,7 +198,14 @@ async def asyncio(
     repository_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | None:
+) -> (
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | ProblemDetails409
+    | None
+):
     """Remove Backup Repository
 
      The HTTP DELETE request to the `/repositories/{repositoryId}` endpoint removes a backup repository
@@ -177,7 +216,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409

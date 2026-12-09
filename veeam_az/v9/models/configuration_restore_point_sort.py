@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ConfigurationRestorePointSort(str, Enum):
+class ConfigurationRestorePointSort(StrEnum):
     CREATIONTIMEASC = "CreationTimeAsc"
     CREATIONTIMEDESC = "CreationTimeDesc"
     FILENAMEASC = "FileNameAsc"

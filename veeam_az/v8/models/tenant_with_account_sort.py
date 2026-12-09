@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TenantWithAccountSort(str, Enum):
+class TenantWithAccountSort(StrEnum):
     ACCOUNTNAMEASC = "AccountNameAsc"
     ACCOUNTNAMEDESC = "AccountNameDesc"
     TENANTIDASC = "TenantIdAsc"

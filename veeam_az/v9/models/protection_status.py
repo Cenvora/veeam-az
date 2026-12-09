@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectionStatus(str, Enum):
+class ProtectionStatus(StrEnum):
     PROTECTED = "Protected"
     UNKNOWN = "Unknown"
     UNPROTECTED = "Unprotected"

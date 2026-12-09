@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbResourceEventType(str, Enum):
+class CosmosDbResourceEventType(StrEnum):
     CREATE = "Create"
     DELETE = "Delete"
     RECREATE = "Recreate"

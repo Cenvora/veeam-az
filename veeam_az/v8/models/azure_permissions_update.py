@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,7 +17,7 @@ T = TypeVar("T", bound="AzurePermissionsUpdate")
 
 @_attrs_define
 class AzurePermissionsUpdate:
-    r"""\[Applies if any permissions of the account must be updated] Information on the update of the account permissions.
+    """\\[Applies if any permissions of the account must be updated] Information on the update of the account permissions.
 
     Attributes:
         is_success (bool | Unset): Defines whether the permissions were updated successfully.
@@ -64,13 +64,15 @@ class AzurePermissionsUpdate:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_permissions_update_error import AzurePermissionsUpdateError
 
         d = dict(src_dict)
         is_success = d.pop("isSuccess", UNSET)
 
-        def _parse_errors(data: object) -> list[AzurePermissionsUpdateError] | None | Unset:
+        def _parse_errors(
+            data: object,
+        ) -> list[AzurePermissionsUpdateError] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -81,7 +83,9 @@ class AzurePermissionsUpdate:
                 errors_type_0 = []
                 _errors_type_0 = data
                 for errors_type_0_item_data in _errors_type_0:
-                    errors_type_0_item = AzurePermissionsUpdateError.from_dict(errors_type_0_item_data)
+                    errors_type_0_item = AzurePermissionsUpdateError.from_dict(
+                        errors_type_0_item_data
+                    )
 
                     errors_type_0.append(errors_type_0_item)
 

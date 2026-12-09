@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CostEstimationSort(str, Enum):
+class CostEstimationSort(StrEnum):
     ARCHIVECOSTASC = "ArchiveCostAsc"
     ARCHIVECOSTDESC = "ArchiveCostDesc"
     BACKUPCOSTASC = "BackupCostAsc"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -69,7 +69,7 @@ class LoadCalculatorRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_tenant_id(data: object) -> None | UUID:
@@ -98,7 +98,9 @@ class LoadCalculatorRequest:
                 subscription_ids_type_0 = []
                 _subscription_ids_type_0 = data
                 for subscription_ids_type_0_item_data in _subscription_ids_type_0:
-                    subscription_ids_type_0_item = UUID(subscription_ids_type_0_item_data)
+                    subscription_ids_type_0_item = UUID(
+                        subscription_ids_type_0_item_data
+                    )
 
                     subscription_ids_type_0.append(subscription_ids_type_0_item)
 
@@ -124,7 +126,9 @@ class LoadCalculatorRequest:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        management_group_ids = _parse_management_group_ids(d.pop("managementGroupIds", UNSET))
+        management_group_ids = _parse_management_group_ids(
+            d.pop("managementGroupIds", UNSET)
+        )
 
         load_calculator_request = cls(
             tenant_id=tenant_id,

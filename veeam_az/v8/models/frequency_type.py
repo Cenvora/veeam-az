@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FrequencyType(str, Enum):
+class FrequencyType(StrEnum):
     DAILY = "Daily"
     MONTHLY = "Monthly"
     PERIODICALLY = "Periodically"

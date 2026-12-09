@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ConnectionTestMessageSeverity(str, Enum):
+class ConnectionTestMessageSeverity(StrEnum):
     ERROR = "Error"
     SUCCESS = "Success"
     UNKNOWN = "Unknown"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -9,7 +9,9 @@ from ..models.validate_backup_removal_result import ValidateBackupRemovalResult
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.validate_delete_backup_response_resource import ValidateDeleteBackupResponseResource
+    from ..models.validate_delete_backup_response_resource import (
+        ValidateDeleteBackupResponseResource,
+    )
 
 
 T = TypeVar("T", bound="ValidateDeleteBackupResponse")
@@ -64,8 +66,10 @@ class ValidateDeleteBackupResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.validate_delete_backup_response_resource import ValidateDeleteBackupResponseResource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.validate_delete_backup_response_resource import (
+            ValidateDeleteBackupResponseResource,
+        )
 
         d = dict(src_dict)
         id = d.pop("id")

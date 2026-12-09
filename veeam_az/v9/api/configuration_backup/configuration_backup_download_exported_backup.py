@@ -2,11 +2,13 @@ from http import HTTPStatus
 from io import BytesIO
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.download_exported_configuration_backup_request import DownloadExportedConfigurationBackupRequest
+from ...models.download_exported_configuration_backup_request import (
+    DownloadExportedConfigurationBackupRequest,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -33,7 +35,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
@@ -62,7 +64,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -87,7 +89,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -119,7 +121,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -146,7 +148,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -176,7 +178,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

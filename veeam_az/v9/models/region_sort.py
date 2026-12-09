@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RegionSort(str, Enum):
+class RegionSort(StrEnum):
     IDASC = "IdAsc"
     IDDESC = "IdDesc"
     NAMEASC = "NameAsc"

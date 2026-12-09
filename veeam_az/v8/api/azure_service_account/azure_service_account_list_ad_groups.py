@@ -1,12 +1,14 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.ad_group_listing_result import AdGroupListingResult
-from ...models.async_operation_of_ad_group_listing_result import AsyncOperationOfAdGroupListingResult
+from ...models.async_operation_of_ad_group_listing_result import (
+    AsyncOperationOfAdGroupListingResult,
+)
 from ...models.list_ad_group_request import ListAdGroupRequest
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
@@ -38,7 +40,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     AdGroupListingResult
     | AsyncOperationOfAdGroupListingResult
@@ -97,7 +99,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
     AdGroupListingResult
     | AsyncOperationOfAdGroupListingResult
@@ -130,20 +132,20 @@ def sync_detailed(
     | ProblemDetails409
     | ProblemDetails415
 ]:
-    r"""Get List of Microsoft Entra Groups
+    """Get List of Microsoft Entra Groups
 
      The HTTP POST request to the `/accounts/azure/service/listAdGroups` endpoint retrieves a list of
     Microsoft Entra groups available in the Microsoft Azure environment.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         body (ListAdGroupRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AdGroupListingResult | AsyncOperationOfAdGroupListingResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415]
@@ -175,20 +177,20 @@ def sync(
     | ProblemDetails415
     | None
 ):
-    r"""Get List of Microsoft Entra Groups
+    """Get List of Microsoft Entra Groups
 
      The HTTP POST request to the `/accounts/azure/service/listAdGroups` endpoint retrieves a list of
     Microsoft Entra groups available in the Microsoft Azure environment.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         body (ListAdGroupRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AdGroupListingResult | AsyncOperationOfAdGroupListingResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415
@@ -214,20 +216,20 @@ async def asyncio_detailed(
     | ProblemDetails409
     | ProblemDetails415
 ]:
-    r"""Get List of Microsoft Entra Groups
+    """Get List of Microsoft Entra Groups
 
      The HTTP POST request to the `/accounts/azure/service/listAdGroups` endpoint retrieves a list of
     Microsoft Entra groups available in the Microsoft Azure environment.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         body (ListAdGroupRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AdGroupListingResult | AsyncOperationOfAdGroupListingResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415]
@@ -257,20 +259,20 @@ async def asyncio(
     | ProblemDetails415
     | None
 ):
-    r"""Get List of Microsoft Entra Groups
+    """Get List of Microsoft Entra Groups
 
      The HTTP POST request to the `/accounts/azure/service/listAdGroups` endpoint retrieves a list of
     Microsoft Entra groups available in the Microsoft Azure environment.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         body (ListAdGroupRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AdGroupListingResult | AsyncOperationOfAdGroupListingResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415

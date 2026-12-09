@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RetentionJobDeletedRestorePointSort(str, Enum):
+class RetentionJobDeletedRestorePointSort(StrEnum):
     BACKUPSIZEASC = "BackupSizeAsc"
     BACKUPSIZEDESC = "BackupSizeDesc"
     IDASC = "IdAsc"

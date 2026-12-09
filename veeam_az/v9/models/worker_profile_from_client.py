@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -12,7 +12,7 @@ T = TypeVar("T", bound="WorkerProfileFromClient")
 
 @_attrs_define
 class WorkerProfileFromClient:
-    r"""
+    """
     Attributes:
         region_id (str): Specifies a Microsoft Azure ID assigned to a region for which a set of worker profiles will be
             added.
@@ -23,7 +23,7 @@ class WorkerProfileFromClient:
             **Note**: After a backup or restore operation completes, Veeam Backup for Microsoft Azure keeps the minimum
             number of worker instances running for 10 minutes and then deallocates them; the other instances are
             automatically removed from the backup infrastructure.
-        virtual_machine_simple_type (None | str | Unset): \[Applies only if one single VM size will be used to launch
+        virtual_machine_simple_type (None | str | Unset): \\[Applies only if one single VM size will be used to launch
             all worker instances in the specified region] Specifies a profile used for backup, restore and archive
             operations.
         virtual_machine_small_type (None | str | Unset): Specifies a profile used to create image-level backups and
@@ -105,7 +105,7 @@ class WorkerProfileFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         region_id = d.pop("regionId")
 
@@ -120,7 +120,9 @@ class WorkerProfileFromClient:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_machine_simple_type = _parse_virtual_machine_simple_type(d.pop("virtualMachineSimpleType", UNSET))
+        virtual_machine_simple_type = _parse_virtual_machine_simple_type(
+            d.pop("virtualMachineSimpleType", UNSET)
+        )
 
         def _parse_virtual_machine_small_type(data: object) -> None | str | Unset:
             if data is None:
@@ -129,7 +131,9 @@ class WorkerProfileFromClient:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_machine_small_type = _parse_virtual_machine_small_type(d.pop("virtualMachineSmallType", UNSET))
+        virtual_machine_small_type = _parse_virtual_machine_small_type(
+            d.pop("virtualMachineSmallType", UNSET)
+        )
 
         def _parse_virtual_machine_medium_type(data: object) -> None | str | Unset:
             if data is None:
@@ -138,7 +142,9 @@ class WorkerProfileFromClient:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_machine_medium_type = _parse_virtual_machine_medium_type(d.pop("virtualMachineMediumType", UNSET))
+        virtual_machine_medium_type = _parse_virtual_machine_medium_type(
+            d.pop("virtualMachineMediumType", UNSET)
+        )
 
         def _parse_virtual_machine_large_type(data: object) -> None | str | Unset:
             if data is None:
@@ -147,7 +153,9 @@ class WorkerProfileFromClient:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_machine_large_type = _parse_virtual_machine_large_type(d.pop("virtualMachineLargeType", UNSET))
+        virtual_machine_large_type = _parse_virtual_machine_large_type(
+            d.pop("virtualMachineLargeType", UNSET)
+        )
 
         virtual_machine_archive_type = d.pop("virtualMachineArchiveType", UNSET)
 

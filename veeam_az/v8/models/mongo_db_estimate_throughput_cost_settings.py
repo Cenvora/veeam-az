@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -54,7 +54,7 @@ class MongoDbEstimateThroughputCostSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mongo_db_restorable_resource import MongoDbRestorableResource
         from ..models.mongo_db_throughput_settings import MongoDbThroughputSettings
 
@@ -63,7 +63,9 @@ class MongoDbEstimateThroughputCostSettings:
 
         collection_name = d.pop("collectionName")
 
-        throughput_settings = MongoDbThroughputSettings.from_dict(d.pop("throughputSettings"))
+        throughput_settings = MongoDbThroughputSettings.from_dict(
+            d.pop("throughputSettings")
+        )
 
         databases = []
         _databases = d.pop("databases")

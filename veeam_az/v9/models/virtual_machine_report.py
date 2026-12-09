@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -185,7 +185,7 @@ class VirtualMachineReport:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.protection_state import ProtectionState
 
         d = dict(src_dict)
@@ -266,7 +266,9 @@ class VirtualMachineReport:
                 return data
             return cast(None | str | Unset, data)
 
-        resource_group_name = _parse_resource_group_name(d.pop("resourceGroupName", UNSET))
+        resource_group_name = _parse_resource_group_name(
+            d.pop("resourceGroupName", UNSET)
+        )
 
         total_size_in_gb = d.pop("totalSizeInGB", UNSET)
 

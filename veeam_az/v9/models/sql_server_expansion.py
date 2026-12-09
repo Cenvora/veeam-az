@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SqlServerExpansion(str, Enum):
+class SqlServerExpansion(StrEnum):
     ALL = "All"
     ELASTICPOOLS = "ElasticPools"
     NONE = "None"

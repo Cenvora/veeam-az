@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerConfigurationExpansion(str, Enum):
+class WorkerConfigurationExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     STATUS = "Status"

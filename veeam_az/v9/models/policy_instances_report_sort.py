@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PolicyInstancesReportSort(str, Enum):
+class PolicyInstancesReportSort(StrEnum):
     INSTANCENAMEASC = "InstanceNameAsc"
     INSTANCENAMEDESC = "InstanceNameDesc"
     JOBSTATUSASC = "JobStatusAsc"

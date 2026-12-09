@@ -1,8 +1,10 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ErrorCode(str, Enum):
-    CANNOTACCESSTENANTOFEDITEDSERVICEACCOUNT = "CannotAccessTenantOfEditedServiceAccount"
+class ErrorCode(StrEnum):
+    CANNOTACCESSTENANTOFEDITEDSERVICEACCOUNT = (
+        "CannotAccessTenantOfEditedServiceAccount"
+    )
 
     def __str__(self) -> str:
         return str(self.value)

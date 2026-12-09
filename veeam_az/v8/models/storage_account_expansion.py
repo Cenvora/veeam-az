@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StorageAccountExpansion(str, Enum):
+class StorageAccountExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     SUBSCRIPTION = "Subscription"

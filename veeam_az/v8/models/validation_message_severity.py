@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ValidationMessageSeverity(str, Enum):
+class ValidationMessageSeverity(StrEnum):
     ERROR = "Error"
     UNKNOWN = "Unknown"
     WARNING = "Warning"

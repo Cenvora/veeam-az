@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetExpansion(str, Enum):
+class VnetExpansion(StrEnum):
     ACCOUNT = "Account"
     ALL = "All"
     NONE = "None"

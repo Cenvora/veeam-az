@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LicensingServerStatus(str, Enum):
+class LicensingServerStatus(StrEnum):
     AVAILABLE = "Available"
     NOTAVAILABLE = "NotAvailable"
     UNKNOWN = "Unknown"

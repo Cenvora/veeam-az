@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ImmutabilityState(str, Enum):
+class ImmutabilityState(StrEnum):
     IMMUTABLE = "Immutable"
     MUTABLE = "Mutable"
     UNKNOWN = "Unknown"

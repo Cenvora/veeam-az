@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -56,7 +56,7 @@ class AdGroupListingResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.ad_group import AdGroup
         from ..models.user_ad_permissions import UserAdPermissions
 
@@ -73,7 +73,9 @@ class AdGroupListingResult:
                 ad_groups_type_0 = []
                 _ad_groups_type_0 = data
                 for ad_groups_type_0_item_data in _ad_groups_type_0:
-                    ad_groups_type_0_item = AdGroup.from_dict(ad_groups_type_0_item_data)
+                    ad_groups_type_0_item = AdGroup.from_dict(
+                        ad_groups_type_0_item_data
+                    )
 
                     ad_groups_type_0.append(ad_groups_type_0_item)
 

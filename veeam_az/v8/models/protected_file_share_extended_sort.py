@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedFileShareExtendedSort(str, Enum):
+class ProtectedFileShareExtendedSort(StrEnum):
     IDASC = "IdAsc"
     IDDESC = "IdDesc"
     LASTBACKUPASC = "LastBackupAsc"

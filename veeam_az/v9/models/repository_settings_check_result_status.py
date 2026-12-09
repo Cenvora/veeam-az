@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RepositorySettingsCheckResultStatus(str, Enum):
+class RepositorySettingsCheckResultStatus(StrEnum):
     CONTAINERDOESNOTEXIST = "ContainerDoesNotExist"
     DOESNOTEXIST = "DoesNotExist"
     INCORRECTFORMAT = "IncorrectFormat"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FlrSessionItemType(str, Enum):
+class FlrSessionItemType(StrEnum):
     FILE = "File"
     FOLDER = "Folder"
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,9 +19,9 @@ T = TypeVar("T", bound="ProblemDetailsExtensionsType0")
 class ProblemDetailsExtensionsType0:
     """Additional information on the error."""
 
-    additional_properties: dict[str, ProblemDetailsExtensionsType0AdditionalProperty] = _attrs_field(
-        init=False, factory=dict
-    )
+    additional_properties: dict[
+        str, ProblemDetailsExtensionsType0AdditionalProperty
+    ] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
 
@@ -32,7 +32,7 @@ class ProblemDetailsExtensionsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.problem_details_extensions_type_0_additional_property import (
             ProblemDetailsExtensionsType0AdditionalProperty,
         )
@@ -42,7 +42,9 @@ class ProblemDetailsExtensionsType0:
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
-            additional_property = ProblemDetailsExtensionsType0AdditionalProperty.from_dict(prop_dict)
+            additional_property = (
+                ProblemDetailsExtensionsType0AdditionalProperty.from_dict(prop_dict)
+            )
 
             additional_properties[prop_name] = additional_property
 
@@ -56,7 +58,9 @@ class ProblemDetailsExtensionsType0:
     def __getitem__(self, key: str) -> ProblemDetailsExtensionsType0AdditionalProperty:
         return self.additional_properties[key]
 
-    def __setitem__(self, key: str, value: ProblemDetailsExtensionsType0AdditionalProperty) -> None:
+    def __setitem__(
+        self, key: str, value: ProblemDetailsExtensionsType0AdditionalProperty
+    ) -> None:
         self.additional_properties[key] = value
 
     def __delitem__(self, key: str) -> None:

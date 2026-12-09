@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SlaDurationType(str, Enum):
+class SlaDurationType(StrEnum):
     DAY = "Day"
     HOUR = "Hour"
     MINUTE = "Minute"

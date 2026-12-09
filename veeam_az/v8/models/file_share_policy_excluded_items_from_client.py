@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.file_share_policy_file_share_from_client import FileSharePolicyFileShareFromClient
+    from ..models.file_share_policy_file_share_from_client import (
+        FileSharePolicyFileShareFromClient,
+    )
 
 
 T = TypeVar("T", bound="FileSharePolicyExcludedItemsFromClient")
@@ -46,12 +48,16 @@ class FileSharePolicyExcludedItemsFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.file_share_policy_file_share_from_client import FileSharePolicyFileShareFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.file_share_policy_file_share_from_client import (
+            FileSharePolicyFileShareFromClient,
+        )
 
         d = dict(src_dict)
 
-        def _parse_file_shares(data: object) -> list[FileSharePolicyFileShareFromClient] | None | Unset:
+        def _parse_file_shares(
+            data: object,
+        ) -> list[FileSharePolicyFileShareFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -62,7 +68,11 @@ class FileSharePolicyExcludedItemsFromClient:
                 file_shares_type_0 = []
                 _file_shares_type_0 = data
                 for file_shares_type_0_item_data in _file_shares_type_0:
-                    file_shares_type_0_item = FileSharePolicyFileShareFromClient.from_dict(file_shares_type_0_item_data)
+                    file_shares_type_0_item = (
+                        FileSharePolicyFileShareFromClient.from_dict(
+                            file_shares_type_0_item_data
+                        )
+                    )
 
                     file_shares_type_0.append(file_shares_type_0_item)
 

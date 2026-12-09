@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -111,7 +111,7 @@ class CostEstimationCosmosDbItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cost_estimation_item_costs_data import CostEstimationItemCostsData
         from ..models.cost_estimation_total_value import CostEstimationTotalValue
         from ..models.cost_estimation_warning import CostEstimationWarning
@@ -125,7 +125,9 @@ class CostEstimationCosmosDbItem:
                 return data
             return cast(None | str | Unset, data)
 
-        protected_item_hash_id = _parse_protected_item_hash_id(d.pop("protectedItemHashId", UNSET))
+        protected_item_hash_id = _parse_protected_item_hash_id(
+            d.pop("protectedItemHashId", UNSET)
+        )
 
         def _parse_name(data: object) -> None | str | Unset:
             if data is None:
@@ -141,7 +143,9 @@ class CostEstimationCosmosDbItem:
         if isinstance(_continuous_backup_cost, Unset):
             continuous_backup_cost = UNSET
         else:
-            continuous_backup_cost = CostEstimationItemCostsData.from_dict(_continuous_backup_cost)
+            continuous_backup_cost = CostEstimationItemCostsData.from_dict(
+                _continuous_backup_cost
+            )
 
         _backup_cost = d.pop("backupCost", UNSET)
         backup_cost: CostEstimationItemCostsData | Unset
@@ -182,7 +186,9 @@ class CostEstimationCosmosDbItem:
                 warnings_type_0 = []
                 _warnings_type_0 = data
                 for warnings_type_0_item_data in _warnings_type_0:
-                    warnings_type_0_item = CostEstimationWarning.from_dict(warnings_type_0_item_data)
+                    warnings_type_0_item = CostEstimationWarning.from_dict(
+                        warnings_type_0_item_data
+                    )
 
                     warnings_type_0.append(warnings_type_0_item)
 

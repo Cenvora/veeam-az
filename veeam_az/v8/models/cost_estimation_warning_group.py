@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -65,8 +65,10 @@ class CostEstimationWarningGroup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cost_estimation_warning_with_data import CostEstimationWarningWithData
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cost_estimation_warning_with_data import (
+            CostEstimationWarningWithData,
+        )
 
         d = dict(src_dict)
         _type_ = d.pop("type", UNSET)
@@ -85,7 +87,9 @@ class CostEstimationWarningGroup:
 
         text = _parse_text(d.pop("text", UNSET))
 
-        def _parse_warnings(data: object) -> list[CostEstimationWarningWithData] | None | Unset:
+        def _parse_warnings(
+            data: object,
+        ) -> list[CostEstimationWarningWithData] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -96,7 +100,9 @@ class CostEstimationWarningGroup:
                 warnings_type_0 = []
                 _warnings_type_0 = data
                 for warnings_type_0_item_data in _warnings_type_0:
-                    warnings_type_0_item = CostEstimationWarningWithData.from_dict(warnings_type_0_item_data)
+                    warnings_type_0_item = CostEstimationWarningWithData.from_dict(
+                        warnings_type_0_item_data
+                    )
 
                     warnings_type_0.append(warnings_type_0_item)
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -82,7 +82,7 @@ class ProtectedItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_resource import AzureResource
         from ..models.protected_item_resource_parent import ProtectedItemResourceParent
         from ..models.protected_progress import ProtectedProgress
@@ -113,7 +113,9 @@ class ProtectedItem:
                 runs_type_0 = []
                 _runs_type_0 = data
                 for runs_type_0_item_data in _runs_type_0:
-                    runs_type_0_item = ProtectedProgress.from_dict(runs_type_0_item_data)
+                    runs_type_0_item = ProtectedProgress.from_dict(
+                        runs_type_0_item_data
+                    )
 
                     runs_type_0.append(runs_type_0_item)
 

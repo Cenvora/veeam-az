@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -18,7 +17,7 @@ T = TypeVar("T", bound="FileLevelRestoreJobInfo")
 
 @_attrs_define
 class FileLevelRestoreJobInfo:
-    r"""\[Applies only if file-level restore operation is performed for the backup policy] File-level restore settings
+    """\\[Applies only if file-level restore operation is performed for the backup policy] File-level restore settings
     configured for the backup policy.
 
         Attributes:
@@ -82,7 +81,9 @@ class FileLevelRestoreJobInfo:
         if isinstance(self.restore_point_created_date_utc, Unset):
             restore_point_created_date_utc = UNSET
         elif isinstance(self.restore_point_created_date_utc, datetime.datetime):
-            restore_point_created_date_utc = self.restore_point_created_date_utc.isoformat()
+            restore_point_created_date_utc = (
+                self.restore_point_created_date_utc.isoformat()
+            )
         else:
             restore_point_created_date_utc = self.restore_point_created_date_utc
 
@@ -111,7 +112,7 @@ class FileLevelRestoreJobInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.flr_link import FlrLink
 
         d = dict(src_dict)
@@ -166,9 +167,13 @@ class FileLevelRestoreJobInfo:
                 return data
             return cast(None | str | Unset, data)
 
-        backup_policy_display_name = _parse_backup_policy_display_name(d.pop("backupPolicyDisplayName", UNSET))
+        backup_policy_display_name = _parse_backup_policy_display_name(
+            d.pop("backupPolicyDisplayName", UNSET)
+        )
 
-        def _parse_restore_point_created_date_utc(data: object) -> datetime.datetime | None | Unset:
+        def _parse_restore_point_created_date_utc(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -176,7 +181,9 @@ class FileLevelRestoreJobInfo:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                restore_point_created_date_utc_type_0 = isoparse(data)
+                restore_point_created_date_utc_type_0 = datetime.datetime.fromisoformat(
+                    data
+                )
 
                 return restore_point_created_date_utc_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

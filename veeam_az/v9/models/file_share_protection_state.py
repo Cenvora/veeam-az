@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.file_share_backup_destination import FileShareBackupDestination
 from ..models.protection_status import ProtectionStatus
@@ -124,7 +123,7 @@ class FileShareProtectionState:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.file_share_policy_link import FileSharePolicyLink
         from ..models.file_share_restore_point_link import FileShareRestorePointLink
 
@@ -136,7 +135,9 @@ class FileShareProtectionState:
         else:
             protection_status = ProtectionStatus(_protection_status)
 
-        def _parse_destinations(data: object) -> list[FileShareBackupDestination] | None | Unset:
+        def _parse_destinations(
+            data: object,
+        ) -> list[FileShareBackupDestination] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -147,7 +148,9 @@ class FileShareProtectionState:
                 destinations_type_0 = []
                 _destinations_type_0 = data
                 for destinations_type_0_item_data in _destinations_type_0:
-                    destinations_type_0_item = FileShareBackupDestination(destinations_type_0_item_data)
+                    destinations_type_0_item = FileShareBackupDestination(
+                        destinations_type_0_item_data
+                    )
 
                     destinations_type_0.append(destinations_type_0_item)
 
@@ -178,7 +181,9 @@ class FileShareProtectionState:
                 policies_type_0 = []
                 _policies_type_0 = data
                 for policies_type_0_item_data in _policies_type_0:
-                    policies_type_0_item = FileSharePolicyLink.from_dict(policies_type_0_item_data)
+                    policies_type_0_item = FileSharePolicyLink.from_dict(
+                        policies_type_0_item_data
+                    )
 
                     policies_type_0.append(policies_type_0_item)
 
@@ -189,7 +194,9 @@ class FileShareProtectionState:
 
         policies = _parse_policies(d.pop("policies", UNSET))
 
-        def _parse_restore_points(data: object) -> list[FileShareRestorePointLink] | None | Unset:
+        def _parse_restore_points(
+            data: object,
+        ) -> list[FileShareRestorePointLink] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -200,7 +207,9 @@ class FileShareProtectionState:
                 restore_points_type_0 = []
                 _restore_points_type_0 = data
                 for restore_points_type_0_item_data in _restore_points_type_0:
-                    restore_points_type_0_item = FileShareRestorePointLink.from_dict(restore_points_type_0_item_data)
+                    restore_points_type_0_item = FileShareRestorePointLink.from_dict(
+                        restore_points_type_0_item_data
+                    )
 
                     restore_points_type_0.append(restore_points_type_0_item)
 
@@ -223,7 +232,7 @@ class FileShareProtectionState:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_backup_type_0 = isoparse(data)
+                last_backup_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_backup_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

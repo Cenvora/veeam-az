@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VirtualMachineExistsState(str, Enum):
+class VirtualMachineExistsState(StrEnum):
     ALL = "All"
     ONLYDELETED = "OnlyDeleted"
     ONLYEXISTS = "OnlyExists"

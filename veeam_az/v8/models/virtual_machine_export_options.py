@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -113,7 +113,9 @@ class VirtualMachineExportOptions:
         elif isinstance(self.backup_destination, list):
             backup_destination = []
             for backup_destination_type_0_item_data in self.backup_destination:
-                backup_destination_type_0_item = backup_destination_type_0_item_data.value
+                backup_destination_type_0_item = (
+                    backup_destination_type_0_item_data.value
+                )
                 backup_destination.append(backup_destination_type_0_item)
 
         else:
@@ -158,7 +160,7 @@ class VirtualMachineExportOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_virtual_machine_ids(data: object) -> list[str] | None | Unset:
@@ -176,7 +178,9 @@ class VirtualMachineExportOptions:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        virtual_machine_ids = _parse_virtual_machine_ids(d.pop("virtualMachineIds", UNSET))
+        virtual_machine_ids = _parse_virtual_machine_ids(
+            d.pop("virtualMachineIds", UNSET)
+        )
 
         def _parse_subscription_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -248,7 +252,9 @@ class VirtualMachineExportOptions:
 
         search_pattern = _parse_search_pattern(d.pop("searchPattern", UNSET))
 
-        def _parse_protection_status(data: object) -> list[ProtectionStatus] | None | Unset:
+        def _parse_protection_status(
+            data: object,
+        ) -> list[ProtectionStatus] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -259,7 +265,9 @@ class VirtualMachineExportOptions:
                 protection_status_type_0 = []
                 _protection_status_type_0 = data
                 for protection_status_type_0_item_data in _protection_status_type_0:
-                    protection_status_type_0_item = ProtectionStatus(protection_status_type_0_item_data)
+                    protection_status_type_0_item = ProtectionStatus(
+                        protection_status_type_0_item_data
+                    )
 
                     protection_status_type_0.append(protection_status_type_0_item)
 
@@ -270,7 +278,9 @@ class VirtualMachineExportOptions:
 
         protection_status = _parse_protection_status(d.pop("protectionStatus", UNSET))
 
-        def _parse_backup_destination(data: object) -> list[BackupDestinationFilterOptions] | None | Unset:
+        def _parse_backup_destination(
+            data: object,
+        ) -> list[BackupDestinationFilterOptions] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -281,7 +291,9 @@ class VirtualMachineExportOptions:
                 backup_destination_type_0 = []
                 _backup_destination_type_0 = data
                 for backup_destination_type_0_item_data in _backup_destination_type_0:
-                    backup_destination_type_0_item = BackupDestinationFilterOptions(backup_destination_type_0_item_data)
+                    backup_destination_type_0_item = BackupDestinationFilterOptions(
+                        backup_destination_type_0_item_data
+                    )
 
                     backup_destination_type_0.append(backup_destination_type_0_item)
 
@@ -290,7 +302,9 @@ class VirtualMachineExportOptions:
                 pass
             return cast(list[BackupDestinationFilterOptions] | None | Unset, data)
 
-        backup_destination = _parse_backup_destination(d.pop("backupDestination", UNSET))
+        backup_destination = _parse_backup_destination(
+            d.pop("backupDestination", UNSET)
+        )
 
         _exists_state = d.pop("existsState", UNSET)
         exists_state: VirtualMachineExistsState | Unset
@@ -306,7 +320,9 @@ class VirtualMachineExportOptions:
                 return data
             return cast(bool | None | Unset, data)
 
-        vm_from_protected_regions = _parse_vm_from_protected_regions(d.pop("vmFromProtectedRegions", UNSET))
+        vm_from_protected_regions = _parse_vm_from_protected_regions(
+            d.pop("vmFromProtectedRegions", UNSET)
+        )
 
         virtual_machine_export_options = cls(
             virtual_machine_ids=virtual_machine_ids,

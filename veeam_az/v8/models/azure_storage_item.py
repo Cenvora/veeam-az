@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.container_immutability_policy_state import ContainerImmutabilityPolicyState
+from ..models.container_immutability_policy_state import (
+    ContainerImmutabilityPolicyState,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -76,7 +78,7 @@ class AzureStorageItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
         d = dict(src_dict)
@@ -97,14 +99,18 @@ class AzureStorageItem:
                 return data
             return cast(bool | None | Unset, data)
 
-        supports_versioning = _parse_supports_versioning(d.pop("supportsVersioning", UNSET))
+        supports_versioning = _parse_supports_versioning(
+            d.pop("supportsVersioning", UNSET)
+        )
 
         _immutability_policy_state = d.pop("ImmutabilityPolicyState", UNSET)
         immutability_policy_state: ContainerImmutabilityPolicyState | Unset
         if isinstance(_immutability_policy_state, Unset):
             immutability_policy_state = UNSET
         else:
-            immutability_policy_state = ContainerImmutabilityPolicyState(_immutability_policy_state)
+            immutability_policy_state = ContainerImmutabilityPolicyState(
+                _immutability_policy_state
+            )
 
         def _parse_field_links(data: object) -> LinksDictionaryType0 | None | Unset:
             if data is None:
@@ -114,7 +120,9 @@ class AzureStorageItem:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

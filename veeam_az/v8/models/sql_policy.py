@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.backup_type_nullable import BackupTypeNullable
 from ..models.job_status import JobStatus
@@ -28,7 +27,7 @@ T = TypeVar("T", bound="SqlPolicy")
 
 @_attrs_define
 class SqlPolicy:
-    r"""
+    """
     Attributes:
         id (UUID | Unset): System ID assigned to a backup policy in the Veeam Backup for Microsoft Azure REST API.
         priority (int | Unset): Priority number of the backup policy.
@@ -59,7 +58,7 @@ class SqlPolicy:
         weekly_schedule (WeeklySqlSchedule | Unset): Specifies weekly schedule settings for the backup policy.
         monthly_schedule (MonthlySqlSchedule | Unset): Specifies monthly schedule settings for the backup policy.
         yearly_schedule (YearlySchedule | Unset): Specifies the yearly schedule settings for the backup policy.
-        health_check_schedule (HealthCheckSchedule | Unset): \[Applies if backup creation is enabled for the backup
+        health_check_schedule (HealthCheckSchedule | Unset): \\[Applies if backup creation is enabled for the backup
             policy] Specifies the health check schedule settings.
     """
 
@@ -130,7 +129,9 @@ class SqlPolicy:
 
         is_archive_backup_configured = self.is_archive_backup_configured
 
-        create_private_endpoint_to_workload_automatically = self.create_private_endpoint_to_workload_automatically
+        create_private_endpoint_to_workload_automatically = (
+            self.create_private_endpoint_to_workload_automatically
+        )
 
         field_links: dict[str, Any] | None | Unset
         if isinstance(self.field_links, Unset):
@@ -245,7 +246,7 @@ class SqlPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.daily_sql_schedule import DailySqlSchedule
         from ..models.health_check_schedule import HealthCheckSchedule
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
@@ -304,7 +305,9 @@ class SqlPolicy:
         else:
             health_check_status = JobStatus(_health_check_status)
 
-        def _parse_next_execution_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_next_execution_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -312,18 +315,22 @@ class SqlPolicy:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_execution_time_type_0 = isoparse(data)
+                next_execution_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_execution_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        next_execution_time = _parse_next_execution_time(d.pop("nextExecutionTime", UNSET))
+        next_execution_time = _parse_next_execution_time(
+            d.pop("nextExecutionTime", UNSET)
+        )
 
         is_archive_backup_configured = d.pop("isArchiveBackupConfigured", UNSET)
 
-        create_private_endpoint_to_workload_automatically = d.pop("createPrivateEndpointToWorkloadAutomatically", UNSET)
+        create_private_endpoint_to_workload_automatically = d.pop(
+            "createPrivateEndpointToWorkloadAutomatically", UNSET
+        )
 
         def _parse_field_links(data: object) -> LinksDictionaryType0 | None | Unset:
             if data is None:
@@ -333,7 +340,9 @@ class SqlPolicy:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -372,7 +381,9 @@ class SqlPolicy:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
         def _parse_is_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -423,7 +434,9 @@ class SqlPolicy:
         if isinstance(_health_check_schedule, Unset):
             health_check_schedule = UNSET
         else:
-            health_check_schedule = HealthCheckSchedule.from_dict(_health_check_schedule)
+            health_check_schedule = HealthCheckSchedule.from_dict(
+                _health_check_schedule
+            )
 
         sql_policy = cls(
             id=id,

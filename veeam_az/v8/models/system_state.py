@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SystemState(str, Enum):
+class SystemState(StrEnum):
     READY = "Ready"
     UNKNOWN = "Unknown"
     UPGRADING = "Upgrading"

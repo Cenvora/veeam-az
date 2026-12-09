@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cosmos_db_account_restorable_subresource import CosmosDbAccountRestorableSubresource
+    from ..models.cosmos_db_account_restorable_subresource import (
+        CosmosDbAccountRestorableSubresource,
+    )
 
 
 T = TypeVar("T", bound="CosmosDbAccountRestorableResource")
@@ -66,8 +68,10 @@ class CosmosDbAccountRestorableResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cosmos_db_account_restorable_subresource import CosmosDbAccountRestorableSubresource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cosmos_db_account_restorable_subresource import (
+            CosmosDbAccountRestorableSubresource,
+        )
 
         d = dict(src_dict)
         name = d.pop("name", UNSET)
@@ -81,7 +85,9 @@ class CosmosDbAccountRestorableResource:
 
         resource_type = _parse_resource_type(d.pop("resourceType", UNSET))
 
-        def _parse_subresources(data: object) -> list[CosmosDbAccountRestorableSubresource] | None | Unset:
+        def _parse_subresources(
+            data: object,
+        ) -> list[CosmosDbAccountRestorableSubresource] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -92,8 +98,10 @@ class CosmosDbAccountRestorableResource:
                 subresources_type_0 = []
                 _subresources_type_0 = data
                 for subresources_type_0_item_data in _subresources_type_0:
-                    subresources_type_0_item = CosmosDbAccountRestorableSubresource.from_dict(
-                        subresources_type_0_item_data
+                    subresources_type_0_item = (
+                        CosmosDbAccountRestorableSubresource.from_dict(
+                            subresources_type_0_item_data
+                        )
                     )
 
                     subresources_type_0.append(subresources_type_0_item)

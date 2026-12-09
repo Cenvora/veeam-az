@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PolicyCosmosDbBackupTier(str, Enum):
+class PolicyCosmosDbBackupTier(StrEnum):
     CONTINUOUS30DAYS = "Continuous30Days"
     CONTINUOUS7DAYS = "Continuous7Days"
 

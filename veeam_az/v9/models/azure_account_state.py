@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureAccountState(str, Enum):
+class AzureAccountState(StrEnum):
     CREATED = "Created"
     CREATING = "Creating"
     UNKNOWN = "Unknown"

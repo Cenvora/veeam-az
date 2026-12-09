@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RetentionDurationTypeNullable(str, Enum):
+class RetentionDurationTypeNullable(StrEnum):
     DAYS = "Days"
     MONTHS = "Months"
     UNKNOWN = "Unknown"

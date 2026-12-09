@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -102,7 +101,7 @@ class CertificateModel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         thumbprint = d.pop("thumbprint")
 
@@ -131,7 +130,7 @@ class CertificateModel:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                valid_from_type_0 = isoparse(data)
+                valid_from_type_0 = datetime.datetime.fromisoformat(data)
 
                 return valid_from_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -148,7 +147,7 @@ class CertificateModel:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                valid_by_type_0 = isoparse(data)
+                valid_by_type_0 = datetime.datetime.fromisoformat(data)
 
                 return valid_by_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -164,7 +163,9 @@ class CertificateModel:
                 return data
             return cast(bool | None | Unset, data)
 
-        automatically_generated = _parse_automatically_generated(d.pop("AutomaticallyGenerated", UNSET))
+        automatically_generated = _parse_automatically_generated(
+            d.pop("AutomaticallyGenerated", UNSET)
+        )
 
         certificate_model = cls(
             thumbprint=thumbprint,

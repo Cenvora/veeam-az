@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedDatabaseExtendedSort(str, Enum):
+class ProtectedDatabaseExtendedSort(StrEnum):
     ARCHIVESIZEASC = "ArchiveSizeAsc"
     ARCHIVESIZEDESC = "ArchiveSizeDesc"
     BACKUPSIZEASC = "BackupSizeAsc"

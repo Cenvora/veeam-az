@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -16,12 +16,12 @@ T = TypeVar("T", bound="RepositoryUpdateFromClientWithKeyVault")
 
 @_attrs_define
 class RepositoryUpdateFromClientWithKeyVault:
-    r"""
+    """
     Attributes:
-        key_vault_id (None | str | Unset): \[Applies if data stored in the repository must be encrypted using an Azure
+        key_vault_id (None | str | Unset): \\[Applies if data stored in the repository must be encrypted using an Azure
             Key Vault cryptographic key] Specifies the Microsoft Azure ID assigned to a Key Vault where a cryptographic key
             that will be used for repository encryption resides.
-        key_vault_key_uri (None | str | Unset): \[Applies if data stored in the repository must be encrypted using an
+        key_vault_key_uri (None | str | Unset): \\[Applies if data stored in the repository must be encrypted using an
             Azure Key Vault cryptographic key] Specifies the URI of the cryptographic key.
         name (None | str | Unset): Specifies the repository name.
         description (None | str | Unset): Specifies the repository description.
@@ -29,7 +29,7 @@ class RepositoryUpdateFromClientWithKeyVault:
         concurrency_limit (int | None | Unset): Specifies the maximum number of concurrent connections from worker
             instances to the repository within a backup session.
         enable_encryption (bool | Unset): Defines whether to enable encryption for the repository.
-        password (None | str | Unset): \[Applies if data stored in the repository must be encrypted using a password]
+        password (None | str | Unset): \\[Applies if data stored in the repository must be encrypted using a password]
             Specifies a password to be used for repository encryption.
         hint (None | str | Unset): Specifies a hint for the password.
         storage_consumption_limit (StorageConsumptionLimit | Unset):
@@ -128,7 +128,7 @@ class RepositoryUpdateFromClientWithKeyVault:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.storage_consumption_limit import StorageConsumptionLimit
 
         d = dict(src_dict)
@@ -212,7 +212,9 @@ class RepositoryUpdateFromClientWithKeyVault:
         if isinstance(_storage_consumption_limit, Unset):
             storage_consumption_limit = UNSET
         else:
-            storage_consumption_limit = StorageConsumptionLimit.from_dict(_storage_consumption_limit)
+            storage_consumption_limit = StorageConsumptionLimit.from_dict(
+                _storage_consumption_limit
+            )
 
         repository_update_from_client_with_key_vault = cls(
             key_vault_id=key_vault_id,

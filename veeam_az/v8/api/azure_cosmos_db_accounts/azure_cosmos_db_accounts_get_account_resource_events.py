@@ -4,7 +4,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -77,8 +77,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfCosmosDbResourceEvent | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfCosmosDbResourceEvent
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfCosmosDbResourceEvent.from_dict(response.json())
 
@@ -111,9 +118,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    PageOfCosmosDbResourceEvent | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    PageOfCosmosDbResourceEvent
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -135,14 +146,18 @@ def sync_detailed(
     from_time: datetime.datetime | Unset = UNSET,
     to_time: datetime.datetime | Unset = UNSET,
 ) -> Response[
-    PageOfCosmosDbResourceEvent | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    PageOfCosmosDbResourceEvent
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
-    r"""Get Cosmos DB Account Events
+    """Get Cosmos DB Account Events
 
      The HTTP GET request to the
     `/cloudInfrastructure/cosmosDb/{cosmosDbAccountId}/databases/{databaseRid}/resourceEvents` endpoint
     retrieves a list of create, replace and delete events for a specific database of a Cosmos DB account
-    with the specified ID. <br> <div class=\"note\"><strong>NOTE</strong> <br>This operation can only be
+    with the specified ID. <br> <div class="note"><strong>NOTE</strong> <br>This operation can only be
     performed to Cosmos DB accounts of the following kinds&#58; NoSQL, MongoDB, Apache Gremlin and
     Table.</div>
 
@@ -158,7 +173,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCosmosDbResourceEvent | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -193,13 +208,20 @@ def sync(
     database_rid: str | Unset = UNSET,
     from_time: datetime.datetime | Unset = UNSET,
     to_time: datetime.datetime | Unset = UNSET,
-) -> PageOfCosmosDbResourceEvent | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
-    r"""Get Cosmos DB Account Events
+) -> (
+    PageOfCosmosDbResourceEvent
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
+    """Get Cosmos DB Account Events
 
      The HTTP GET request to the
     `/cloudInfrastructure/cosmosDb/{cosmosDbAccountId}/databases/{databaseRid}/resourceEvents` endpoint
     retrieves a list of create, replace and delete events for a specific database of a Cosmos DB account
-    with the specified ID. <br> <div class=\"note\"><strong>NOTE</strong> <br>This operation can only be
+    with the specified ID. <br> <div class="note"><strong>NOTE</strong> <br>This operation can only be
     performed to Cosmos DB accounts of the following kinds&#58; NoSQL, MongoDB, Apache Gremlin and
     Table.</div>
 
@@ -215,7 +237,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCosmosDbResourceEvent | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -246,14 +268,18 @@ async def asyncio_detailed(
     from_time: datetime.datetime | Unset = UNSET,
     to_time: datetime.datetime | Unset = UNSET,
 ) -> Response[
-    PageOfCosmosDbResourceEvent | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    PageOfCosmosDbResourceEvent
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
-    r"""Get Cosmos DB Account Events
+    """Get Cosmos DB Account Events
 
      The HTTP GET request to the
     `/cloudInfrastructure/cosmosDb/{cosmosDbAccountId}/databases/{databaseRid}/resourceEvents` endpoint
     retrieves a list of create, replace and delete events for a specific database of a Cosmos DB account
-    with the specified ID. <br> <div class=\"note\"><strong>NOTE</strong> <br>This operation can only be
+    with the specified ID. <br> <div class="note"><strong>NOTE</strong> <br>This operation can only be
     performed to Cosmos DB accounts of the following kinds&#58; NoSQL, MongoDB, Apache Gremlin and
     Table.</div>
 
@@ -269,7 +295,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCosmosDbResourceEvent | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -302,13 +328,20 @@ async def asyncio(
     database_rid: str | Unset = UNSET,
     from_time: datetime.datetime | Unset = UNSET,
     to_time: datetime.datetime | Unset = UNSET,
-) -> PageOfCosmosDbResourceEvent | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
-    r"""Get Cosmos DB Account Events
+) -> (
+    PageOfCosmosDbResourceEvent
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
+    """Get Cosmos DB Account Events
 
      The HTTP GET request to the
     `/cloudInfrastructure/cosmosDb/{cosmosDbAccountId}/databases/{databaseRid}/resourceEvents` endpoint
     retrieves a list of create, replace and delete events for a specific database of a Cosmos DB account
-    with the specified ID. <br> <div class=\"note\"><strong>NOTE</strong> <br>This operation can only be
+    with the specified ID. <br> <div class="note"><strong>NOTE</strong> <br>This operation can only be
     performed to Cosmos DB accounts of the following kinds&#58; NoSQL, MongoDB, Apache Gremlin and
     Table.</div>
 
@@ -324,7 +357,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCosmosDbResourceEvent | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

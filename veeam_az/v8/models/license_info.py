@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.license_type import LicenseType
 from ..types import UNSET, Unset
@@ -19,7 +18,7 @@ T = TypeVar("T", bound="LicenseInfo")
 
 @_attrs_define
 class LicenseInfo:
-    r"""
+    """
     Attributes:
         license_type (LicenseType | Unset): Type of the license.
         is_free_edition (bool | Unset): Defines whether the license edition is free.
@@ -38,8 +37,8 @@ class LicenseInfo:
             contract.
         grace_period_days (int | Unset): The number of days provided to install a new license file.
         veeam_online_store_url (None | str | Unset): Link to the Veeam subscription product.
-        licensing_server (LicensingServerInfo | Unset): \[Applies if the backup appliance is managed by a Veeam Backup &
-            Replication server] Information on the Veeam Backup & Replication server managing the backup appliance.
+        licensing_server (LicensingServerInfo | Unset): \\[Applies if the backup appliance is managed by a Veeam Backup
+            & Replication server] Information on the Veeam Backup & Replication server managing the backup appliance.
     """
 
     license_type: LicenseType | Unset = UNSET
@@ -161,7 +160,7 @@ class LicenseInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.licensing_server_info import LicensingServerInfo
 
         d = dict(src_dict)
@@ -212,7 +211,7 @@ class LicenseInfo:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                license_expires_type_0 = isoparse(data)
+                license_expires_type_0 = datetime.datetime.fromisoformat(data)
 
                 return license_expires_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -248,7 +247,9 @@ class LicenseInfo:
                 return data
             return cast(None | str | Unset, data)
 
-        veeam_online_store_url = _parse_veeam_online_store_url(d.pop("veeamOnlineStoreUrl", UNSET))
+        veeam_online_store_url = _parse_veeam_online_store_url(
+            d.pop("veeamOnlineStoreUrl", UNSET)
+        )
 
         _licensing_server = d.pop("licensingServer", UNSET)
         licensing_server: LicensingServerInfo | Unset

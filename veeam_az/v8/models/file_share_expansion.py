@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FileShareExpansion(str, Enum):
+class FileShareExpansion(StrEnum):
     ACCOUNT = "Account"
     ALL = "All"
     NONE = "None"

@@ -4,7 +4,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -57,8 +57,10 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport | None
+):
     if response.status_code == 200:
         response_200 = SlaInstanceReport.from_dict(response.json())
 
@@ -86,8 +88,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -105,7 +109,9 @@ def sync_detailed(
     date_from: datetime.date,
     date_to: datetime.date,
     schedule_type: ScheduleType,
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport]:
+) -> Response[
+    ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport
+]:
     """Get SLA Compliance per VM
 
      The HTTP GET request to the `/policy/slaBased/slaInstances/{policyId}}` endpoint retrieves SLA
@@ -122,7 +128,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport]
@@ -153,7 +159,9 @@ def sync(
     date_from: datetime.date,
     date_to: datetime.date,
     schedule_type: ScheduleType,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport | None:
+) -> (
+    ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport | None
+):
     """Get SLA Compliance per VM
 
      The HTTP GET request to the `/policy/slaBased/slaInstances/{policyId}}` endpoint retrieves SLA
@@ -170,7 +178,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport
@@ -196,7 +204,9 @@ async def asyncio_detailed(
     date_from: datetime.date,
     date_to: datetime.date,
     schedule_type: ScheduleType,
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport]:
+) -> Response[
+    ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport
+]:
     """Get SLA Compliance per VM
 
      The HTTP GET request to the `/policy/slaBased/slaInstances/{policyId}}` endpoint retrieves SLA
@@ -213,7 +223,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport]
@@ -242,7 +252,9 @@ async def asyncio(
     date_from: datetime.date,
     date_to: datetime.date,
     schedule_type: ScheduleType,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport | None:
+) -> (
+    ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport | None
+):
     """Get SLA Compliance per VM
 
      The HTTP GET request to the `/policy/slaBased/slaInstances/{policyId}}` endpoint retrieves SLA
@@ -259,7 +271,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | SlaInstanceReport

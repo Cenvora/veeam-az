@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FileSharePolicyExpansion(str, Enum):
+class FileSharePolicyExpansion(StrEnum):
     ALL = "All"
     EXCLUDEDRESOURCES = "ExcludedResources"
     LASTBACKUPSESSION = "LastBackupSession"

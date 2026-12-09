@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetResourceState(str, Enum):
+class VnetResourceState(StrEnum):
     CREATED = "Created"
     DELETED = "Deleted"
     MODIFIED = "Modified"

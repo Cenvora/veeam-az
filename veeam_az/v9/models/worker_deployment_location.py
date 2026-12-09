@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -53,7 +53,7 @@ class WorkerDeploymentLocation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_subscription_id(data: object) -> None | Unset | UUID:
@@ -80,7 +80,9 @@ class WorkerDeploymentLocation:
                 return data
             return cast(None | str | Unset, data)
 
-        resource_group_name = _parse_resource_group_name(d.pop("ResourceGroupName", UNSET))
+        resource_group_name = _parse_resource_group_name(
+            d.pop("ResourceGroupName", UNSET)
+        )
 
         worker_deployment_location = cls(
             subscription_id=subscription_id,

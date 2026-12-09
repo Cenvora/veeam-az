@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.new_oauth_2_account_from_client_prompt import NewOauth2AccountFromClientPrompt
+from ..models.new_oauth_2_account_from_client_prompt import (
+    NewOauth2AccountFromClientPrompt,
+)
 from ..models.o_auth_2_mail_service_kind import OAuth2MailServiceKind
 from ..types import UNSET, Unset
 
@@ -90,7 +92,7 @@ class NewOauth2AccountFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         kind = OAuth2MailServiceKind(d.pop("kind"))
 

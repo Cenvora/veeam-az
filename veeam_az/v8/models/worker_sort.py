@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerSort(str, Enum):
+class WorkerSort(StrEnum):
     INSTANCETYPEASC = "InstanceTypeAsc"
     INSTANCETYPEDESC = "InstanceTypeDesc"
     IPASC = "IpAsc"

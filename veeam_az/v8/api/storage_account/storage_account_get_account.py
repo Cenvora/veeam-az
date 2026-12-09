@@ -2,11 +2,13 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.async_operation_of_nullable_storage_account import AsyncOperationOfNullableStorageAccount
+from ...models.async_operation_of_nullable_storage_account import (
+    AsyncOperationOfNullableStorageAccount,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -52,7 +54,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     AsyncOperationOfNullableStorageAccount
     | ProblemDetails400
@@ -99,7 +101,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
     AsyncOperationOfNullableStorageAccount
     | ProblemDetails400
@@ -142,7 +144,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfNullableStorageAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | StorageAccount]
@@ -188,7 +190,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfNullableStorageAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | StorageAccount
@@ -228,7 +230,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfNullableStorageAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | StorageAccount]
@@ -272,7 +274,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfNullableStorageAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | StorageAccount

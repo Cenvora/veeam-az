@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -49,7 +49,9 @@ class UpdatedVnetPolicyFromClient:
     retention_period_weeks: int | None | Unset = UNSET
     retention_period_months: int | None | Unset = UNSET
     target_repository_id: None | str | Unset = UNSET
-    additional_protected_resources: list[VnetPolicyAdditionalProtectedResourcesFromClient] | None | Unset = UNSET
+    additional_protected_resources: (
+        list[VnetPolicyAdditionalProtectedResourcesFromClient] | None | Unset
+    ) = UNSET
     policy_notification_settings: PolicyNotificationSettings | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -100,9 +102,15 @@ class UpdatedVnetPolicyFromClient:
             additional_protected_resources = UNSET
         elif isinstance(self.additional_protected_resources, list):
             additional_protected_resources = []
-            for additional_protected_resources_type_0_item_data in self.additional_protected_resources:
-                additional_protected_resources_type_0_item = additional_protected_resources_type_0_item_data.to_dict()
-                additional_protected_resources.append(additional_protected_resources_type_0_item)
+            for (
+                additional_protected_resources_type_0_item_data
+            ) in self.additional_protected_resources:
+                additional_protected_resources_type_0_item = (
+                    additional_protected_resources_type_0_item_data.to_dict()
+                )
+                additional_protected_resources.append(
+                    additional_protected_resources_type_0_item
+                )
 
         else:
             additional_protected_resources = self.additional_protected_resources
@@ -139,7 +147,7 @@ class UpdatedVnetPolicyFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.policy_notification_settings import PolicyNotificationSettings
         from ..models.vnet_policy_additional_protected_resources_from_client import (
             VnetPolicyAdditionalProtectedResourcesFromClient,
@@ -159,7 +167,9 @@ class UpdatedVnetPolicyFromClient:
                 return data
             return cast(bool | None, data)
 
-        auto_discover_subscriptions = _parse_auto_discover_subscriptions(d.pop("autoDiscoverSubscriptions"))
+        auto_discover_subscriptions = _parse_auto_discover_subscriptions(
+            d.pop("autoDiscoverSubscriptions")
+        )
 
         def _parse_backup_interval_minutes(data: object) -> int | None | Unset:
             if data is None:
@@ -168,7 +178,9 @@ class UpdatedVnetPolicyFromClient:
                 return data
             return cast(int | None | Unset, data)
 
-        backup_interval_minutes = _parse_backup_interval_minutes(d.pop("backupIntervalMinutes", UNSET))
+        backup_interval_minutes = _parse_backup_interval_minutes(
+            d.pop("backupIntervalMinutes", UNSET)
+        )
 
         def _parse_backup_interval_hours(data: object) -> int | None | Unset:
             if data is None:
@@ -177,7 +189,9 @@ class UpdatedVnetPolicyFromClient:
                 return data
             return cast(int | None | Unset, data)
 
-        backup_interval_hours = _parse_backup_interval_hours(d.pop("backupIntervalHours", UNSET))
+        backup_interval_hours = _parse_backup_interval_hours(
+            d.pop("backupIntervalHours", UNSET)
+        )
 
         def _parse_retention_period_days(data: object) -> int | None | Unset:
             if data is None:
@@ -186,7 +200,9 @@ class UpdatedVnetPolicyFromClient:
                 return data
             return cast(int | None | Unset, data)
 
-        retention_period_days = _parse_retention_period_days(d.pop("retentionPeriodDays", UNSET))
+        retention_period_days = _parse_retention_period_days(
+            d.pop("retentionPeriodDays", UNSET)
+        )
 
         def _parse_retention_period_weeks(data: object) -> int | None | Unset:
             if data is None:
@@ -195,7 +211,9 @@ class UpdatedVnetPolicyFromClient:
                 return data
             return cast(int | None | Unset, data)
 
-        retention_period_weeks = _parse_retention_period_weeks(d.pop("retentionPeriodWeeks", UNSET))
+        retention_period_weeks = _parse_retention_period_weeks(
+            d.pop("retentionPeriodWeeks", UNSET)
+        )
 
         def _parse_retention_period_months(data: object) -> int | None | Unset:
             if data is None:
@@ -204,7 +222,9 @@ class UpdatedVnetPolicyFromClient:
                 return data
             return cast(int | None | Unset, data)
 
-        retention_period_months = _parse_retention_period_months(d.pop("retentionPeriodMonths", UNSET))
+        retention_period_months = _parse_retention_period_months(
+            d.pop("retentionPeriodMonths", UNSET)
+        )
 
         def _parse_target_repository_id(data: object) -> None | str | Unset:
             if data is None:
@@ -213,7 +233,9 @@ class UpdatedVnetPolicyFromClient:
                 return data
             return cast(None | str | Unset, data)
 
-        target_repository_id = _parse_target_repository_id(d.pop("targetRepositoryId", UNSET))
+        target_repository_id = _parse_target_repository_id(
+            d.pop("targetRepositoryId", UNSET)
+        )
 
         def _parse_additional_protected_resources(
             data: object,
@@ -227,19 +249,26 @@ class UpdatedVnetPolicyFromClient:
                     raise TypeError()
                 additional_protected_resources_type_0 = []
                 _additional_protected_resources_type_0 = data
-                for additional_protected_resources_type_0_item_data in _additional_protected_resources_type_0:
+                for (
+                    additional_protected_resources_type_0_item_data
+                ) in _additional_protected_resources_type_0:
                     additional_protected_resources_type_0_item = (
                         VnetPolicyAdditionalProtectedResourcesFromClient.from_dict(
                             additional_protected_resources_type_0_item_data
                         )
                     )
 
-                    additional_protected_resources_type_0.append(additional_protected_resources_type_0_item)
+                    additional_protected_resources_type_0.append(
+                        additional_protected_resources_type_0_item
+                    )
 
                 return additional_protected_resources_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[VnetPolicyAdditionalProtectedResourcesFromClient] | None | Unset, data)
+            return cast(
+                list[VnetPolicyAdditionalProtectedResourcesFromClient] | None | Unset,
+                data,
+            )
 
         additional_protected_resources = _parse_additional_protected_resources(
             d.pop("additionalProtectedResources", UNSET)
@@ -250,7 +279,9 @@ class UpdatedVnetPolicyFromClient:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
         updated_vnet_policy_from_client = cls(
             is_enabled=is_enabled,

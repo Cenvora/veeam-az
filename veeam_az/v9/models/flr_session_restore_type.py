@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FlrSessionRestoreType(str, Enum):
+class FlrSessionRestoreType(StrEnum):
     KEEP = "Keep"
     OVERWRITE = "Overwrite"
 

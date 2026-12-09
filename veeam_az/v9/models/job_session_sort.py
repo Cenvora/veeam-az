@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class JobSessionSort(str, Enum):
+class JobSessionSort(StrEnum):
     DURATIONASC = "DurationAsc"
     DURATIONDESC = "DurationDesc"
     IDASC = "IdAsc"

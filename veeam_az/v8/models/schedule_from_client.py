@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -23,19 +23,19 @@ T = TypeVar("T", bound="ScheduleFromClient")
 
 @_attrs_define
 class ScheduleFromClient:
-    r"""Specifies the schedule for the backup policy.
+    """Specifies the schedule for the backup policy.
 
     Attributes:
         frequency_type (FrequencyType | Unset): Specifies the frequency type.
         daily_time (None | str | Unset): Specifies the time when the backup policy will run.
         daily_type (DailyTypeNullable | Unset): Specifies the days when the backup policy will run.
-        selected_days (list[DayOfWeek] | None | Unset): \[Applies if the *SelectedDays* value is specified for the
+        selected_days (list[DayOfWeek] | None | Unset): \\[Applies if the *SelectedDays* value is specified for the
             `DailyType` parameter] Specifies the days of the week when the backup policy will run.
         monthly_time (None | str | Unset): Date when the backup policy will run.
         monthly_type (MonthlyTypeNullable | Unset): Specifies the day of the month when the backup policy will run.
-        monthly_day_of_week (DayOfWeekNullable | Unset): \[Applies if one of the *First*, *Second*, *Third*, *Fourth* or
-            *Last* values is specified for the `type` parameter] Specifies the days of the week when the backup policy will
-            run.
+        monthly_day_of_week (DayOfWeekNullable | Unset): \\[Applies if one of the *First*, *Second*, *Third*, *Fourth*
+            or *Last* values is specified for the `type` parameter] Specifies the days of the week when the backup policy
+            will run.
         monthly_day (int | None | Unset): Specifies the ordinal number of the day of the month when the backup policy
             will run.
         monthly_last_day (bool | None | Unset): Defines whether the backup policy will run on the last day of every
@@ -173,7 +173,7 @@ class ScheduleFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_window_settings import BackupWindowSettings
 
         d = dict(src_dict)
@@ -211,7 +211,9 @@ class ScheduleFromClient:
                 selected_days_type_0 = []
                 _selected_days_type_0 = data
                 for selected_days_type_0_item_data in _selected_days_type_0:
-                    selected_days_type_0_item = DayOfWeek(selected_days_type_0_item_data)
+                    selected_days_type_0_item = DayOfWeek(
+                        selected_days_type_0_item_data
+                    )
 
                     selected_days_type_0.append(selected_days_type_0_item)
 
@@ -274,7 +276,9 @@ class ScheduleFromClient:
                 selected_months_type_0 = []
                 _selected_months_type_0 = data
                 for selected_months_type_0_item_data in _selected_months_type_0:
-                    selected_months_type_0_item = Month(selected_months_type_0_item_data)
+                    selected_months_type_0_item = Month(
+                        selected_months_type_0_item_data
+                    )
 
                     selected_months_type_0.append(selected_months_type_0_item)
 
@@ -306,7 +310,9 @@ class ScheduleFromClient:
         if isinstance(_periodical_schedule_window, Unset):
             periodical_schedule_window = UNSET
         else:
-            periodical_schedule_window = BackupWindowSettings.from_dict(_periodical_schedule_window)
+            periodical_schedule_window = BackupWindowSettings.from_dict(
+                _periodical_schedule_window
+            )
 
         schedule_from_client = cls(
             frequency_type=frequency_type,

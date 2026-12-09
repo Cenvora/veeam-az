@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbAccountType(str, Enum):
+class CosmosDbAccountType(StrEnum):
     GREMLIN = "Gremlin"
     MONGORU = "MongoRU"
     NOSQL = "NoSql"

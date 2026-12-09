@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -134,7 +133,7 @@ class ConfigurationRestorePointMetadata:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         product_version = d.pop("productVersion")
 
@@ -171,7 +170,7 @@ class ConfigurationRestorePointMetadata:
         if isinstance(_creation_time_utc, Unset):
             creation_time_utc = UNSET
         else:
-            creation_time_utc = isoparse(_creation_time_utc)
+            creation_time_utc = datetime.datetime.fromisoformat(_creation_time_utc)
 
         is_version_error = d.pop("isVersionError", UNSET)
 
@@ -182,7 +181,9 @@ class ConfigurationRestorePointMetadata:
                 return data
             return cast(None | str | Unset, data)
 
-        version_error_message = _parse_version_error_message(d.pop("versionErrorMessage", UNSET))
+        version_error_message = _parse_version_error_message(
+            d.pop("versionErrorMessage", UNSET)
+        )
 
         configuration_restore_point_metadata = cls(
             product_version=product_version,

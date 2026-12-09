@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PolicyType(str, Enum):
+class PolicyType(StrEnum):
     AZURESQL = "AzureSql"
     COSMOSDB = "CosmosDb"
     FILESHARES = "FileShares"

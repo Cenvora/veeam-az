@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.rest_sql_policy_server_from_client import RESTSqlPolicyServerFromClient
+    from ..models.rest_sql_policy_server_from_client import (
+        RESTSqlPolicyServerFromClient,
+    )
     from ..models.sql_policy_database_from_client import SqlPolicyDatabaseFromClient
 
 
@@ -17,7 +19,7 @@ T = TypeVar("T", bound="SqlPolicyBackupItemsFromClient")
 
 @_attrs_define
 class SqlPolicyBackupItemsFromClient:
-    r"""\[Applies if the *SelectedItems* value is specified for the `backupType` parameter] Specifies information on Azure
+    """\\[Applies if the *SelectedItems* value is specified for the `backupType` parameter] Specifies information on Azure
     resources to protect by the backup policy.
 
         Attributes:
@@ -64,13 +66,17 @@ class SqlPolicyBackupItemsFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_sql_policy_server_from_client import RESTSqlPolicyServerFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.rest_sql_policy_server_from_client import (
+            RESTSqlPolicyServerFromClient,
+        )
         from ..models.sql_policy_database_from_client import SqlPolicyDatabaseFromClient
 
         d = dict(src_dict)
 
-        def _parse_databases(data: object) -> list[SqlPolicyDatabaseFromClient] | None | Unset:
+        def _parse_databases(
+            data: object,
+        ) -> list[SqlPolicyDatabaseFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -81,7 +87,9 @@ class SqlPolicyBackupItemsFromClient:
                 databases_type_0 = []
                 _databases_type_0 = data
                 for databases_type_0_item_data in _databases_type_0:
-                    databases_type_0_item = SqlPolicyDatabaseFromClient.from_dict(databases_type_0_item_data)
+                    databases_type_0_item = SqlPolicyDatabaseFromClient.from_dict(
+                        databases_type_0_item_data
+                    )
 
                     databases_type_0.append(databases_type_0_item)
 
@@ -92,7 +100,9 @@ class SqlPolicyBackupItemsFromClient:
 
         databases = _parse_databases(d.pop("databases", UNSET))
 
-        def _parse_sql_servers(data: object) -> list[RESTSqlPolicyServerFromClient] | None | Unset:
+        def _parse_sql_servers(
+            data: object,
+        ) -> list[RESTSqlPolicyServerFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -103,7 +113,9 @@ class SqlPolicyBackupItemsFromClient:
                 sql_servers_type_0 = []
                 _sql_servers_type_0 = data
                 for sql_servers_type_0_item_data in _sql_servers_type_0:
-                    sql_servers_type_0_item = RESTSqlPolicyServerFromClient.from_dict(sql_servers_type_0_item_data)
+                    sql_servers_type_0_item = RESTSqlPolicyServerFromClient.from_dict(
+                        sql_servers_type_0_item_data
+                    )
 
                     sql_servers_type_0.append(sql_servers_type_0_item)
 

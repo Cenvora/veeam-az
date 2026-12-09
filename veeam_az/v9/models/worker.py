@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -14,7 +14,7 @@ T = TypeVar("T", bound="Worker")
 
 @_attrs_define
 class Worker:
-    r"""
+    """
     Attributes:
         resource_id (None | str | Unset): Resource ID of the worker instance.
         name (None | str | Unset): Name of the worker instance.
@@ -22,7 +22,7 @@ class Worker:
         network (None | str | Unset): Name of the network to which the worker instance is connected.
         subnet_name (None | str | Unset): Name of the subnet to which the worker instance is connected.
         instance_type (None | str | Unset): Type of the worker instance.
-        availability_zone (None | str | Unset): \[Returned only if the availability zone is defined for the workers]
+        availability_zone (None | str | Unset): \\[Returned only if the availability zone is defined for the workers]
             Availability zone of an Azure region where the worker instance is launched.
         status (WorkerStatus | Unset): Status of the worker instance.
         region (None | str | Unset): Name of the Azure region where the worker instance is launched.
@@ -134,7 +134,7 @@ class Worker:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_resource_id(data: object) -> None | str | Unset:

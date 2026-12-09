@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -52,8 +52,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfVmProtectionPolicy
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfVmProtectionPolicy.from_dict(response.json())
 
@@ -81,8 +87,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -98,7 +106,9 @@ def sync_detailed(
     virtual_machine_id: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Collection of SLA-Based Backup Policies
 
      The HTTP GET request to the `/policy/slaBased/virtualMachines` endpoint retrieves a list of SLA-
@@ -116,7 +126,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -143,7 +153,13 @@ def sync(
     virtual_machine_id: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfVmProtectionPolicy
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of SLA-Based Backup Policies
 
      The HTTP GET request to the `/policy/slaBased/virtualMachines` endpoint retrieves a list of SLA-
@@ -161,7 +177,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -183,7 +199,9 @@ async def asyncio_detailed(
     virtual_machine_id: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Collection of SLA-Based Backup Policies
 
      The HTTP GET request to the `/policy/slaBased/virtualMachines` endpoint retrieves a list of SLA-
@@ -201,7 +219,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -226,7 +244,13 @@ async def asyncio(
     virtual_machine_id: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfVmProtectionPolicy
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of SLA-Based Backup Policies
 
      The HTTP GET request to the `/policy/slaBased/virtualMachines` endpoint retrieves a list of SLA-
@@ -244,7 +268,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfVmProtectionPolicy | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

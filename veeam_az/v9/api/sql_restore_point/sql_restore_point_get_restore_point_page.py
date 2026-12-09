@@ -2,7 +2,7 @@ import datetime
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -44,7 +44,9 @@ def _get_kwargs(
     elif isinstance(data_retrieval_statuses, list):
         json_data_retrieval_statuses = []
         for data_retrieval_statuses_type_0_item_data in data_retrieval_statuses:
-            data_retrieval_statuses_type_0_item = data_retrieval_statuses_type_0_item_data.value
+            data_retrieval_statuses_type_0_item = (
+                data_retrieval_statuses_type_0_item_data.value
+            )
             json_data_retrieval_statuses.append(data_retrieval_statuses_type_0_item)
 
     else:
@@ -91,8 +93,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfSqlRestorePoint
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfSqlRestorePoint.from_dict(response.json())
 
@@ -120,8 +128,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -141,7 +151,9 @@ def sync_detailed(
     limit: int | Unset = UNSET,
     storage_access_tier: list[StorageAccessTier] | None | Unset = UNSET,
     immutability_enabled: bool | Unset = UNSET,
-) -> Response[PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get SQL Database Restore Points
 
      The HTTP GET request to the `/restorePoints/sql` endpoint retrieves a list of restore points created
@@ -159,7 +171,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -194,7 +206,13 @@ def sync(
     limit: int | Unset = UNSET,
     storage_access_tier: list[StorageAccessTier] | None | Unset = UNSET,
     immutability_enabled: bool | Unset = UNSET,
-) -> PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfSqlRestorePoint
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get SQL Database Restore Points
 
      The HTTP GET request to the `/restorePoints/sql` endpoint retrieves a list of restore points created
@@ -212,7 +230,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -242,7 +260,9 @@ async def asyncio_detailed(
     limit: int | Unset = UNSET,
     storage_access_tier: list[StorageAccessTier] | None | Unset = UNSET,
     immutability_enabled: bool | Unset = UNSET,
-) -> Response[PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get SQL Database Restore Points
 
      The HTTP GET request to the `/restorePoints/sql` endpoint retrieves a list of restore points created
@@ -260,7 +280,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -293,7 +313,13 @@ async def asyncio(
     limit: int | Unset = UNSET,
     storage_access_tier: list[StorageAccessTier] | None | Unset = UNSET,
     immutability_enabled: bool | Unset = UNSET,
-) -> PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfSqlRestorePoint
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get SQL Database Restore Points
 
      The HTTP GET request to the `/restorePoints/sql` endpoint retrieves a list of restore points created
@@ -311,7 +337,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfSqlRestorePoint | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

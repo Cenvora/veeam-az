@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.backup_type_nullable import BackupTypeNullable
 from ..models.job_status import JobStatus
@@ -214,7 +213,7 @@ class FileSharePolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.daily_file_share_schedule import DailyFileShareSchedule
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
         from ..models.monthly_file_share_schedule import MonthlyFileShareSchedule
@@ -262,7 +261,9 @@ class FileSharePolicy:
         else:
             indexing_status = JobStatus(_indexing_status)
 
-        def _parse_next_execution_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_next_execution_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -270,14 +271,16 @@ class FileSharePolicy:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_execution_time_type_0 = isoparse(data)
+                next_execution_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_execution_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        next_execution_time = _parse_next_execution_time(d.pop("nextExecutionTime", UNSET))
+        next_execution_time = _parse_next_execution_time(
+            d.pop("nextExecutionTime", UNSET)
+        )
 
         def _parse_field_links(data: object) -> LinksDictionaryType0 | None | Unset:
             if data is None:
@@ -287,7 +290,9 @@ class FileSharePolicy:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -328,7 +333,9 @@ class FileSharePolicy:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
         def _parse_is_enabled(data: object) -> bool | None | Unset:
             if data is None:

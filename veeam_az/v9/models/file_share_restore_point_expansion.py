@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FileShareRestorePointExpansion(str, Enum):
+class FileShareRestorePointExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     VBRBACKUP = "VbrBackup"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -28,7 +28,9 @@ class LicenseExportOptions:
         elif isinstance(self.licensed_resource_ids, list):
             licensed_resource_ids = []
             for licensed_resource_ids_type_0_item_data in self.licensed_resource_ids:
-                licensed_resource_ids_type_0_item = str(licensed_resource_ids_type_0_item_data)
+                licensed_resource_ids_type_0_item = str(
+                    licensed_resource_ids_type_0_item_data
+                )
                 licensed_resource_ids.append(licensed_resource_ids_type_0_item)
 
         else:
@@ -43,7 +45,7 @@ class LicenseExportOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_licensed_resource_ids(data: object) -> list[UUID] | None | Unset:
@@ -56,17 +58,25 @@ class LicenseExportOptions:
                     raise TypeError()
                 licensed_resource_ids_type_0 = []
                 _licensed_resource_ids_type_0 = data
-                for licensed_resource_ids_type_0_item_data in _licensed_resource_ids_type_0:
-                    licensed_resource_ids_type_0_item = UUID(licensed_resource_ids_type_0_item_data)
+                for (
+                    licensed_resource_ids_type_0_item_data
+                ) in _licensed_resource_ids_type_0:
+                    licensed_resource_ids_type_0_item = UUID(
+                        licensed_resource_ids_type_0_item_data
+                    )
 
-                    licensed_resource_ids_type_0.append(licensed_resource_ids_type_0_item)
+                    licensed_resource_ids_type_0.append(
+                        licensed_resource_ids_type_0_item
+                    )
 
                 return licensed_resource_ids_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[UUID] | None | Unset, data)
 
-        licensed_resource_ids = _parse_licensed_resource_ids(d.pop("licensedResourceIds", UNSET))
+        licensed_resource_ids = _parse_licensed_resource_ids(
+            d.pop("licensedResourceIds", UNSET)
+        )
 
         license_export_options = cls(
             licensed_resource_ids=licensed_resource_ids,

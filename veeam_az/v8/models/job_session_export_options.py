@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.job_status import JobStatus
 from ..models.session_type import SessionType
@@ -146,7 +145,7 @@ class JobSessionExportOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_job_session_ids(data: object) -> list[str] | None | Unset:
@@ -225,7 +224,9 @@ class JobSessionExportOptions:
                 session_types_type_0 = []
                 _session_types_type_0 = data
                 for session_types_type_0_item_data in _session_types_type_0:
-                    session_types_type_0_item = SessionType(session_types_type_0_item_data)
+                    session_types_type_0_item = SessionType(
+                        session_types_type_0_item_data
+                    )
 
                     session_types_type_0.append(session_types_type_0_item)
 
@@ -247,7 +248,9 @@ class JobSessionExportOptions:
                 workload_types_type_0 = []
                 _workload_types_type_0 = data
                 for workload_types_type_0_item_data in _workload_types_type_0:
-                    workload_types_type_0_item = WorkloadType(workload_types_type_0_item_data)
+                    workload_types_type_0_item = WorkloadType(
+                        workload_types_type_0_item_data
+                    )
 
                     workload_types_type_0.append(workload_types_type_0_item)
 
@@ -266,7 +269,7 @@ class JobSessionExportOptions:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                from_utc_type_0 = isoparse(data)
+                from_utc_type_0 = datetime.datetime.fromisoformat(data)
 
                 return from_utc_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -283,7 +286,7 @@ class JobSessionExportOptions:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                to_utc_type_0 = isoparse(data)
+                to_utc_type_0 = datetime.datetime.fromisoformat(data)
 
                 return to_utc_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

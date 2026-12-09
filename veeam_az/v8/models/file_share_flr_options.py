@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -64,7 +64,7 @@ class FileShareFlrOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_reason(data: object) -> None | str | Unset:
@@ -83,7 +83,9 @@ class FileShareFlrOptions:
                 return data
             return cast(None | str | Unset, data)
 
-        target_file_share_id = _parse_target_file_share_id(d.pop("targetFileShareId", UNSET))
+        target_file_share_id = _parse_target_file_share_id(
+            d.pop("targetFileShareId", UNSET)
+        )
 
         service_account_id = d.pop("serviceAccountId", UNSET)
 
@@ -94,7 +96,9 @@ class FileShareFlrOptions:
                 return data
             return cast(None | str | Unset, data)
 
-        source_service_account_id = _parse_source_service_account_id(d.pop("sourceServiceAccountId", UNSET))
+        source_service_account_id = _parse_source_service_account_id(
+            d.pop("sourceServiceAccountId", UNSET)
+        )
 
         file_share_flr_options = cls(
             reason=reason,

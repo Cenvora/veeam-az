@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -62,7 +62,7 @@ class DataRetrievalOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         data_retrieval_priority = DataRetrievalPriority(d.pop("dataRetrievalPriority"))
 
@@ -86,7 +86,9 @@ class DataRetrievalOptions:
                 return data
             return cast(bool | None | Unset, data)
 
-        notify_after_complete = _parse_notify_after_complete(d.pop("notifyAfterComplete", UNSET))
+        notify_after_complete = _parse_notify_after_complete(
+            d.pop("notifyAfterComplete", UNSET)
+        )
 
         data_retrieval_options = cls(
             data_retrieval_priority=data_retrieval_priority,

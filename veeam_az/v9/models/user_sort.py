@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserSort(str, Enum):
+class UserSort(StrEnum):
     ACCOUNTTYPEASC = "AccountTypeAsc"
     ACCOUNTTYPEDESC = "AccountTypeDesc"
     DESCRIPTIONASC = "DescriptionAsc"

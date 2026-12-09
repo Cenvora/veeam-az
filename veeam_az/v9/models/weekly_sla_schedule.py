@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,12 +16,12 @@ T = TypeVar("T", bound="WeeklySlaSchedule")
 
 @_attrs_define
 class WeeklySlaSchedule:
-    r"""Specifies the weekly schedule settings.
+    """Specifies the weekly schedule settings.
 
     Attributes:
         schedule_enabled (bool | Unset): Defines whether the weekly schedule is enabled in the template.
         daily_type (DailyType | Unset): Specifies the frequency type.
-        selected_days (list[DayOfWeek] | None | Unset): \[Applies if the *SelectedDays* value is specified for the
+        selected_days (list[DayOfWeek] | None | Unset): \\[Applies if the *SelectedDays* value is specified for the
             `DailyType` parameter] Specifies the days of the week on which the restore points will be created.
         store_for (int | Unset): Specifies the time period (in number of time units) during which Veeam Backup for
             Microsoft Azure will keep the created restore points. **Note**&#58; For the `createUnit` parameter, you can only
@@ -78,7 +78,7 @@ class WeeklySlaSchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         schedule_enabled = d.pop("scheduleEnabled", UNSET)
 
@@ -100,7 +100,9 @@ class WeeklySlaSchedule:
                 selected_days_type_0 = []
                 _selected_days_type_0 = data
                 for selected_days_type_0_item_data in _selected_days_type_0:
-                    selected_days_type_0_item = DayOfWeek(selected_days_type_0_item_data)
+                    selected_days_type_0_item = DayOfWeek(
+                        selected_days_type_0_item_data
+                    )
 
                     selected_days_type_0.append(selected_days_type_0_item)
 

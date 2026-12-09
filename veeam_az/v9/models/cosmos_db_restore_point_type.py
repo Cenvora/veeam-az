@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbRestorePointType(str, Enum):
+class CosmosDbRestorePointType(StrEnum):
     BACKUP = "Backup"
     CONTINUOUS = "Continuous"
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LicenseType(str, Enum):
+class LicenseType(StrEnum):
     EXTERNALVBR = "ExternalVbr"
     FREE = "Free"
     METEREDBILLING = "MeteredBilling"

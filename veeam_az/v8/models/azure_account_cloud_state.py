@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureAccountCloudState(str, Enum):
+class AzureAccountCloudState(StrEnum):
     CERTIFICATEMISMATCH = "CertificateMismatch"
     EXPIREDCERTIFICATE = "ExpiredCertificate"
     EXPIREDCLIENTSECRET = "ExpiredClientSecret"

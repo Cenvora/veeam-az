@@ -3,7 +3,7 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -31,8 +31,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    Any
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     if response.status_code == 202:
         response_202 = cast(Any, None)
         return response_202
@@ -64,8 +71,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -79,12 +88,14 @@ def sync_detailed(
     search_task_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
-    r"""Continue Search Task
+) -> Response[
+    Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+]:
+    """Continue Search Task
 
      The HTTP POST request to the `/api/v9/flr/{flrSessionId}/search/{searchTaskId}/nextPage` endpoint
     allows you to continue the search task with the specified ID.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>To view the results of the continued search, send the HTTP
+    class="note"><strong>NOTE</strong> <br>To view the results of the continued search, send the HTTP
     GET request to the [Get Search
     Results](#tag/LicenseAgreement/operation/FlrSession_SearchTaskGetResults) endpoint.</div>
 
@@ -94,7 +105,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -117,12 +128,19 @@ def sync(
     search_task_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
-    r"""Continue Search Task
+) -> (
+    Any
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
+    """Continue Search Task
 
      The HTTP POST request to the `/api/v9/flr/{flrSessionId}/search/{searchTaskId}/nextPage` endpoint
     allows you to continue the search task with the specified ID.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>To view the results of the continued search, send the HTTP
+    class="note"><strong>NOTE</strong> <br>To view the results of the continued search, send the HTTP
     GET request to the [Get Search
     Results](#tag/LicenseAgreement/operation/FlrSession_SearchTaskGetResults) endpoint.</div>
 
@@ -132,7 +150,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -150,12 +168,14 @@ async def asyncio_detailed(
     search_task_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
-    r"""Continue Search Task
+) -> Response[
+    Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+]:
+    """Continue Search Task
 
      The HTTP POST request to the `/api/v9/flr/{flrSessionId}/search/{searchTaskId}/nextPage` endpoint
     allows you to continue the search task with the specified ID.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>To view the results of the continued search, send the HTTP
+    class="note"><strong>NOTE</strong> <br>To view the results of the continued search, send the HTTP
     GET request to the [Get Search
     Results](#tag/LicenseAgreement/operation/FlrSession_SearchTaskGetResults) endpoint.</div>
 
@@ -165,7 +185,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -186,12 +206,19 @@ async def asyncio(
     search_task_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
-    r"""Continue Search Task
+) -> (
+    Any
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
+    """Continue Search Task
 
      The HTTP POST request to the `/api/v9/flr/{flrSessionId}/search/{searchTaskId}/nextPage` endpoint
     allows you to continue the search task with the specified ID.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>To view the results of the continued search, send the HTTP
+    class="note"><strong>NOTE</strong> <br>To view the results of the continued search, send the HTTP
     GET request to the [Get Search
     Results](#tag/LicenseAgreement/operation/FlrSession_SearchTaskGetResults) endpoint.</div>
 
@@ -201,7 +228,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

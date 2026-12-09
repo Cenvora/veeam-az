@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -55,8 +55,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfStorageTemplate
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfStorageTemplate.from_dict(response.json())
 
@@ -84,8 +90,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -101,7 +109,9 @@ def sync_detailed(
     repository_id: None | Unset | UUID = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Collection of Storage Templates
 
      The HTTP GET request to the `/policyTemplates/storageTemplate` endpoint retrieves a list of storage
@@ -116,7 +126,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -143,7 +153,13 @@ def sync(
     repository_id: None | Unset | UUID = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfStorageTemplate
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Storage Templates
 
      The HTTP GET request to the `/policyTemplates/storageTemplate` endpoint retrieves a list of storage
@@ -158,7 +174,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -180,7 +196,9 @@ async def asyncio_detailed(
     repository_id: None | Unset | UUID = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Collection of Storage Templates
 
      The HTTP GET request to the `/policyTemplates/storageTemplate` endpoint retrieves a list of storage
@@ -195,7 +213,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -220,7 +238,13 @@ async def asyncio(
     repository_id: None | Unset | UUID = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfStorageTemplate
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Storage Templates
 
      The HTTP GET request to the `/policyTemplates/storageTemplate` endpoint retrieves a list of storage
@@ -235,7 +259,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfStorageTemplate | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

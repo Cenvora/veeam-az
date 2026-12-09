@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetResourceType(str, Enum):
+class VnetResourceType(StrEnum):
     NETWORKINTERFACE = "NetworkInterface"
     NETWORKSECURITYGROUP = "NetworkSecurityGroup"
     PUBLICIPADDRESS = "PublicIpAddress"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class OSType(str, Enum):
+class OSType(StrEnum):
     LINUX = "Linux"
     UNKNOWN = "Unknown"
     WINDOWS = "Windows"

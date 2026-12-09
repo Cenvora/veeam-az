@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbEventsSort(str, Enum):
+class CosmosDbEventsSort(StrEnum):
     EVENTTIMEASC = "EventTimeAsc"
     EVENTTIMEDESC = "EventTimeDesc"
 

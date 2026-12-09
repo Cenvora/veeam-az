@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -55,8 +55,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfNetworkSecurityGroup | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfNetworkSecurityGroup
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfNetworkSecurityGroup.from_dict(response.json())
 
@@ -84,8 +90,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfNetworkSecurityGroup | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfNetworkSecurityGroup
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -102,7 +113,12 @@ def sync_detailed(
     service_account_id: str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfNetworkSecurityGroup | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfNetworkSecurityGroup
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Collection of Network Security Groups
 
      The HTTP GET request to the `/cloudInfrastructure/networkSecurityGroups` endpoint retrieves a list
@@ -117,7 +133,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfNetworkSecurityGroup | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -146,7 +162,13 @@ def sync(
     service_account_id: str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfNetworkSecurityGroup | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfNetworkSecurityGroup
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Network Security Groups
 
      The HTTP GET request to the `/cloudInfrastructure/networkSecurityGroups` endpoint retrieves a list
@@ -161,7 +183,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfNetworkSecurityGroup | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -185,7 +207,12 @@ async def asyncio_detailed(
     service_account_id: str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfNetworkSecurityGroup | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfNetworkSecurityGroup
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Collection of Network Security Groups
 
      The HTTP GET request to the `/cloudInfrastructure/networkSecurityGroups` endpoint retrieves a list
@@ -200,7 +227,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfNetworkSecurityGroup | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -227,7 +254,13 @@ async def asyncio(
     service_account_id: str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfNetworkSecurityGroup | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfNetworkSecurityGroup
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Network Security Groups
 
      The HTTP GET request to the `/cloudInfrastructure/networkSecurityGroups` endpoint retrieves a list
@@ -242,7 +275,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfNetworkSecurityGroup | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

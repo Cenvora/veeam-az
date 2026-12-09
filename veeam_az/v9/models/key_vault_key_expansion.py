@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class KeyVaultKeyExpansion(str, Enum):
+class KeyVaultKeyExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     VERSIONS = "Versions"

@@ -2,11 +2,13 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.async_operation_of_protected_virtual_machine import AsyncOperationOfProtectedVirtualMachine
+from ...models.async_operation_of_protected_virtual_machine import (
+    AsyncOperationOfProtectedVirtualMachine,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -44,7 +46,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     AsyncOperationOfProtectedVirtualMachine
     | ProblemDetails400
@@ -60,7 +62,9 @@ def _parse_response(
         return response_200
 
     if response.status_code == 202:
-        response_202 = AsyncOperationOfProtectedVirtualMachine.from_dict(response.json())
+        response_202 = AsyncOperationOfProtectedVirtualMachine.from_dict(
+            response.json()
+        )
 
         return response_202
 
@@ -91,7 +95,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
     AsyncOperationOfProtectedVirtualMachine
     | ProblemDetails400
@@ -132,7 +136,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfProtectedVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProtectedVirtualMachine]
@@ -175,7 +179,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfProtectedVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProtectedVirtualMachine
@@ -212,7 +216,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfProtectedVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProtectedVirtualMachine]
@@ -253,7 +257,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfProtectedVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | ProtectedVirtualMachine

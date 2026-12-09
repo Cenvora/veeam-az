@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -48,8 +48,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfRestoredItem
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfRestoredItem.from_dict(response.json())
 
@@ -77,8 +83,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -94,7 +102,9 @@ def sync_detailed(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]:
+) -> Response[
+    PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId
+]:
     """Get Restore Session Data
 
      The HTTP GET request to the `/jobSessions/{restoreJobSessionId}/restoredItems` endpoint retrieves a
@@ -108,7 +118,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]
@@ -135,7 +145,13 @@ def sync(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId | None:
+) -> (
+    PageOfRestoredItem
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+    | None
+):
     """Get Restore Session Data
 
      The HTTP GET request to the `/jobSessions/{restoreJobSessionId}/restoredItems` endpoint retrieves a
@@ -149,7 +165,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId
@@ -171,7 +187,9 @@ async def asyncio_detailed(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]:
+) -> Response[
+    PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId
+]:
     """Get Restore Session Data
 
      The HTTP GET request to the `/jobSessions/{restoreJobSessionId}/restoredItems` endpoint retrieves a
@@ -185,7 +203,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]
@@ -210,7 +228,13 @@ async def asyncio(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId | None:
+) -> (
+    PageOfRestoredItem
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+    | None
+):
     """Get Restore Session Data
 
      The HTTP GET request to the `/jobSessions/{restoreJobSessionId}/restoredItems` endpoint retrieves a
@@ -224,7 +248,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfRestoredItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId

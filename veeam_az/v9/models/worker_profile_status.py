@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -41,9 +41,13 @@ class WorkerProfileStatus:
 
         field_dict.update({})
         if is_virtual_machine_type_available is not UNSET:
-            field_dict["isVirtualMachineTypeAvailable"] = is_virtual_machine_type_available
+            field_dict["isVirtualMachineTypeAvailable"] = (
+                is_virtual_machine_type_available
+            )
         if minimum_memory_requirement_fulfilled is not UNSET:
-            field_dict["minimumMemoryRequirementFulfilled"] = minimum_memory_requirement_fulfilled
+            field_dict["minimumMemoryRequirementFulfilled"] = (
+                minimum_memory_requirement_fulfilled
+            )
         if has_recommended_memory is not UNSET:
             field_dict["hasRecommendedMemory"] = has_recommended_memory
         if summary is not UNSET:
@@ -52,11 +56,15 @@ class WorkerProfileStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        is_virtual_machine_type_available = d.pop("isVirtualMachineTypeAvailable", UNSET)
+        is_virtual_machine_type_available = d.pop(
+            "isVirtualMachineTypeAvailable", UNSET
+        )
 
-        minimum_memory_requirement_fulfilled = d.pop("minimumMemoryRequirementFulfilled", UNSET)
+        minimum_memory_requirement_fulfilled = d.pop(
+            "minimumMemoryRequirementFulfilled", UNSET
+        )
 
         has_recommended_memory = d.pop("hasRecommendedMemory", UNSET)
 

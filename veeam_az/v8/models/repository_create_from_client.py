@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -17,7 +17,7 @@ T = TypeVar("T", bound="RepositoryCreateFromClient")
 
 @_attrs_define
 class RepositoryCreateFromClient:
-    r"""Specifies information on a backup repository.
+    """Specifies information on a backup repository.
 
     Attributes:
         azure_storage_account_id (str): Specifies the system ID assigned in the Veeam Backup for Microsoft Azure REST
@@ -44,7 +44,7 @@ class RepositoryCreateFromClient:
         name (None | str | Unset): Specifies the repository name.
         description (None | str | Unset): Specifies the repository description.
         enable_encryption (bool | Unset): Defines whether to enable encryption for the repository.
-        password (None | str | Unset): \[Applies if data stored in the repository must be encrypted using a password]
+        password (None | str | Unset): \\[Applies if data stored in the repository must be encrypted using a password]
             Specifies a password to be used for repository encryption.
         hint (None | str | Unset): Specifies a hint for the password.
     """
@@ -177,7 +177,7 @@ class RepositoryCreateFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.storage_consumption_limit import StorageConsumptionLimit
 
         d = dict(src_dict)
@@ -228,7 +228,9 @@ class RepositoryCreateFromClient:
         if isinstance(_storage_consumption_limit, Unset):
             storage_consumption_limit = UNSET
         else:
-            storage_consumption_limit = StorageConsumptionLimit.from_dict(_storage_consumption_limit)
+            storage_consumption_limit = StorageConsumptionLimit.from_dict(
+                _storage_consumption_limit
+            )
 
         def _parse_import_if_folder_has_backup(data: object) -> bool | None | Unset:
             if data is None:
@@ -237,7 +239,9 @@ class RepositoryCreateFromClient:
                 return data
             return cast(bool | None | Unset, data)
 
-        import_if_folder_has_backup = _parse_import_if_folder_has_backup(d.pop("importIfFolderHasBackup", UNSET))
+        import_if_folder_has_backup = _parse_import_if_folder_has_backup(
+            d.pop("importIfFolderHasBackup", UNSET)
+        )
 
         def _parse_auto_create_tiers(data: object) -> bool | None | Unset:
             if data is None:

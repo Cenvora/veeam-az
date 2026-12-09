@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -82,7 +82,9 @@ class CosmosDbPolicyBackupItemsFromClient:
         elif isinstance(self.cosmos_db_accounts, list):
             cosmos_db_accounts = []
             for cosmos_db_accounts_type_0_item_data in self.cosmos_db_accounts:
-                cosmos_db_accounts_type_0_item = cosmos_db_accounts_type_0_item_data.to_dict()
+                cosmos_db_accounts_type_0_item = (
+                    cosmos_db_accounts_type_0_item_data.to_dict()
+                )
                 cosmos_db_accounts.append(cosmos_db_accounts_type_0_item)
 
         else:
@@ -117,16 +119,22 @@ class CosmosDbPolicyBackupItemsFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cosmos_db_account_from_client import CosmosDbAccountFromClient
-        from ..models.policy_resource_group_from_client import PolicyResourceGroupFromClient
-        from ..models.policy_subscription_from_client import PolicySubscriptionFromClient
+        from ..models.policy_resource_group_from_client import (
+            PolicyResourceGroupFromClient,
+        )
+        from ..models.policy_subscription_from_client import (
+            PolicySubscriptionFromClient,
+        )
         from ..models.policy_tag_group_from_client import PolicyTagGroupFromClient
         from ..models.tag_from_client import TagFromClient
 
         d = dict(src_dict)
 
-        def _parse_subscriptions(data: object) -> list[PolicySubscriptionFromClient] | None | Unset:
+        def _parse_subscriptions(
+            data: object,
+        ) -> list[PolicySubscriptionFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -137,7 +145,9 @@ class CosmosDbPolicyBackupItemsFromClient:
                 subscriptions_type_0 = []
                 _subscriptions_type_0 = data
                 for subscriptions_type_0_item_data in _subscriptions_type_0:
-                    subscriptions_type_0_item = PolicySubscriptionFromClient.from_dict(subscriptions_type_0_item_data)
+                    subscriptions_type_0_item = PolicySubscriptionFromClient.from_dict(
+                        subscriptions_type_0_item_data
+                    )
 
                     subscriptions_type_0.append(subscriptions_type_0_item)
 
@@ -170,7 +180,9 @@ class CosmosDbPolicyBackupItemsFromClient:
 
         tags = _parse_tags(d.pop("tags", UNSET))
 
-        def _parse_resource_groups(data: object) -> list[PolicyResourceGroupFromClient] | None | Unset:
+        def _parse_resource_groups(
+            data: object,
+        ) -> list[PolicyResourceGroupFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -181,8 +193,10 @@ class CosmosDbPolicyBackupItemsFromClient:
                 resource_groups_type_0 = []
                 _resource_groups_type_0 = data
                 for resource_groups_type_0_item_data in _resource_groups_type_0:
-                    resource_groups_type_0_item = PolicyResourceGroupFromClient.from_dict(
-                        resource_groups_type_0_item_data
+                    resource_groups_type_0_item = (
+                        PolicyResourceGroupFromClient.from_dict(
+                            resource_groups_type_0_item_data
+                        )
                     )
 
                     resource_groups_type_0.append(resource_groups_type_0_item)
@@ -194,7 +208,9 @@ class CosmosDbPolicyBackupItemsFromClient:
 
         resource_groups = _parse_resource_groups(d.pop("resourceGroups", UNSET))
 
-        def _parse_cosmos_db_accounts(data: object) -> list[CosmosDbAccountFromClient] | None | Unset:
+        def _parse_cosmos_db_accounts(
+            data: object,
+        ) -> list[CosmosDbAccountFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -205,8 +221,10 @@ class CosmosDbPolicyBackupItemsFromClient:
                 cosmos_db_accounts_type_0 = []
                 _cosmos_db_accounts_type_0 = data
                 for cosmos_db_accounts_type_0_item_data in _cosmos_db_accounts_type_0:
-                    cosmos_db_accounts_type_0_item = CosmosDbAccountFromClient.from_dict(
-                        cosmos_db_accounts_type_0_item_data
+                    cosmos_db_accounts_type_0_item = (
+                        CosmosDbAccountFromClient.from_dict(
+                            cosmos_db_accounts_type_0_item_data
+                        )
                     )
 
                     cosmos_db_accounts_type_0.append(cosmos_db_accounts_type_0_item)
@@ -218,7 +236,9 @@ class CosmosDbPolicyBackupItemsFromClient:
 
         cosmos_db_accounts = _parse_cosmos_db_accounts(d.pop("cosmosDbAccounts", UNSET))
 
-        def _parse_tag_groups(data: object) -> list[PolicyTagGroupFromClient] | None | Unset:
+        def _parse_tag_groups(
+            data: object,
+        ) -> list[PolicyTagGroupFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -229,7 +249,9 @@ class CosmosDbPolicyBackupItemsFromClient:
                 tag_groups_type_0 = []
                 _tag_groups_type_0 = data
                 for tag_groups_type_0_item_data in _tag_groups_type_0:
-                    tag_groups_type_0_item = PolicyTagGroupFromClient.from_dict(tag_groups_type_0_item_data)
+                    tag_groups_type_0_item = PolicyTagGroupFromClient.from_dict(
+                        tag_groups_type_0_item_data
+                    )
 
                     tag_groups_type_0.append(tag_groups_type_0_item)
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,7 +15,7 @@ T = TypeVar("T", bound="SetDeploymentModeRequest")
 
 @_attrs_define
 class SetDeploymentModeRequest:
-    r"""Specifies the deployment mode settings.
+    """Specifies the deployment mode settings.
 
     Attributes:
         private_deployment_enabled (bool): Defines whether to enable or disable the private network deployment
@@ -40,7 +40,7 @@ class SetDeploymentModeRequest:
             more information, see the <a
             href="https://helpcenter.veeam.com/docs/vbazure/guide/app_private_network.html?ver=81">Veeam Backup for
             Microsoft Azure User Guide.</a>
-        private_dns_zone_resource_group_id (None | str | Unset): \[Applies only if you have selected the
+        private_dns_zone_resource_group_id (None | str | Unset): \\[Applies only if you have selected the
             *ManageARecords* value for the `privateDnsZoneSetting` parameter] Specifies the Microsoft Azure ID assigned to
             the resource group to which the private DNS zones that will be used for private network deployment belong or in
             which these DNS zones will be created.
@@ -88,14 +88,16 @@ class SetDeploymentModeRequest:
         if private_dns_zone_setting is not UNSET:
             field_dict["privateDnsZoneSetting"] = private_dns_zone_setting
         if private_dns_zone_resource_group_id is not UNSET:
-            field_dict["privateDnsZoneResourceGroupId"] = private_dns_zone_resource_group_id
+            field_dict["privateDnsZoneResourceGroupId"] = (
+                private_dns_zone_resource_group_id
+            )
         if storage_account_public_access is not UNSET:
             field_dict["storageAccountPublicAccess"] = storage_account_public_access
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         private_deployment_enabled = d.pop("privateDeploymentEnabled")
 
@@ -108,7 +110,9 @@ class SetDeploymentModeRequest:
         else:
             private_dns_zone_setting = PrivateDnsSetting(_private_dns_zone_setting)
 
-        def _parse_private_dns_zone_resource_group_id(data: object) -> None | str | Unset:
+        def _parse_private_dns_zone_resource_group_id(
+            data: object,
+        ) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -124,7 +128,9 @@ class SetDeploymentModeRequest:
         if isinstance(_storage_account_public_access, Unset):
             storage_account_public_access = UNSET
         else:
-            storage_account_public_access = StorageAccountPublicAccess(_storage_account_public_access)
+            storage_account_public_access = StorageAccountPublicAccess(
+                _storage_account_public_access
+            )
 
         set_deployment_mode_request = cls(
             private_deployment_enabled=private_deployment_enabled,

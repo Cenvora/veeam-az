@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.backup_type_nullable import BackupTypeNullable
 from ..models.job_status import JobStatus
@@ -69,7 +68,9 @@ class VmProtectionPolicy:
     description: None | str | Unset = UNSET
     retry_settings: RetrySettings | Unset = UNSET
     policy_notification_settings: PolicyNotificationSettings | Unset = UNSET
-    sla_policy_notification_settings: None | SlaPolicyNotificationSettings | Unset = UNSET
+    sla_policy_notification_settings: None | SlaPolicyNotificationSettings | Unset = (
+        UNSET
+    )
     is_enabled: bool | None | Unset = UNSET
     backup_type: BackupTypeNullable | Unset = UNSET
     snapshot_settings: SnapshotSettings | Unset = UNSET
@@ -82,7 +83,9 @@ class VmProtectionPolicy:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
-        from ..models.sla_policy_notification_settings import SlaPolicyNotificationSettings
+        from ..models.sla_policy_notification_settings import (
+            SlaPolicyNotificationSettings,
+        )
 
         id = str(self.id)
 
@@ -131,8 +134,12 @@ class VmProtectionPolicy:
         sla_policy_notification_settings: dict[str, Any] | None | Unset
         if isinstance(self.sla_policy_notification_settings, Unset):
             sla_policy_notification_settings = UNSET
-        elif isinstance(self.sla_policy_notification_settings, SlaPolicyNotificationSettings):
-            sla_policy_notification_settings = self.sla_policy_notification_settings.to_dict()
+        elif isinstance(
+            self.sla_policy_notification_settings, SlaPolicyNotificationSettings
+        ):
+            sla_policy_notification_settings = (
+                self.sla_policy_notification_settings.to_dict()
+            )
         else:
             sla_policy_notification_settings = self.sla_policy_notification_settings
 
@@ -211,7 +218,9 @@ class VmProtectionPolicy:
         if policy_notification_settings is not UNSET:
             field_dict["policyNotificationSettings"] = policy_notification_settings
         if sla_policy_notification_settings is not UNSET:
-            field_dict["slaPolicyNotificationSettings"] = sla_policy_notification_settings
+            field_dict["slaPolicyNotificationSettings"] = (
+                sla_policy_notification_settings
+            )
         if is_enabled is not UNSET:
             field_dict["isEnabled"] = is_enabled
         if backup_type is not UNSET:
@@ -234,11 +243,13 @@ class VmProtectionPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
         from ..models.policy_notification_settings import PolicyNotificationSettings
         from ..models.retry_settings import RetrySettings
-        from ..models.sla_policy_notification_settings import SlaPolicyNotificationSettings
+        from ..models.sla_policy_notification_settings import (
+            SlaPolicyNotificationSettings,
+        )
         from ..models.snapshot_destination import SnapshotDestination
         from ..models.snapshot_settings import SnapshotSettings
 
@@ -270,7 +281,9 @@ class VmProtectionPolicy:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -309,9 +322,13 @@ class VmProtectionPolicy:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
-        def _parse_sla_policy_notification_settings(data: object) -> None | SlaPolicyNotificationSettings | Unset:
+        def _parse_sla_policy_notification_settings(
+            data: object,
+        ) -> None | SlaPolicyNotificationSettings | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -319,7 +336,9 @@ class VmProtectionPolicy:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                sla_policy_notification_settings_type_1 = SlaPolicyNotificationSettings.from_dict(data)
+                sla_policy_notification_settings_type_1 = (
+                    SlaPolicyNotificationSettings.from_dict(data)
+                )
 
                 return sla_policy_notification_settings_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -367,7 +386,9 @@ class VmProtectionPolicy:
         else:
             backup_status = JobStatus(_backup_status)
 
-        def _parse_next_execution_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_next_execution_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -375,14 +396,16 @@ class VmProtectionPolicy:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_execution_time_type_0 = isoparse(data)
+                next_execution_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_execution_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        next_execution_time = _parse_next_execution_time(d.pop("nextExecutionTime", UNSET))
+        next_execution_time = _parse_next_execution_time(
+            d.pop("nextExecutionTime", UNSET)
+        )
 
         _sla_policy_template_id = d.pop("slaPolicyTemplateId", UNSET)
         sla_policy_template_id: UUID | Unset
@@ -406,14 +429,18 @@ class VmProtectionPolicy:
                 pass
             return cast(None | Unset | UUID, data)
 
-        storage_policy_template_id = _parse_storage_policy_template_id(d.pop("storagePolicyTemplateId", UNSET))
+        storage_policy_template_id = _parse_storage_policy_template_id(
+            d.pop("storagePolicyTemplateId", UNSET)
+        )
 
         _snapshot_destinations = d.pop("snapshotDestinations", UNSET)
         snapshot_destinations: list[SnapshotDestination] | Unset = UNSET
         if _snapshot_destinations is not UNSET:
             snapshot_destinations = []
             for snapshot_destinations_item_data in _snapshot_destinations:
-                snapshot_destinations_item = SnapshotDestination.from_dict(snapshot_destinations_item_data)
+                snapshot_destinations_item = SnapshotDestination.from_dict(
+                    snapshot_destinations_item_data
+                )
 
                 snapshot_destinations.append(snapshot_destinations_item)
 

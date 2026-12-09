@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbPolicyBackupItemType(str, Enum):
+class CosmosDbPolicyBackupItemType(StrEnum):
     ACCOUNT = "Account"
     RESOURCEGROUP = "ResourceGroup"
     SUBSCRIPTION = "Subscription"

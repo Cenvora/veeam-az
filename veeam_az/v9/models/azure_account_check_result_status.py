@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureAccountCheckResultStatus(str, Enum):
+class AzureAccountCheckResultStatus(StrEnum):
     CERTIFICATEMISMATCH = "CertificateMismatch"
     DOESNOTEXIST = "DoesNotExist"
     EXPIREDCERTIFICATE = "ExpiredCertificate"

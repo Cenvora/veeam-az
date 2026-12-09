@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PolicyExcludedItemsSort(str, Enum):
+class PolicyExcludedItemsSort(StrEnum):
     NAMEASC = "NameAsc"
     NAMEDESC = "NameDesc"
 

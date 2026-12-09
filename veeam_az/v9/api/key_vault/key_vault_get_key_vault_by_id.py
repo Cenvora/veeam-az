@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -44,7 +44,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     AsyncOperationOfKeyVault
     | KeyVault
@@ -91,9 +91,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    AsyncOperationOfKeyVault | KeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    AsyncOperationOfKeyVault
+    | KeyVault
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -109,7 +114,12 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     sync: bool | None | Unset = UNSET,
 ) -> Response[
-    AsyncOperationOfKeyVault | KeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    AsyncOperationOfKeyVault
+    | KeyVault
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     """Get Key Vault Data
 
@@ -122,7 +132,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfKeyVault | KeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -165,7 +175,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfKeyVault | KeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -184,7 +194,12 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     sync: bool | None | Unset = UNSET,
 ) -> Response[
-    AsyncOperationOfKeyVault | KeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    AsyncOperationOfKeyVault
+    | KeyVault
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     """Get Key Vault Data
 
@@ -197,7 +212,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfKeyVault | KeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -238,7 +253,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfKeyVault | KeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

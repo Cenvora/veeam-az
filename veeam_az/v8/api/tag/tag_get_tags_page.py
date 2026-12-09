@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -67,8 +67,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AsyncOperationOfPageOfTag | PageOfTag | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    AsyncOperationOfPageOfTag
+    | PageOfTag
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfTag.from_dict(response.json())
 
@@ -101,8 +108,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AsyncOperationOfPageOfTag | PageOfTag | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    AsyncOperationOfPageOfTag
+    | PageOfTag
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -120,7 +133,13 @@ def sync_detailed(
     service_account_id: str | Unset = UNSET,
     search_pattern: None | str | Unset = UNSET,
     sync: bool | None | Unset = UNSET,
-) -> Response[AsyncOperationOfPageOfTag | PageOfTag | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    AsyncOperationOfPageOfTag
+    | PageOfTag
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Collection of Azure Tags
 
      The HTTP GET request to the `/cloudInfrastructure/tags` endpoint retrieves a list of all Azure tags
@@ -136,7 +155,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfTag | PageOfTag | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -167,7 +186,14 @@ def sync(
     service_account_id: str | Unset = UNSET,
     search_pattern: None | str | Unset = UNSET,
     sync: bool | None | Unset = UNSET,
-) -> AsyncOperationOfPageOfTag | PageOfTag | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AsyncOperationOfPageOfTag
+    | PageOfTag
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Azure Tags
 
      The HTTP GET request to the `/cloudInfrastructure/tags` endpoint retrieves a list of all Azure tags
@@ -183,7 +209,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfTag | PageOfTag | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -209,7 +235,13 @@ async def asyncio_detailed(
     service_account_id: str | Unset = UNSET,
     search_pattern: None | str | Unset = UNSET,
     sync: bool | None | Unset = UNSET,
-) -> Response[AsyncOperationOfPageOfTag | PageOfTag | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    AsyncOperationOfPageOfTag
+    | PageOfTag
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Collection of Azure Tags
 
      The HTTP GET request to the `/cloudInfrastructure/tags` endpoint retrieves a list of all Azure tags
@@ -225,7 +257,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfTag | PageOfTag | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -254,7 +286,14 @@ async def asyncio(
     service_account_id: str | Unset = UNSET,
     search_pattern: None | str | Unset = UNSET,
     sync: bool | None | Unset = UNSET,
-) -> AsyncOperationOfPageOfTag | PageOfTag | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AsyncOperationOfPageOfTag
+    | PageOfTag
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Azure Tags
 
      The HTTP GET request to the `/cloudInfrastructure/tags` endpoint retrieves a list of all Azure tags
@@ -270,7 +309,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfTag | PageOfTag | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

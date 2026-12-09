@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -11,7 +11,9 @@ if TYPE_CHECKING:
     from ..models.policy_resource_group_from_client import PolicyResourceGroupFromClient
     from ..models.policy_subscription_from_client import PolicySubscriptionFromClient
     from ..models.policy_tag_group_from_client import PolicyTagGroupFromClient
-    from ..models.policy_virtual_machine_from_client import PolicyVirtualMachineFromClient
+    from ..models.policy_virtual_machine_from_client import (
+        PolicyVirtualMachineFromClient,
+    )
     from ..models.tag_from_client import TagFromClient
 
 
@@ -20,7 +22,7 @@ T = TypeVar("T", bound="PolicyBackupItemsFromClient")
 
 @_attrs_define
 class PolicyBackupItemsFromClient:
-    r"""\[Applies if the *SelectedItems* value is specified for the `backupType` parameter] Specifies Azure resources to
+    """\\[Applies if the *SelectedItems* value is specified for the `backupType` parameter] Specifies Azure resources to
     protect by the backup policy.
 
         Attributes:
@@ -84,7 +86,9 @@ class PolicyBackupItemsFromClient:
         elif isinstance(self.virtual_machines, list):
             virtual_machines = []
             for virtual_machines_type_0_item_data in self.virtual_machines:
-                virtual_machines_type_0_item = virtual_machines_type_0_item_data.to_dict()
+                virtual_machines_type_0_item = (
+                    virtual_machines_type_0_item_data.to_dict()
+                )
                 virtual_machines.append(virtual_machines_type_0_item)
 
         else:
@@ -119,16 +123,24 @@ class PolicyBackupItemsFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.policy_resource_group_from_client import PolicyResourceGroupFromClient
-        from ..models.policy_subscription_from_client import PolicySubscriptionFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.policy_resource_group_from_client import (
+            PolicyResourceGroupFromClient,
+        )
+        from ..models.policy_subscription_from_client import (
+            PolicySubscriptionFromClient,
+        )
         from ..models.policy_tag_group_from_client import PolicyTagGroupFromClient
-        from ..models.policy_virtual_machine_from_client import PolicyVirtualMachineFromClient
+        from ..models.policy_virtual_machine_from_client import (
+            PolicyVirtualMachineFromClient,
+        )
         from ..models.tag_from_client import TagFromClient
 
         d = dict(src_dict)
 
-        def _parse_subscriptions(data: object) -> list[PolicySubscriptionFromClient] | None | Unset:
+        def _parse_subscriptions(
+            data: object,
+        ) -> list[PolicySubscriptionFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -139,7 +151,9 @@ class PolicyBackupItemsFromClient:
                 subscriptions_type_0 = []
                 _subscriptions_type_0 = data
                 for subscriptions_type_0_item_data in _subscriptions_type_0:
-                    subscriptions_type_0_item = PolicySubscriptionFromClient.from_dict(subscriptions_type_0_item_data)
+                    subscriptions_type_0_item = PolicySubscriptionFromClient.from_dict(
+                        subscriptions_type_0_item_data
+                    )
 
                     subscriptions_type_0.append(subscriptions_type_0_item)
 
@@ -172,7 +186,9 @@ class PolicyBackupItemsFromClient:
 
         tags = _parse_tags(d.pop("tags", UNSET))
 
-        def _parse_resource_groups(data: object) -> list[PolicyResourceGroupFromClient] | None | Unset:
+        def _parse_resource_groups(
+            data: object,
+        ) -> list[PolicyResourceGroupFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -183,8 +199,10 @@ class PolicyBackupItemsFromClient:
                 resource_groups_type_0 = []
                 _resource_groups_type_0 = data
                 for resource_groups_type_0_item_data in _resource_groups_type_0:
-                    resource_groups_type_0_item = PolicyResourceGroupFromClient.from_dict(
-                        resource_groups_type_0_item_data
+                    resource_groups_type_0_item = (
+                        PolicyResourceGroupFromClient.from_dict(
+                            resource_groups_type_0_item_data
+                        )
                     )
 
                     resource_groups_type_0.append(resource_groups_type_0_item)
@@ -196,7 +214,9 @@ class PolicyBackupItemsFromClient:
 
         resource_groups = _parse_resource_groups(d.pop("resourceGroups", UNSET))
 
-        def _parse_virtual_machines(data: object) -> list[PolicyVirtualMachineFromClient] | None | Unset:
+        def _parse_virtual_machines(
+            data: object,
+        ) -> list[PolicyVirtualMachineFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -207,8 +227,10 @@ class PolicyBackupItemsFromClient:
                 virtual_machines_type_0 = []
                 _virtual_machines_type_0 = data
                 for virtual_machines_type_0_item_data in _virtual_machines_type_0:
-                    virtual_machines_type_0_item = PolicyVirtualMachineFromClient.from_dict(
-                        virtual_machines_type_0_item_data
+                    virtual_machines_type_0_item = (
+                        PolicyVirtualMachineFromClient.from_dict(
+                            virtual_machines_type_0_item_data
+                        )
                     )
 
                     virtual_machines_type_0.append(virtual_machines_type_0_item)
@@ -220,7 +242,9 @@ class PolicyBackupItemsFromClient:
 
         virtual_machines = _parse_virtual_machines(d.pop("virtualMachines", UNSET))
 
-        def _parse_tag_groups(data: object) -> list[PolicyTagGroupFromClient] | None | Unset:
+        def _parse_tag_groups(
+            data: object,
+        ) -> list[PolicyTagGroupFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -231,7 +255,9 @@ class PolicyBackupItemsFromClient:
                 tag_groups_type_0 = []
                 _tag_groups_type_0 = data
                 for tag_groups_type_0_item_data in _tag_groups_type_0:
-                    tag_groups_type_0_item = PolicyTagGroupFromClient.from_dict(tag_groups_type_0_item_data)
+                    tag_groups_type_0_item = PolicyTagGroupFromClient.from_dict(
+                        tag_groups_type_0_item_data
+                    )
 
                     tag_groups_type_0.append(tag_groups_type_0_item)
 

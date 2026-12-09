@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureAccountPurpose(str, Enum):
+class AzureAccountPurpose(StrEnum):
     AZUREFILES = "AzureFiles"
     AZURESQLBACKUP = "AzureSqlBackup"
     AZURESQLRESTORE = "AzureSqlRestore"

@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.sla_compliance_status import SlaComplianceStatus
 from ..types import UNSET, Unset
@@ -75,21 +74,21 @@ class SlaTimeSeriesPoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _from_ = d.pop("from", UNSET)
         from_: datetime.date | Unset
         if isinstance(_from_, Unset):
             from_ = UNSET
         else:
-            from_ = isoparse(_from_).date()
+            from_ = datetime.date.fromisoformat(_from_)
 
         _to = d.pop("to", UNSET)
         to: datetime.date | Unset
         if isinstance(_to, Unset):
             to = UNSET
         else:
-            to = isoparse(_to).date()
+            to = datetime.date.fromisoformat(_to)
 
         def _parse_processed_objects(data: object) -> float | None | Unset:
             if data is None:
@@ -107,7 +106,9 @@ class SlaTimeSeriesPoint:
                 return data
             return cast(float | None | Unset, data)
 
-        achieved_sla_percent = _parse_achieved_sla_percent(d.pop("achievedSlaPercent", UNSET))
+        achieved_sla_percent = _parse_achieved_sla_percent(
+            d.pop("achievedSlaPercent", UNSET)
+        )
 
         _status = d.pop("status", UNSET)
         status: SlaComplianceStatus | Unset

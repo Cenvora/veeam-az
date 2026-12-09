@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.azure_account_purpose import AzureAccountPurpose
 from ..models.azure_environment_nullable import AzureEnvironmentNullable
@@ -101,7 +100,9 @@ class DeviceLoginParameters:
         elif isinstance(self.azure_account_purposes, list):
             azure_account_purposes = []
             for azure_account_purposes_type_0_item_data in self.azure_account_purposes:
-                azure_account_purposes_type_0_item = azure_account_purposes_type_0_item_data.value
+                azure_account_purposes_type_0_item = (
+                    azure_account_purposes_type_0_item_data.value
+                )
                 azure_account_purposes.append(azure_account_purposes_type_0_item)
 
         else:
@@ -134,7 +135,7 @@ class DeviceLoginParameters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _azure_environment = d.pop("azureEnvironment", UNSET)
         azure_environment: AzureEnvironmentNullable | Unset
@@ -175,7 +176,7 @@ class DeviceLoginParameters:
         if isinstance(_expires_on, Unset):
             expires_on = UNSET
         else:
-            expires_on = isoparse(_expires_on)
+            expires_on = datetime.datetime.fromisoformat(_expires_on)
 
         interval = d.pop("interval", UNSET)
 
@@ -214,7 +215,9 @@ class DeviceLoginParameters:
 
         scopes = _parse_scopes(d.pop("scopes", UNSET))
 
-        def _parse_azure_account_purposes(data: object) -> list[AzureAccountPurpose] | None | Unset:
+        def _parse_azure_account_purposes(
+            data: object,
+        ) -> list[AzureAccountPurpose] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -224,17 +227,25 @@ class DeviceLoginParameters:
                     raise TypeError()
                 azure_account_purposes_type_0 = []
                 _azure_account_purposes_type_0 = data
-                for azure_account_purposes_type_0_item_data in _azure_account_purposes_type_0:
-                    azure_account_purposes_type_0_item = AzureAccountPurpose(azure_account_purposes_type_0_item_data)
+                for (
+                    azure_account_purposes_type_0_item_data
+                ) in _azure_account_purposes_type_0:
+                    azure_account_purposes_type_0_item = AzureAccountPurpose(
+                        azure_account_purposes_type_0_item_data
+                    )
 
-                    azure_account_purposes_type_0.append(azure_account_purposes_type_0_item)
+                    azure_account_purposes_type_0.append(
+                        azure_account_purposes_type_0_item
+                    )
 
                 return azure_account_purposes_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[AzureAccountPurpose] | None | Unset, data)
 
-        azure_account_purposes = _parse_azure_account_purposes(d.pop("azureAccountPurposes", UNSET))
+        azure_account_purposes = _parse_azure_account_purposes(
+            d.pop("azureAccountPurposes", UNSET)
+        )
 
         device_login_parameters = cls(
             azure_environment=azure_environment,

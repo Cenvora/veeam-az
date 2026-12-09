@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VirtualMachineExpansion(str, Enum):
+class VirtualMachineExpansion(StrEnum):
     ACCOUNT = "Account"
     ALL = "All"
     NONE = "None"

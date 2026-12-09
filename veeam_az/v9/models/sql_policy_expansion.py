@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SqlPolicyExpansion(str, Enum):
+class SqlPolicyExpansion(StrEnum):
     ALL = "All"
     EXCLUDEDRESOURCES = "ExcludedResources"
     LASTBACKUPSESSION = "LastBackupSession"

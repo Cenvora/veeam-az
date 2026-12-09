@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetComparisonDiffType(str, Enum):
+class VnetComparisonDiffType(StrEnum):
     ADDED = "Added"
     CHANGED = "Changed"
     DELETED = "Deleted"

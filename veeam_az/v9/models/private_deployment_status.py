@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PrivateDeploymentStatus(str, Enum):
+class PrivateDeploymentStatus(StrEnum):
     DISABLED = "Disabled"
     DISABLING = "Disabling"
     ENABLED = "Enabled"

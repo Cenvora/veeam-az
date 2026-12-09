@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetRestorePointResourcesReportSort(str, Enum):
+class VnetRestorePointResourcesReportSort(StrEnum):
     MODIFICATIONDATEASC = "ModificationDateAsc"
     MODIFICATIONDATEDESC = "ModificationDateDesc"
     REGIONASC = "RegionAsc"

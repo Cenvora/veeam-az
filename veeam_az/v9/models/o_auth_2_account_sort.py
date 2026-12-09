@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class OAuth2AccountSort(str, Enum):
+class OAuth2AccountSort(StrEnum):
     NAMEASC = "NameAsc"
     NAMEDESC = "NameDesc"
 

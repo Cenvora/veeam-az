@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.job_session_type import JobSessionType
 from ..models.job_status import JobStatus
@@ -190,7 +189,7 @@ class JobSessionReport:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
         d = dict(src_dict)
@@ -221,7 +220,9 @@ class JobSessionReport:
 
         localized_type = _parse_localized_type(d.pop("localizedType", UNSET))
 
-        def _parse_execution_start_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_execution_start_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -229,16 +230,20 @@ class JobSessionReport:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                execution_start_time_type_0 = isoparse(data)
+                execution_start_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return execution_start_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        execution_start_time = _parse_execution_start_time(d.pop("executionStartTime", UNSET))
+        execution_start_time = _parse_execution_start_time(
+            d.pop("executionStartTime", UNSET)
+        )
 
-        def _parse_execution_stop_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_execution_stop_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -246,14 +251,16 @@ class JobSessionReport:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                execution_stop_time_type_0 = isoparse(data)
+                execution_stop_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return execution_stop_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        execution_stop_time = _parse_execution_stop_time(d.pop("executionStopTime", UNSET))
+        execution_stop_time = _parse_execution_stop_time(
+            d.pop("executionStopTime", UNSET)
+        )
 
         def _parse_execution_duration(data: object) -> None | str | Unset:
             if data is None:
@@ -262,7 +269,9 @@ class JobSessionReport:
                 return data
             return cast(None | str | Unset, data)
 
-        execution_duration = _parse_execution_duration(d.pop("executionDuration", UNSET))
+        execution_duration = _parse_execution_duration(
+            d.pop("executionDuration", UNSET)
+        )
 
         def _parse_policy_name(data: object) -> None | str | Unset:
             if data is None:
@@ -298,7 +307,9 @@ class JobSessionReport:
                 return data
             return cast(int | None | Unset, data)
 
-        protected_instances_count = _parse_protected_instances_count(d.pop("protectedInstancesCount", UNSET))
+        protected_instances_count = _parse_protected_instances_count(
+            d.pop("protectedInstancesCount", UNSET)
+        )
 
         def _parse_deleted_restore_points_count(data: object) -> int | None | Unset:
             if data is None:
@@ -307,7 +318,9 @@ class JobSessionReport:
                 return data
             return cast(int | None | Unset, data)
 
-        deleted_restore_points_count = _parse_deleted_restore_points_count(d.pop("deletedRestorePointsCount", UNSET))
+        deleted_restore_points_count = _parse_deleted_restore_points_count(
+            d.pop("deletedRestorePointsCount", UNSET)
+        )
 
         def _parse_checked_instances_count(data: object) -> int | None | Unset:
             if data is None:
@@ -316,7 +329,9 @@ class JobSessionReport:
                 return data
             return cast(int | None | Unset, data)
 
-        checked_instances_count = _parse_checked_instances_count(d.pop("checkedInstancesCount", UNSET))
+        checked_instances_count = _parse_checked_instances_count(
+            d.pop("checkedInstancesCount", UNSET)
+        )
 
         def _parse_restored_items_count(data: object) -> int | None | Unset:
             if data is None:
@@ -325,7 +340,9 @@ class JobSessionReport:
                 return data
             return cast(int | None | Unset, data)
 
-        restored_items_count = _parse_restored_items_count(d.pop("restoredItemsCount", UNSET))
+        restored_items_count = _parse_restored_items_count(
+            d.pop("restoredItemsCount", UNSET)
+        )
 
         def _parse_field_links(data: object) -> LinksDictionaryType0 | None | Unset:
             if data is None:
@@ -335,7 +352,9 @@ class JobSessionReport:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

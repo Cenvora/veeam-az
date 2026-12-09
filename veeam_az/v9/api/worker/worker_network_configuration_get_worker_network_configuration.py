@@ -1,11 +1,13 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.page_of_worker_network_configuration import PageOfWorkerNetworkConfiguration
+from ...models.page_of_worker_network_configuration import (
+    PageOfWorkerNetworkConfiguration,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -52,8 +54,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfWorkerNetworkConfiguration | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfWorkerNetworkConfiguration
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfWorkerNetworkConfiguration.from_dict(response.json())
 
@@ -81,8 +89,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfWorkerNetworkConfiguration | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfWorkerNetworkConfiguration
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -98,7 +111,12 @@ def sync_detailed(
     search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfWorkerNetworkConfiguration | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfWorkerNetworkConfiguration
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Collection of Worker Configurations
 
      The HTTP GET request to the `/workers/networkConfiguration` endpoint retrieves a list of worker
@@ -112,7 +130,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfWorkerNetworkConfiguration | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -139,7 +157,13 @@ def sync(
     search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfWorkerNetworkConfiguration | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfWorkerNetworkConfiguration
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Worker Configurations
 
      The HTTP GET request to the `/workers/networkConfiguration` endpoint retrieves a list of worker
@@ -153,7 +177,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfWorkerNetworkConfiguration | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -175,7 +199,12 @@ async def asyncio_detailed(
     search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfWorkerNetworkConfiguration | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfWorkerNetworkConfiguration
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Collection of Worker Configurations
 
      The HTTP GET request to the `/workers/networkConfiguration` endpoint retrieves a list of worker
@@ -189,7 +218,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfWorkerNetworkConfiguration | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -214,7 +243,13 @@ async def asyncio(
     search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfWorkerNetworkConfiguration | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfWorkerNetworkConfiguration
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Worker Configurations
 
      The HTTP GET request to the `/workers/networkConfiguration` endpoint retrieves a list of worker
@@ -228,7 +263,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfWorkerNetworkConfiguration | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

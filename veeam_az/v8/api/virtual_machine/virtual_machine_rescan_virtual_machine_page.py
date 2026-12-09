@@ -1,11 +1,13 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.async_operation_of_page_of_virtual_machine import AsyncOperationOfPageOfVirtualMachine
+from ...models.async_operation_of_page_of_virtual_machine import (
+    AsyncOperationOfPageOfVirtualMachine,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -45,8 +47,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AsyncOperationOfPageOfVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    AsyncOperationOfPageOfVirtualMachine
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 202:
         response_202 = AsyncOperationOfPageOfVirtualMachine.from_dict(response.json())
 
@@ -74,8 +82,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AsyncOperationOfPageOfVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    AsyncOperationOfPageOfVirtualMachine
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -90,7 +103,12 @@ def sync_detailed(
     body: VirtualMachineOptions | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[AsyncOperationOfPageOfVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    AsyncOperationOfPageOfVirtualMachine
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Azure VMs Rescan
 
      The HTTP POST requests to the `/virtualMachines/rescan` endpoint launches a rescan operation for
@@ -103,7 +121,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -128,7 +146,13 @@ def sync(
     body: VirtualMachineOptions | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> AsyncOperationOfPageOfVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AsyncOperationOfPageOfVirtualMachine
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Azure VMs Rescan
 
      The HTTP POST requests to the `/virtualMachines/rescan` endpoint launches a rescan operation for
@@ -141,7 +165,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -161,7 +185,12 @@ async def asyncio_detailed(
     body: VirtualMachineOptions | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[AsyncOperationOfPageOfVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    AsyncOperationOfPageOfVirtualMachine
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Azure VMs Rescan
 
      The HTTP POST requests to the `/virtualMachines/rescan` endpoint launches a rescan operation for
@@ -174,7 +203,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -197,7 +226,13 @@ async def asyncio(
     body: VirtualMachineOptions | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> AsyncOperationOfPageOfVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AsyncOperationOfPageOfVirtualMachine
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Azure VMs Rescan
 
      The HTTP POST requests to the `/virtualMachines/rescan` endpoint launches a rescan operation for
@@ -210,7 +245,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfVirtualMachine | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

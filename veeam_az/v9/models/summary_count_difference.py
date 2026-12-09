@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SummaryCountDifference(str, Enum):
+class SummaryCountDifference(StrEnum):
     DECREASED = "Decreased"
     INCREASED = "Increased"
     NOTCHANGED = "NotChanged"

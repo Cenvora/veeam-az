@@ -3,11 +3,13 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.cosmos_db_account_restore_time_range import CosmosDbAccountRestoreTimeRange
+from ...models.cosmos_db_account_restore_time_range import (
+    CosmosDbAccountRestoreTimeRange,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -46,7 +48,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     CosmosDbAccountRestoreTimeRange
     | ProblemDetails400
@@ -87,9 +89,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    CosmosDbAccountRestoreTimeRange | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    CosmosDbAccountRestoreTimeRange
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -105,7 +111,11 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     service_account_id: None | Unset | UUID = UNSET,
 ) -> Response[
-    CosmosDbAccountRestoreTimeRange | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    CosmosDbAccountRestoreTimeRange
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     """Get Cosmos DB Account Point-in-time Restore Period
 
@@ -119,7 +129,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CosmosDbAccountRestoreTimeRange | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -162,7 +172,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CosmosDbAccountRestoreTimeRange | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -181,7 +191,11 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     service_account_id: None | Unset | UUID = UNSET,
 ) -> Response[
-    CosmosDbAccountRestoreTimeRange | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    CosmosDbAccountRestoreTimeRange
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     """Get Cosmos DB Account Point-in-time Restore Period
 
@@ -195,7 +209,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CosmosDbAccountRestoreTimeRange | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -236,7 +250,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CosmosDbAccountRestoreTimeRange | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

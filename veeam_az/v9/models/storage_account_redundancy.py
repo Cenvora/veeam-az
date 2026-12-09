@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StorageAccountRedundancy(str, Enum):
+class StorageAccountRedundancy(StrEnum):
     GRS = "GRS"
     GZRS = "GZRS"
     LRS = "LRS"

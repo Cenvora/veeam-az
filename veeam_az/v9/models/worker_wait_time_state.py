@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerWaitTimeState(str, Enum):
+class WorkerWaitTimeState(StrEnum):
     EXCEEDED = "Exceeded"
     OPTIMIZED = "Optimized"
     UNKNOWN = "Unknown"

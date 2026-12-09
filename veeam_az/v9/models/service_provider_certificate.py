@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -45,7 +45,7 @@ class ServiceProviderCertificate:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_certificate_pfx_base_64(data: object) -> None | str | Unset:
@@ -55,7 +55,9 @@ class ServiceProviderCertificate:
                 return data
             return cast(None | str | Unset, data)
 
-        certificate_pfx_base_64 = _parse_certificate_pfx_base_64(d.pop("certificatePfxBase64", UNSET))
+        certificate_pfx_base_64 = _parse_certificate_pfx_base_64(
+            d.pop("certificatePfxBase64", UNSET)
+        )
 
         def _parse_password(data: object) -> None | str | Unset:
             if data is None:

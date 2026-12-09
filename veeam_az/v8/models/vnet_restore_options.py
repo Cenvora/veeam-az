@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from ..models.vnet_restore_point_restore_type import VnetRestorePointRestoreType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.vnet_to_alternative_restore_options import VnetToAlternativeRestoreOptions
+    from ..models.vnet_to_alternative_restore_options import (
+        VnetToAlternativeRestoreOptions,
+    )
 
 
 T = TypeVar("T", bound="VnetRestoreOptions")
@@ -18,7 +20,7 @@ T = TypeVar("T", bound="VnetRestoreOptions")
 
 @_attrs_define
 class VnetRestoreOptions:
-    r"""Specifies Azure network restore options.
+    """Specifies Azure network restore options.
 
     Attributes:
         service_account_id (UUID): Specifies the system ID assigned in the Veeam Backup for Microsoft Azure REST API to
@@ -32,10 +34,10 @@ class VnetRestoreOptions:
             Azure region whose network configuration items you want to restore. </br> **Note**&#58; This parameter is
             required.
         reason (str | Unset): Specifies a reason for performing the restore operation.
-        resource_ids_to_restore (list[str] | None | Unset): \[Applies only if the *SelectedItems* value has been
+        resource_ids_to_restore (list[str] | None | Unset): \\[Applies only if the *SelectedItems* value has been
             specified for the `VnetRestorePointRestoreType` parameter] Specifies the Azure IDs assigned to virtual network
             configuration items that will be restored.
-        to_alternative (VnetToAlternativeRestoreOptions | Unset): \[Applies only if the *ToDifferent* value has been
+        to_alternative (VnetToAlternativeRestoreOptions | Unset): \\[Applies only if the *ToDifferent* value has been
             specified for the `VnetRestorePointRestoreType` parameter] Specifies the settings configured when restoring to a
             new location or with different settings.
     """
@@ -88,8 +90,10 @@ class VnetRestoreOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.vnet_to_alternative_restore_options import VnetToAlternativeRestoreOptions
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.vnet_to_alternative_restore_options import (
+            VnetToAlternativeRestoreOptions,
+        )
 
         d = dict(src_dict)
         service_account_id = UUID(d.pop("serviceAccountId"))
@@ -115,7 +119,9 @@ class VnetRestoreOptions:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        resource_ids_to_restore = _parse_resource_ids_to_restore(d.pop("resourceIdsToRestore", UNSET))
+        resource_ids_to_restore = _parse_resource_ids_to_restore(
+            d.pop("resourceIdsToRestore", UNSET)
+        )
 
         _to_alternative = d.pop("toAlternative", UNSET)
         to_alternative: VnetToAlternativeRestoreOptions | Unset

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserTypeNullable(str, Enum):
+class UserTypeNullable(StrEnum):
     IDENTITYPROVIDER = "IdentityProvider"
     INTERNAL = "Internal"
     UNKNOWN = "Unknown"

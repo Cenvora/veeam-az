@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -17,10 +17,10 @@ T = TypeVar("T", bound="WeeklyBackupSchedule")
 
 @_attrs_define
 class WeeklyBackupSchedule:
-    r"""Specifies the weekly schedule settings for backups.
+    """Specifies the weekly schedule settings for backups.
 
     Attributes:
-        selected_days (list[DayOfWeek] | Unset): \[Applies if the *SelectedDays* value is specified for the `DailyType`
+        selected_days (list[DayOfWeek] | Unset): \\[Applies if the *SelectedDays* value is specified for the `DailyType`
             parameter] Specifies the days of the week when the backup policy will run.
         retention (RepositoryRetentionSettings | Unset): Specifies period of time to keep restore points in a backup
             chain.
@@ -63,7 +63,7 @@ class WeeklyBackupSchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.repository_retention_settings import RepositoryRetentionSettings
 
         d = dict(src_dict)
@@ -90,7 +90,9 @@ class WeeklyBackupSchedule:
                 return data
             return cast(None | str | Unset, data)
 
-        target_repository_id = _parse_target_repository_id(d.pop("targetRepositoryId", UNSET))
+        target_repository_id = _parse_target_repository_id(
+            d.pop("targetRepositoryId", UNSET)
+        )
 
         weekly_backup_schedule = cls(
             selected_days=selected_days,

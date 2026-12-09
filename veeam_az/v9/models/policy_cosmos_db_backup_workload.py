@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PolicyCosmosDbBackupWorkload(str, Enum):
+class PolicyCosmosDbBackupWorkload(StrEnum):
     MONGODB = "MongoDB"
     POSTGRESQL = "PostgreSQL"
 

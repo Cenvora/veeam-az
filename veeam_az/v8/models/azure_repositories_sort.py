@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureRepositoriesSort(str, Enum):
+class AzureRepositoriesSort(StrEnum):
     ACCESSTIERASC = "AccessTierAsc"
     ACCESSTIERDESC = "AccessTierDesc"
     AZURESTORAGEACCOUNTNAMEASC = "AzureStorageAccountNameAsc"

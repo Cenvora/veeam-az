@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PricePerMonthType(str, Enum):
+class PricePerMonthType(StrEnum):
     NOTAPPLICABLE = "NotApplicable"
     UNKNOWN = "Unknown"
     VALID = "Valid"

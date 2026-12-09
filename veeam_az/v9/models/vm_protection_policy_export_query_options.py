@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -49,7 +49,7 @@ class VmProtectionPolicyExportQueryOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_policy_name(data: object) -> None | str | Unset:
@@ -76,7 +76,9 @@ class VmProtectionPolicyExportQueryOptions:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        protection_policy_ids = _parse_protection_policy_ids(d.pop("protectionPolicyIds", UNSET))
+        protection_policy_ids = _parse_protection_policy_ids(
+            d.pop("protectionPolicyIds", UNSET)
+        )
 
         vm_protection_policy_export_query_options = cls(
             policy_name=policy_name,

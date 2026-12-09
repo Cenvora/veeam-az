@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GrantType(str, Enum):
+class GrantType(StrEnum):
     AUTHENTICATION_CODE = "Authentication_code"
     MFA = "Mfa"
     PASSWORD = "Password"

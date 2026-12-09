@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -48,11 +48,13 @@ class RenewClientSecretRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_authentication_result import AzureAuthenticationResult
 
         d = dict(src_dict)
-        azure_authentication_result = AzureAuthenticationResult.from_dict(d.pop("azureAuthenticationResult"))
+        azure_authentication_result = AzureAuthenticationResult.from_dict(
+            d.pop("azureAuthenticationResult")
+        )
 
         def _parse_require_valid_login_count(data: object) -> int | None | Unset:
             if data is None:
@@ -61,7 +63,9 @@ class RenewClientSecretRequest:
                 return data
             return cast(int | None | Unset, data)
 
-        require_valid_login_count = _parse_require_valid_login_count(d.pop("requireValidLoginCount", UNSET))
+        require_valid_login_count = _parse_require_valid_login_count(
+            d.pop("requireValidLoginCount", UNSET)
+        )
 
         renew_client_secret_request = cls(
             azure_authentication_result=azure_authentication_result,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RepositoryStatus(str, Enum):
+class RepositoryStatus(StrEnum):
     CREATING = "Creating"
     FAILED = "Failed"
     IMPORTING = "Importing"

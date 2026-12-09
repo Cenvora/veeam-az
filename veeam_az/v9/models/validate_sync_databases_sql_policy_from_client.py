@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.policy_region_from_client import PolicyRegionFromClient
-    from ..models.sql_policy_backup_items_from_client import SqlPolicyBackupItemsFromClient
-    from ..models.sql_policy_excluded_items_from_client import SqlPolicyExcludedItemsFromClient
+    from ..models.sql_policy_backup_items_from_client import (
+        SqlPolicyBackupItemsFromClient,
+    )
+    from ..models.sql_policy_excluded_items_from_client import (
+        SqlPolicyExcludedItemsFromClient,
+    )
 
 
 T = TypeVar("T", bound="ValidateSyncDatabasesSqlPolicyFromClient")
@@ -20,15 +24,15 @@ T = TypeVar("T", bound="ValidateSyncDatabasesSqlPolicyFromClient")
 
 @_attrs_define
 class ValidateSyncDatabasesSqlPolicyFromClient:
-    r"""
+    """
     Attributes:
         tenant_id (str):
         service_account_id (UUID):
         backup_type (BackupTypeNullable | Unset): Defines whether you want to include to the backup scope all resources
             residing in the specified Azure regions and to which the specified service account has access.
         regions (list[PolicyRegionFromClient] | None | Unset):
-        selected_items (SqlPolicyBackupItemsFromClient | Unset): \[Applies if the *SelectedItems* value is specified for
-            the `backupType` parameter] Specifies information on Azure resources to protect by the backup policy.
+        selected_items (SqlPolicyBackupItemsFromClient | Unset): \\[Applies if the *SelectedItems* value is specified
+            for the `backupType` parameter] Specifies information on Azure resources to protect by the backup policy.
         excluded_items (SqlPolicyExcludedItemsFromClient | Unset): Specifies Azure resources to exclude from the backup
             scope.
     """
@@ -89,10 +93,14 @@ class ValidateSyncDatabasesSqlPolicyFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.policy_region_from_client import PolicyRegionFromClient
-        from ..models.sql_policy_backup_items_from_client import SqlPolicyBackupItemsFromClient
-        from ..models.sql_policy_excluded_items_from_client import SqlPolicyExcludedItemsFromClient
+        from ..models.sql_policy_backup_items_from_client import (
+            SqlPolicyBackupItemsFromClient,
+        )
+        from ..models.sql_policy_excluded_items_from_client import (
+            SqlPolicyExcludedItemsFromClient,
+        )
 
         d = dict(src_dict)
         tenant_id = d.pop("tenantId")
@@ -117,7 +125,9 @@ class ValidateSyncDatabasesSqlPolicyFromClient:
                 regions_type_0 = []
                 _regions_type_0 = data
                 for regions_type_0_item_data in _regions_type_0:
-                    regions_type_0_item = PolicyRegionFromClient.from_dict(regions_type_0_item_data)
+                    regions_type_0_item = PolicyRegionFromClient.from_dict(
+                        regions_type_0_item_data
+                    )
 
                     regions_type_0.append(regions_type_0_item)
 

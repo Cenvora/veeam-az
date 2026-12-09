@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.worker_management_suitable_account_subscription import WorkerManagementSuitableAccountSubscription
+    from ..models.worker_management_suitable_account_subscription import (
+        WorkerManagementSuitableAccountSubscription,
+    )
 
 
 T = TypeVar("T", bound="WorkerManagementSuitableAccount")
@@ -72,8 +74,10 @@ class WorkerManagementSuitableAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.worker_management_suitable_account_subscription import WorkerManagementSuitableAccountSubscription
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.worker_management_suitable_account_subscription import (
+            WorkerManagementSuitableAccountSubscription,
+        )
 
         d = dict(src_dict)
         azure_account_id = UUID(d.pop("azureAccountId"))
@@ -83,7 +87,9 @@ class WorkerManagementSuitableAccount:
         subscriptions = []
         _subscriptions = d.pop("subscriptions")
         for subscriptions_item_data in _subscriptions:
-            subscriptions_item = WorkerManagementSuitableAccountSubscription.from_dict(subscriptions_item_data)
+            subscriptions_item = WorkerManagementSuitableAccountSubscription.from_dict(
+                subscriptions_item_data
+            )
 
             subscriptions.append(subscriptions_item)
 

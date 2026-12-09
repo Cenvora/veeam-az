@@ -2,17 +2,18 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cosmos_db_account_restorable_resource import CosmosDbAccountRestorableResource
+    from ..models.cosmos_db_account_restorable_resource import (
+        CosmosDbAccountRestorableResource,
+    )
 
 
 T = TypeVar("T", bound="CosmosDbAccountRestoreOptions")
@@ -20,7 +21,7 @@ T = TypeVar("T", bound="CosmosDbAccountRestoreOptions")
 
 @_attrs_define
 class CosmosDbAccountRestoreOptions:
-    r"""Specifies information for the Cosmos DB account point-in-time restore.
+    """Specifies information for the Cosmos DB account point-in-time restore.
 
     Attributes:
         service_account_id (UUID): Specifies the system ID assigned in the Veeam Backup for Microsoft Azure to a service
@@ -35,7 +36,7 @@ class CosmosDbAccountRestoreOptions:
         target_name (str): Specifies a name for the target Cosmos DB account that will be created by the restore
             process.
         reason (None | str | Unset): Specifies a reason for the restore operation.
-        selected_items (list[CosmosDbAccountRestorableResource] | None | Unset): \[Applies to Cosmos DB accounts of the
+        selected_items (list[CosmosDbAccountRestorableResource] | None | Unset): \\[Applies to Cosmos DB accounts of the
             following kinds only&#58; NoSQL, MongoDB, Apache Gremlin and Table] Specifies items that will be restored.
     """
 
@@ -96,8 +97,10 @@ class CosmosDbAccountRestoreOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cosmos_db_account_restorable_resource import CosmosDbAccountRestorableResource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cosmos_db_account_restorable_resource import (
+            CosmosDbAccountRestorableResource,
+        )
 
         d = dict(src_dict)
         service_account_id = UUID(d.pop("ServiceAccountId"))
@@ -106,7 +109,7 @@ class CosmosDbAccountRestoreOptions:
 
         target_resource_group_id = d.pop("TargetResourceGroupId")
 
-        point_in_time = isoparse(d.pop("PointInTime"))
+        point_in_time = datetime.datetime.fromisoformat(d.pop("PointInTime"))
 
         target_name = d.pop("TargetName")
 
@@ -119,7 +122,9 @@ class CosmosDbAccountRestoreOptions:
 
         reason = _parse_reason(d.pop("Reason", UNSET))
 
-        def _parse_selected_items(data: object) -> list[CosmosDbAccountRestorableResource] | None | Unset:
+        def _parse_selected_items(
+            data: object,
+        ) -> list[CosmosDbAccountRestorableResource] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -130,8 +135,10 @@ class CosmosDbAccountRestoreOptions:
                 selected_items_type_0 = []
                 _selected_items_type_0 = data
                 for selected_items_type_0_item_data in _selected_items_type_0:
-                    selected_items_type_0_item = CosmosDbAccountRestorableResource.from_dict(
-                        selected_items_type_0_item_data
+                    selected_items_type_0_item = (
+                        CosmosDbAccountRestorableResource.from_dict(
+                            selected_items_type_0_item_data
+                        )
                     )
 
                     selected_items_type_0.append(selected_items_type_0_item)

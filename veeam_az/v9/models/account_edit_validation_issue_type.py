@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AccountEditValidationIssueType(str, Enum):
+class AccountEditValidationIssueType(StrEnum):
     ACCOUNTDEPENDENTACCOUNT = "AccountDependentAccount"
     ACCOUNTDEPENDENTPOLICY = "AccountDependentPolicy"
     ACCOUNTDEPENDENTREPOSITORY = "AccountDependentRepository"

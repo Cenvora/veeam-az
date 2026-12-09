@@ -2,7 +2,7 @@ from http import HTTPStatus
 from io import BytesIO
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -38,8 +38,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | None
+):
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -72,8 +79,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -87,7 +96,9 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: CosmosDbExportOptions | Unset = UNSET,
     accept: None | str | Unset = UNSET,
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409]:
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409
+]:
     """Export Collection of Cosmos DB Accounts
 
      The HTTP POST request to the `/cosmosDb/export` endpoint exports a list of Cosmos DB accounts to a
@@ -99,7 +110,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409]
@@ -122,7 +133,14 @@ def sync(
     client: AuthenticatedClient | Client,
     body: CosmosDbExportOptions | Unset = UNSET,
     accept: None | str | Unset = UNSET,
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | None:
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | None
+):
     """Export Collection of Cosmos DB Accounts
 
      The HTTP POST request to the `/cosmosDb/export` endpoint exports a list of Cosmos DB accounts to a
@@ -134,7 +152,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409
@@ -152,7 +170,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: CosmosDbExportOptions | Unset = UNSET,
     accept: None | str | Unset = UNSET,
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409]:
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409
+]:
     """Export Collection of Cosmos DB Accounts
 
      The HTTP POST request to the `/cosmosDb/export` endpoint exports a list of Cosmos DB accounts to a
@@ -164,7 +184,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409]
@@ -185,7 +205,14 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: CosmosDbExportOptions | Unset = UNSET,
     accept: None | str | Unset = UNSET,
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | None:
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | None
+):
     """Export Collection of Cosmos DB Accounts
 
      The HTTP POST request to the `/cosmosDb/export` endpoint exports a list of Cosmos DB accounts to a
@@ -197,7 +224,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409

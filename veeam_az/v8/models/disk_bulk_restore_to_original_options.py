@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -47,7 +47,7 @@ class DiskBulkRestoreToOriginalOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vm_disk_snapshot import VmDiskSnapshot
 
         d = dict(src_dict)
@@ -63,7 +63,9 @@ class DiskBulkRestoreToOriginalOptions:
                 excluded_disks_type_0 = []
                 _excluded_disks_type_0 = data
                 for excluded_disks_type_0_item_data in _excluded_disks_type_0:
-                    excluded_disks_type_0_item = VmDiskSnapshot.from_dict(excluded_disks_type_0_item_data)
+                    excluded_disks_type_0_item = VmDiskSnapshot.from_dict(
+                        excluded_disks_type_0_item_data
+                    )
 
                     excluded_disks_type_0.append(excluded_disks_type_0_item)
 

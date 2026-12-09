@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -35,8 +35,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PolicyTaskStatisticsReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PolicyTaskStatisticsReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PolicyTaskStatisticsReport.from_dict(response.json())
 
@@ -64,8 +70,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PolicyTaskStatisticsReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PolicyTaskStatisticsReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -78,7 +89,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     period_flag: ReportPeriod,
-) -> Response[PolicyTaskStatisticsReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PolicyTaskStatisticsReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Policy Summary Report
 
      The HTTP GET request to the `/overview/statistics` endpoint retrieves statistics on the number of
@@ -90,7 +106,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PolicyTaskStatisticsReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -111,7 +127,13 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     period_flag: ReportPeriod,
-) -> PolicyTaskStatisticsReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PolicyTaskStatisticsReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Policy Summary Report
 
      The HTTP GET request to the `/overview/statistics` endpoint retrieves statistics on the number of
@@ -123,7 +145,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PolicyTaskStatisticsReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -139,7 +161,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     period_flag: ReportPeriod,
-) -> Response[PolicyTaskStatisticsReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PolicyTaskStatisticsReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Policy Summary Report
 
      The HTTP GET request to the `/overview/statistics` endpoint retrieves statistics on the number of
@@ -151,7 +178,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PolicyTaskStatisticsReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -170,7 +197,13 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     period_flag: ReportPeriod,
-) -> PolicyTaskStatisticsReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PolicyTaskStatisticsReport
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Policy Summary Report
 
      The HTTP GET request to the `/overview/statistics` endpoint retrieves statistics on the number of
@@ -182,7 +215,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PolicyTaskStatisticsReport | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

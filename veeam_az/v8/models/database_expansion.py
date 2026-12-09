@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DatabaseExpansion(str, Enum):
+class DatabaseExpansion(StrEnum):
     ACCOUNT = "Account"
     ALL = "All"
     NONE = "None"

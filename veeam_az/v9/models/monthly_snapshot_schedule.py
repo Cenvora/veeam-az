@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -54,7 +54,7 @@ class MonthlySnapshotSchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_selected_months(data: object) -> list[Month] | None | Unset:
@@ -68,7 +68,9 @@ class MonthlySnapshotSchedule:
                 selected_months_type_0 = []
                 _selected_months_type_0 = data
                 for selected_months_type_0_item_data in _selected_months_type_0:
-                    selected_months_type_0_item = Month(selected_months_type_0_item_data)
+                    selected_months_type_0_item = Month(
+                        selected_months_type_0_item_data
+                    )
 
                     selected_months_type_0.append(selected_months_type_0_item)
 

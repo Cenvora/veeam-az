@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -79,7 +79,7 @@ class SqlManualBackupSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         database_ids = cast(list[str], d.pop("databaseIds"))
 
@@ -109,7 +109,9 @@ class SqlManualBackupSettings:
                 return data
             return cast(None | str | Unset, data)
 
-        managed_staging_server_id = _parse_managed_staging_server_id(d.pop("managedStagingServerId", UNSET))
+        managed_staging_server_id = _parse_managed_staging_server_id(
+            d.pop("managedStagingServerId", UNSET)
+        )
 
         def _parse_staging_server_id(data: object) -> None | str | Unset:
             if data is None:

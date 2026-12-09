@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -16,7 +16,7 @@ T = TypeVar("T", bound="ProblemDetails")
 
 @_attrs_define
 class ProblemDetails:
-    r"""\[Applies only if the session completes with an error] Information on the error.
+    """\\[Applies only if the session completes with an error] Information on the error.
 
     Attributes:
         type_ (None | str | Unset): Type of the error.
@@ -36,7 +36,9 @@ class ProblemDetails:
     extensions: None | ProblemDetailsExtensionsType0 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.problem_details_extensions_type_0 import ProblemDetailsExtensionsType0
+        from ..models.problem_details_extensions_type_0 import (
+            ProblemDetailsExtensionsType0,
+        )
 
         type_: None | str | Unset
         if isinstance(self.type_, Unset):
@@ -95,8 +97,10 @@ class ProblemDetails:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.problem_details_extensions_type_0 import ProblemDetailsExtensionsType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.problem_details_extensions_type_0 import (
+            ProblemDetailsExtensionsType0,
+        )
 
         d = dict(src_dict)
 
@@ -145,7 +149,9 @@ class ProblemDetails:
 
         instance = _parse_instance(d.pop("instance", UNSET))
 
-        def _parse_extensions(data: object) -> None | ProblemDetailsExtensionsType0 | Unset:
+        def _parse_extensions(
+            data: object,
+        ) -> None | ProblemDetailsExtensionsType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

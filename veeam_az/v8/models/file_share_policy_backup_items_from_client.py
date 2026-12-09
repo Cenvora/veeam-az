@@ -1,16 +1,22 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.file_share_policy_file_share_from_client import FileSharePolicyFileShareFromClient
-    from ..models.file_share_policy_resource_group_from_client import FileSharePolicyResourceGroupFromClient
-    from ..models.file_share_policy_storage_account_from_client import FileSharePolicyStorageAccountFromClient
+    from ..models.file_share_policy_file_share_from_client import (
+        FileSharePolicyFileShareFromClient,
+    )
+    from ..models.file_share_policy_resource_group_from_client import (
+        FileSharePolicyResourceGroupFromClient,
+    )
+    from ..models.file_share_policy_storage_account_from_client import (
+        FileSharePolicyStorageAccountFromClient,
+    )
 
 
 T = TypeVar("T", bound="FileSharePolicyBackupItemsFromClient")
@@ -18,7 +24,7 @@ T = TypeVar("T", bound="FileSharePolicyBackupItemsFromClient")
 
 @_attrs_define
 class FileSharePolicyBackupItemsFromClient:
-    r"""\[Applies if the *SelectedItems* value is specified for the `backupType` parameter] Specifies information on Azure
+    """\\[Applies if the *SelectedItems* value is specified for the `backupType` parameter] Specifies information on Azure
     resources to protect by the backup policy.
 
         Attributes:
@@ -30,7 +36,9 @@ class FileSharePolicyBackupItemsFromClient:
     """
 
     file_shares: list[FileSharePolicyFileShareFromClient] | None | Unset = UNSET
-    storage_accounts: list[FileSharePolicyStorageAccountFromClient] | None | Unset = UNSET
+    storage_accounts: list[FileSharePolicyStorageAccountFromClient] | None | Unset = (
+        UNSET
+    )
     resource_groups: list[FileSharePolicyResourceGroupFromClient] | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -52,7 +60,9 @@ class FileSharePolicyBackupItemsFromClient:
         elif isinstance(self.storage_accounts, list):
             storage_accounts = []
             for storage_accounts_type_0_item_data in self.storage_accounts:
-                storage_accounts_type_0_item = storage_accounts_type_0_item_data.to_dict()
+                storage_accounts_type_0_item = (
+                    storage_accounts_type_0_item_data.to_dict()
+                )
                 storage_accounts.append(storage_accounts_type_0_item)
 
         else:
@@ -83,14 +93,22 @@ class FileSharePolicyBackupItemsFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.file_share_policy_file_share_from_client import FileSharePolicyFileShareFromClient
-        from ..models.file_share_policy_resource_group_from_client import FileSharePolicyResourceGroupFromClient
-        from ..models.file_share_policy_storage_account_from_client import FileSharePolicyStorageAccountFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.file_share_policy_file_share_from_client import (
+            FileSharePolicyFileShareFromClient,
+        )
+        from ..models.file_share_policy_resource_group_from_client import (
+            FileSharePolicyResourceGroupFromClient,
+        )
+        from ..models.file_share_policy_storage_account_from_client import (
+            FileSharePolicyStorageAccountFromClient,
+        )
 
         d = dict(src_dict)
 
-        def _parse_file_shares(data: object) -> list[FileSharePolicyFileShareFromClient] | None | Unset:
+        def _parse_file_shares(
+            data: object,
+        ) -> list[FileSharePolicyFileShareFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -101,7 +119,11 @@ class FileSharePolicyBackupItemsFromClient:
                 file_shares_type_0 = []
                 _file_shares_type_0 = data
                 for file_shares_type_0_item_data in _file_shares_type_0:
-                    file_shares_type_0_item = FileSharePolicyFileShareFromClient.from_dict(file_shares_type_0_item_data)
+                    file_shares_type_0_item = (
+                        FileSharePolicyFileShareFromClient.from_dict(
+                            file_shares_type_0_item_data
+                        )
+                    )
 
                     file_shares_type_0.append(file_shares_type_0_item)
 
@@ -112,7 +134,9 @@ class FileSharePolicyBackupItemsFromClient:
 
         file_shares = _parse_file_shares(d.pop("fileShares", UNSET))
 
-        def _parse_storage_accounts(data: object) -> list[FileSharePolicyStorageAccountFromClient] | None | Unset:
+        def _parse_storage_accounts(
+            data: object,
+        ) -> list[FileSharePolicyStorageAccountFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -123,8 +147,10 @@ class FileSharePolicyBackupItemsFromClient:
                 storage_accounts_type_0 = []
                 _storage_accounts_type_0 = data
                 for storage_accounts_type_0_item_data in _storage_accounts_type_0:
-                    storage_accounts_type_0_item = FileSharePolicyStorageAccountFromClient.from_dict(
-                        storage_accounts_type_0_item_data
+                    storage_accounts_type_0_item = (
+                        FileSharePolicyStorageAccountFromClient.from_dict(
+                            storage_accounts_type_0_item_data
+                        )
                     )
 
                     storage_accounts_type_0.append(storage_accounts_type_0_item)
@@ -132,11 +158,15 @@ class FileSharePolicyBackupItemsFromClient:
                 return storage_accounts_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[FileSharePolicyStorageAccountFromClient] | None | Unset, data)
+            return cast(
+                list[FileSharePolicyStorageAccountFromClient] | None | Unset, data
+            )
 
         storage_accounts = _parse_storage_accounts(d.pop("storageAccounts", UNSET))
 
-        def _parse_resource_groups(data: object) -> list[FileSharePolicyResourceGroupFromClient] | None | Unset:
+        def _parse_resource_groups(
+            data: object,
+        ) -> list[FileSharePolicyResourceGroupFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -147,8 +177,10 @@ class FileSharePolicyBackupItemsFromClient:
                 resource_groups_type_0 = []
                 _resource_groups_type_0 = data
                 for resource_groups_type_0_item_data in _resource_groups_type_0:
-                    resource_groups_type_0_item = FileSharePolicyResourceGroupFromClient.from_dict(
-                        resource_groups_type_0_item_data
+                    resource_groups_type_0_item = (
+                        FileSharePolicyResourceGroupFromClient.from_dict(
+                            resource_groups_type_0_item_data
+                        )
                     )
 
                     resource_groups_type_0.append(resource_groups_type_0_item)
@@ -156,7 +188,9 @@ class FileSharePolicyBackupItemsFromClient:
                 return resource_groups_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[FileSharePolicyResourceGroupFromClient] | None | Unset, data)
+            return cast(
+                list[FileSharePolicyResourceGroupFromClient] | None | Unset, data
+            )
 
         resource_groups = _parse_resource_groups(d.pop("resourceGroups", UNSET))
 

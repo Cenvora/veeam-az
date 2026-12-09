@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.disk_bulk_restore_to_original_options import DiskBulkRestoreToOriginalOptions
+    from ..models.disk_bulk_restore_to_original_options import (
+        DiskBulkRestoreToOriginalOptions,
+    )
     from ..models.disk_restore_options import DiskRestoreOptions
 
 
@@ -17,7 +19,7 @@ T = TypeVar("T", bound="DiskBulkRestoreOptions")
 
 @_attrs_define
 class DiskBulkRestoreOptions:
-    r"""Specifies disk restore settings.
+    """Specifies disk restore settings.
 
     Attributes:
         reason (str): Specifies a reason for performing the restore operation.
@@ -28,8 +30,8 @@ class DiskBulkRestoreOptions:
             Microsoft Azure REST API to a service account whose permissions were used to perform the backup operation.
         to_original (DiskBulkRestoreToOriginalOptions | Unset): /[Applies only if restore to the original location is
             performed/] Specifies disk restore settings.
-        to_alternative (list[DiskRestoreOptions] | None | Unset): \[Applies if restore is performed to a new location or
-            with different settings] Specifies disk restore settings.
+        to_alternative (list[DiskRestoreOptions] | None | Unset): \\[Applies if restore is performed to a new location
+            or with different settings] Specifies disk restore settings.
     """
 
     reason: str
@@ -84,8 +86,10 @@ class DiskBulkRestoreOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.disk_bulk_restore_to_original_options import DiskBulkRestoreToOriginalOptions
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.disk_bulk_restore_to_original_options import (
+            DiskBulkRestoreToOriginalOptions,
+        )
         from ..models.disk_restore_options import DiskRestoreOptions
 
         d = dict(src_dict)
@@ -100,7 +104,9 @@ class DiskBulkRestoreOptions:
                 return data
             return cast(None | str | Unset, data)
 
-        source_service_account_id = _parse_source_service_account_id(d.pop("sourceServiceAccountId", UNSET))
+        source_service_account_id = _parse_source_service_account_id(
+            d.pop("sourceServiceAccountId", UNSET)
+        )
 
         _to_original = d.pop("toOriginal", UNSET)
         to_original: DiskBulkRestoreToOriginalOptions | Unset
@@ -109,7 +115,9 @@ class DiskBulkRestoreOptions:
         else:
             to_original = DiskBulkRestoreToOriginalOptions.from_dict(_to_original)
 
-        def _parse_to_alternative(data: object) -> list[DiskRestoreOptions] | None | Unset:
+        def _parse_to_alternative(
+            data: object,
+        ) -> list[DiskRestoreOptions] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -120,7 +128,9 @@ class DiskBulkRestoreOptions:
                 to_alternative_type_0 = []
                 _to_alternative_type_0 = data
                 for to_alternative_type_0_item_data in _to_alternative_type_0:
-                    to_alternative_type_0_item = DiskRestoreOptions.from_dict(to_alternative_type_0_item_data)
+                    to_alternative_type_0_item = DiskRestoreOptions.from_dict(
+                        to_alternative_type_0_item_data
+                    )
 
                     to_alternative_type_0.append(to_alternative_type_0_item)
 

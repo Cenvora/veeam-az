@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ContainerImmutabilityIssueReason(str, Enum):
+class ContainerImmutabilityIssueReason(StrEnum):
     CONTAINERPOLICYNOTSET = "ContainerPolicyNotSet"
     UNKNOWN = "Unknown"
     UNSUPPORTEDBYAZURE = "UnsupportedByAzure"

@@ -2,11 +2,13 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.async_operation_of_page_of_key_vault import AsyncOperationOfPageOfKeyVault
+from ...models.async_operation_of_page_of_key_vault import (
+    AsyncOperationOfPageOfKeyVault,
+)
 from ...models.page_of_key_vault import PageOfKeyVault
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
@@ -88,8 +90,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AsyncOperationOfPageOfKeyVault | PageOfKeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    AsyncOperationOfPageOfKeyVault
+    | PageOfKeyVault
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfKeyVault.from_dict(response.json())
 
@@ -122,9 +131,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    AsyncOperationOfPageOfKeyVault | PageOfKeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+    AsyncOperationOfPageOfKeyVault
+    | PageOfKeyVault
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -146,7 +159,11 @@ def sync_detailed(
     tenant_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
 ) -> Response[
-    AsyncOperationOfPageOfKeyVault | PageOfKeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+    AsyncOperationOfPageOfKeyVault
+    | PageOfKeyVault
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
 ]:
     """Get Collection of Key Vaults
 
@@ -165,7 +182,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfKeyVault | PageOfKeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -200,7 +217,14 @@ def sync(
     subscription_id: None | Unset | UUID = UNSET,
     tenant_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
-) -> AsyncOperationOfPageOfKeyVault | PageOfKeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AsyncOperationOfPageOfKeyVault
+    | PageOfKeyVault
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Key Vaults
 
      The HTTP GET request to the `/cloudInfrastructure/keyVaults` endpoint retrieves a list of Key Vaults
@@ -218,7 +242,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfKeyVault | PageOfKeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -249,7 +273,11 @@ async def asyncio_detailed(
     tenant_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
 ) -> Response[
-    AsyncOperationOfPageOfKeyVault | PageOfKeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+    AsyncOperationOfPageOfKeyVault
+    | PageOfKeyVault
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
 ]:
     """Get Collection of Key Vaults
 
@@ -268,7 +296,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfKeyVault | PageOfKeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -301,7 +329,14 @@ async def asyncio(
     subscription_id: None | Unset | UUID = UNSET,
     tenant_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
-) -> AsyncOperationOfPageOfKeyVault | PageOfKeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AsyncOperationOfPageOfKeyVault
+    | PageOfKeyVault
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Key Vaults
 
      The HTTP GET request to the `/cloudInfrastructure/keyVaults` endpoint retrieves a list of Key Vaults
@@ -319,7 +354,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfKeyVault | PageOfKeyVault | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

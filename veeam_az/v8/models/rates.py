@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -51,12 +51,14 @@ class Rates:
         if transferred_data_bytes is not UNSET:
             field_dict["transferredDataBytes"] = transferred_data_bytes
         if processing_rate_bytes_per_second is not UNSET:
-            field_dict["processingRateBytesPerSecond"] = processing_rate_bytes_per_second
+            field_dict["processingRateBytesPerSecond"] = (
+                processing_rate_bytes_per_second
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         total_data_bytes = d.pop("totalDataBytes", UNSET)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerConfigurationStatusResult(str, Enum):
+class WorkerConfigurationStatusResult(StrEnum):
     FAILURE = "Failure"
     OK = "Ok"
     UNKNOWN = "Unknown"

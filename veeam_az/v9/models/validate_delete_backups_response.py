@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -38,14 +38,18 @@ class ValidateDeleteBackupsResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.validate_delete_backup_response import ValidateDeleteBackupResponse
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.validate_delete_backup_response import (
+            ValidateDeleteBackupResponse,
+        )
 
         d = dict(src_dict)
         validations = []
         _validations = d.pop("validations")
         for validations_item_data in _validations:
-            validations_item = ValidateDeleteBackupResponse.from_dict(validations_item_data)
+            validations_item = ValidateDeleteBackupResponse.from_dict(
+                validations_item_data
+            )
 
             validations.append(validations_item)
 

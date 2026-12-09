@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CpuQuotaState(str, Enum):
+class CpuQuotaState(StrEnum):
     EXCEEDED = "Exceeded"
     NOISSUES = "NoIssues"
     UNKNOWN = "Unknown"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SlaTemplateSort(str, Enum):
+class SlaTemplateSort(StrEnum):
     ARCHIVESTATEASC = "ArchiveStateAsc"
     ARCHIVESTATEDESC = "ArchiveStateDesc"
     BACKUPSSTATEASC = "BackupsStateAsc"

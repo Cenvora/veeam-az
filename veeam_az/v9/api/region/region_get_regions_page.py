@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -76,7 +76,9 @@ def _get_kwargs(
     elif isinstance(resource_provider_types, list):
         json_resource_provider_types = []
         for resource_provider_types_type_0_item_data in resource_provider_types:
-            resource_provider_types_type_0_item = resource_provider_types_type_0_item_data.value
+            resource_provider_types_type_0_item = (
+                resource_provider_types_type_0_item_data.value
+            )
             json_resource_provider_types.append(resource_provider_types_type_0_item)
 
     else:
@@ -95,8 +97,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AsyncOperationOfPageOfRegion | PageOfRegion | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    AsyncOperationOfPageOfRegion
+    | PageOfRegion
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfRegion.from_dict(response.json())
 
@@ -129,8 +138,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AsyncOperationOfPageOfRegion | PageOfRegion | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    AsyncOperationOfPageOfRegion
+    | PageOfRegion
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -150,7 +165,13 @@ def sync_detailed(
     search_pattern: None | str | Unset = UNSET,
     sync: bool | None | Unset = UNSET,
     resource_provider_types: list[ResourceProviderType] | None | Unset = UNSET,
-) -> Response[AsyncOperationOfPageOfRegion | PageOfRegion | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    AsyncOperationOfPageOfRegion
+    | PageOfRegion
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Collection of Azure Regions
 
      The HTTP GET request to the `/cloudInfrastructure/regions` endpoint retrieves a list of Azure
@@ -168,7 +189,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfRegion | PageOfRegion | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -203,7 +224,14 @@ def sync(
     search_pattern: None | str | Unset = UNSET,
     sync: bool | None | Unset = UNSET,
     resource_provider_types: list[ResourceProviderType] | None | Unset = UNSET,
-) -> AsyncOperationOfPageOfRegion | PageOfRegion | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AsyncOperationOfPageOfRegion
+    | PageOfRegion
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Azure Regions
 
      The HTTP GET request to the `/cloudInfrastructure/regions` endpoint retrieves a list of Azure
@@ -221,7 +249,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfRegion | PageOfRegion | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -251,7 +279,13 @@ async def asyncio_detailed(
     search_pattern: None | str | Unset = UNSET,
     sync: bool | None | Unset = UNSET,
     resource_provider_types: list[ResourceProviderType] | None | Unset = UNSET,
-) -> Response[AsyncOperationOfPageOfRegion | PageOfRegion | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    AsyncOperationOfPageOfRegion
+    | PageOfRegion
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Collection of Azure Regions
 
      The HTTP GET request to the `/cloudInfrastructure/regions` endpoint retrieves a list of Azure
@@ -269,7 +303,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfRegion | PageOfRegion | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -302,7 +336,14 @@ async def asyncio(
     search_pattern: None | str | Unset = UNSET,
     sync: bool | None | Unset = UNSET,
     resource_provider_types: list[ResourceProviderType] | None | Unset = UNSET,
-) -> AsyncOperationOfPageOfRegion | PageOfRegion | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AsyncOperationOfPageOfRegion
+    | PageOfRegion
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Azure Regions
 
      The HTTP GET request to the `/cloudInfrastructure/regions` endpoint retrieves a list of Azure
@@ -320,7 +361,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfRegion | PageOfRegion | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

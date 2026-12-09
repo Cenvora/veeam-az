@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VirtualMachineValidationSteps(str, Enum):
+class VirtualMachineValidationSteps(StrEnum):
     ALL = "All"
     AVAILABILITYSET = "AvailabilitySet"
     AVAILABILITYZONE = "AvailabilityZone"

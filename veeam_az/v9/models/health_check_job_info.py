@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,7 +13,7 @@ T = TypeVar("T", bound="HealthCheckJobInfo")
 
 @_attrs_define
 class HealthCheckJobInfo:
-    r"""\[Applies only if backup creation is enabled for the backup policy] Health check schedule settings configured for
+    """\\[Applies only if backup creation is enabled for the backup policy] Health check schedule settings configured for
     the backup policy.
 
         Attributes:
@@ -56,7 +56,7 @@ class HealthCheckJobInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _policy_id = d.pop("policyId", UNSET)
         policy_id: UUID | Unset

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -9,7 +9,9 @@ from ..models.repository_validation_step import RepositoryValidationStep
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.repository_update_from_client_with_key_vault import RepositoryUpdateFromClientWithKeyVault
+    from ..models.repository_update_from_client_with_key_vault import (
+        RepositoryUpdateFromClientWithKeyVault,
+    )
 
 
 T = TypeVar("T", bound="RepositoryUpdateValidationConfig")
@@ -55,8 +57,10 @@ class RepositoryUpdateValidationConfig:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.repository_update_from_client_with_key_vault import RepositoryUpdateFromClientWithKeyVault
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.repository_update_from_client_with_key_vault import (
+            RepositoryUpdateFromClientWithKeyVault,
+        )
 
         d = dict(src_dict)
 

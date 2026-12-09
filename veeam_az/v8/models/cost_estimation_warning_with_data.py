@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -77,7 +77,7 @@ class CostEstimationWarningWithData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_id(data: object) -> None | str | Unset:
@@ -104,9 +104,13 @@ class CostEstimationWarningWithData:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        protected_item_hash_ids = _parse_protected_item_hash_ids(d.pop("protectedItemHashIds", UNSET))
+        protected_item_hash_ids = _parse_protected_item_hash_ids(
+            d.pop("protectedItemHashIds", UNSET)
+        )
 
-        def _parse_schedules(data: object) -> list[CostEstimationSchedulePeriod] | None | Unset:
+        def _parse_schedules(
+            data: object,
+        ) -> list[CostEstimationSchedulePeriod] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -117,7 +121,9 @@ class CostEstimationWarningWithData:
                 schedules_type_0 = []
                 _schedules_type_0 = data
                 for schedules_type_0_item_data in _schedules_type_0:
-                    schedules_type_0_item = CostEstimationSchedulePeriod(schedules_type_0_item_data)
+                    schedules_type_0_item = CostEstimationSchedulePeriod(
+                        schedules_type_0_item_data
+                    )
 
                     schedules_type_0.append(schedules_type_0_item)
 

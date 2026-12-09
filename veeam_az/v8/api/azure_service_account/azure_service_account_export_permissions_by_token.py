@@ -3,7 +3,7 @@ from io import BytesIO
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -44,8 +44,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -78,8 +85,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -93,15 +102,17 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: AzureAuthenticationResult,
     subscription_id: UUID,
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
-    r"""Export Permissions by Token
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+]:
+    """Export Permissions by Token
 
      The HTTP POST request to the `/accounts/azure/service/exportPermissionsByToken` endpoint exports a
     .JSON file with the full list of permissions that must be assigned to a service account to protect
     Azure resources associated with the specified subscription.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         subscription_id (UUID):
@@ -110,7 +121,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -133,15 +144,22 @@ def sync(
     client: AuthenticatedClient | Client,
     body: AzureAuthenticationResult,
     subscription_id: UUID,
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
-    r"""Export Permissions by Token
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
+    """Export Permissions by Token
 
      The HTTP POST request to the `/accounts/azure/service/exportPermissionsByToken` endpoint exports a
     .JSON file with the full list of permissions that must be assigned to a service account to protect
     Azure resources associated with the specified subscription.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         subscription_id (UUID):
@@ -150,7 +168,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
@@ -168,15 +186,17 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: AzureAuthenticationResult,
     subscription_id: UUID,
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
-    r"""Export Permissions by Token
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+]:
+    """Export Permissions by Token
 
      The HTTP POST request to the `/accounts/azure/service/exportPermissionsByToken` endpoint exports a
     .JSON file with the full list of permissions that must be assigned to a service account to protect
     Azure resources associated with the specified subscription.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         subscription_id (UUID):
@@ -185,7 +205,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -206,15 +226,22 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: AzureAuthenticationResult,
     subscription_id: UUID,
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
-    r"""Export Permissions by Token
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
+    """Export Permissions by Token
 
      The HTTP POST request to the `/accounts/azure/service/exportPermissionsByToken` endpoint exports a
     .JSON file with the full list of permissions that must be assigned to a service account to protect
     Azure resources associated with the specified subscription.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft
-    Azure Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you
-    must obtain the value of the `accessTokenCache` parameter.</div>
+    class="note"><strong>NOTE</strong> <br>This operation requires authentication to the Microsoft Azure
+    Cross-platform Command Line Interface (Azure CLI). That is why to complete the operation, you must
+    obtain the value of the `accessTokenCache` parameter.</div>
 
     Args:
         subscription_id (UUID):
@@ -223,7 +250,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415

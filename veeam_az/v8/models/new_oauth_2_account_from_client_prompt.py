@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class NewOauth2AccountFromClientPrompt(str, Enum):
+class NewOauth2AccountFromClientPrompt(StrEnum):
     CONSENT = "consent"
     LOGIN = "login"
     NONE = "none"

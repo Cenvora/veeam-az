@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class YearlyType(str, Enum):
+class YearlyType(StrEnum):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

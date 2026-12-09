@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SlaSessionStatus(str, Enum):
+class SlaSessionStatus(StrEnum):
     FAILURE = "Failure"
     SUCCESS = "Success"
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureEnvironmentNullable(str, Enum):
+class AzureEnvironmentNullable(StrEnum):
     CHINA = "China"
     GERMANY = "Germany"
     GLOBAL = "Global"

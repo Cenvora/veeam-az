@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CheckResultSeverity(str, Enum):
+class CheckResultSeverity(StrEnum):
     ERROR = "Error"
     SUCCESS = "Success"
     WARNING = "Warning"

@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -30,8 +30,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VirtualMachineRestorePoint | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VirtualMachineRestorePoint
+    | None
+):
     if response.status_code == 200:
         response_200 = VirtualMachineRestorePoint.from_dict(response.json())
 
@@ -64,9 +71,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VirtualMachineRestorePoint
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VirtualMachineRestorePoint
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -81,7 +92,11 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[
-    ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VirtualMachineRestorePoint
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VirtualMachineRestorePoint
 ]:
     """Get Azure VM Restore Point Data
 
@@ -93,7 +108,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VirtualMachineRestorePoint]
@@ -114,7 +129,14 @@ def sync(
     restore_point_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VirtualMachineRestorePoint | None:
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VirtualMachineRestorePoint
+    | None
+):
     """Get Azure VM Restore Point Data
 
      The HTTP GET request to the `/restorePoints/virtualMachines/{restorePointId}` endpoint retrieves
@@ -125,7 +147,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VirtualMachineRestorePoint
@@ -142,7 +164,11 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[
-    ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VirtualMachineRestorePoint
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VirtualMachineRestorePoint
 ]:
     """Get Azure VM Restore Point Data
 
@@ -154,7 +180,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VirtualMachineRestorePoint]
@@ -173,7 +199,14 @@ async def asyncio(
     restore_point_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VirtualMachineRestorePoint | None:
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VirtualMachineRestorePoint
+    | None
+):
     """Get Azure VM Restore Point Data
 
      The HTTP GET request to the `/restorePoints/virtualMachines/{restorePointId}` endpoint retrieves
@@ -184,7 +217,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VirtualMachineRestorePoint

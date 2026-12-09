@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbAccountExpansion(str, Enum):
+class CosmosDbAccountExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     POLICYNAME = "PolicyName"

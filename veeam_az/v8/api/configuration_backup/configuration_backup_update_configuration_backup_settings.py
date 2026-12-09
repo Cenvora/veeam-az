@@ -1,12 +1,14 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.configuration_backup_settings import ConfigurationBackupSettings
-from ...models.configuration_backup_settings_from_client import ConfigurationBackupSettingsFromClient
+from ...models.configuration_backup_settings_from_client import (
+    ConfigurationBackupSettingsFromClient,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -33,8 +35,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ConfigurationBackupSettings | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    ConfigurationBackupSettings
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = ConfigurationBackupSettings.from_dict(response.json())
 
@@ -62,8 +70,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ConfigurationBackupSettings | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    ConfigurationBackupSettings
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -76,7 +89,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ConfigurationBackupSettingsFromClient,
-) -> Response[ConfigurationBackupSettings | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    ConfigurationBackupSettings
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Modify Configuration Backup Settings
 
      The HTTP PUT request to the `/configurationBackup/settings` endpoint changes settings configured to
@@ -87,7 +105,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ConfigurationBackupSettings | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -108,7 +126,13 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ConfigurationBackupSettingsFromClient,
-) -> ConfigurationBackupSettings | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    ConfigurationBackupSettings
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Modify Configuration Backup Settings
 
      The HTTP PUT request to the `/configurationBackup/settings` endpoint changes settings configured to
@@ -119,7 +143,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ConfigurationBackupSettings | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -135,7 +159,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ConfigurationBackupSettingsFromClient,
-) -> Response[ConfigurationBackupSettings | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    ConfigurationBackupSettings
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Modify Configuration Backup Settings
 
      The HTTP PUT request to the `/configurationBackup/settings` endpoint changes settings configured to
@@ -146,7 +175,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ConfigurationBackupSettings | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -165,7 +194,13 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ConfigurationBackupSettingsFromClient,
-) -> ConfigurationBackupSettings | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    ConfigurationBackupSettings
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Modify Configuration Backup Settings
 
      The HTTP PUT request to the `/configurationBackup/settings` endpoint changes settings configured to
@@ -176,7 +211,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ConfigurationBackupSettings | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

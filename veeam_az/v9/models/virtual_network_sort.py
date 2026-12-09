@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VirtualNetworkSort(str, Enum):
+class VirtualNetworkSort(StrEnum):
     IDASC = "IdAsc"
     IDDESC = "IdDesc"
     NAMEASC = "NameAsc"

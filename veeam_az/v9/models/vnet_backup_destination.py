@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetBackupDestination(str, Enum):
+class VnetBackupDestination(StrEnum):
     ALL = "All"
     AZUREBLOB = "AzureBlob"
     DATABASE = "Database"

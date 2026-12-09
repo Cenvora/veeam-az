@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerConfigurationCheckResultStatus(str, Enum):
+class WorkerConfigurationCheckResultStatus(StrEnum):
     NETWORKDOESNOTEXIST = "NetworkDoesNotExist"
     VALID = "Valid"
     VALIDATIONERROR = "ValidationError"

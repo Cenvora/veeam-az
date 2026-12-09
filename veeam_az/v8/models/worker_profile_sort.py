@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerProfileSort(str, Enum):
+class WorkerProfileSort(StrEnum):
     MAXINSTANCESASC = "MaxInstancesAsc"
     MAXINSTANCESDESC = "MaxInstancesDesc"
     MININSTANCESASC = "MinInstancesAsc"

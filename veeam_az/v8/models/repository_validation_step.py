@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RepositoryValidationStep(str, Enum):
+class RepositoryValidationStep(StrEnum):
     ALL = "All"
     ARCHIVESETTINGS = "ArchiveSettings"
     IMMUTABILITYSETTINGS = "ImmutabilitySettings"

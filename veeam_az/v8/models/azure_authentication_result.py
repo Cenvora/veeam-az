@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from io import BytesIO
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -70,7 +70,9 @@ class AzureAuthenticationResult:
         elif isinstance(self.azure_account_purposes, list):
             azure_account_purposes = []
             for azure_account_purposes_type_0_item_data in self.azure_account_purposes:
-                azure_account_purposes_type_0_item = azure_account_purposes_type_0_item_data.value
+                azure_account_purposes_type_0_item = (
+                    azure_account_purposes_type_0_item_data.value
+                )
                 azure_account_purposes.append(azure_account_purposes_type_0_item)
 
         else:
@@ -143,7 +145,7 @@ class AzureAuthenticationResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
         d = dict(src_dict)
@@ -158,7 +160,9 @@ class AzureAuthenticationResult:
         else:
             azure_environment = AzureEnvironment(_azure_environment)
 
-        def _parse_azure_account_purposes(data: object) -> list[AzureAccountPurpose] | None | Unset:
+        def _parse_azure_account_purposes(
+            data: object,
+        ) -> list[AzureAccountPurpose] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -168,17 +172,25 @@ class AzureAuthenticationResult:
                     raise TypeError()
                 azure_account_purposes_type_0 = []
                 _azure_account_purposes_type_0 = data
-                for azure_account_purposes_type_0_item_data in _azure_account_purposes_type_0:
-                    azure_account_purposes_type_0_item = AzureAccountPurpose(azure_account_purposes_type_0_item_data)
+                for (
+                    azure_account_purposes_type_0_item_data
+                ) in _azure_account_purposes_type_0:
+                    azure_account_purposes_type_0_item = AzureAccountPurpose(
+                        azure_account_purposes_type_0_item_data
+                    )
 
-                    azure_account_purposes_type_0.append(azure_account_purposes_type_0_item)
+                    azure_account_purposes_type_0.append(
+                        azure_account_purposes_type_0_item
+                    )
 
                 return azure_account_purposes_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[AzureAccountPurpose] | None | Unset, data)
 
-        azure_account_purposes = _parse_azure_account_purposes(d.pop("azureAccountPurposes", UNSET))
+        azure_account_purposes = _parse_azure_account_purposes(
+            d.pop("azureAccountPurposes", UNSET)
+        )
 
         def _parse_displayable_id(data: object) -> None | str | Unset:
             if data is None:
@@ -233,7 +245,9 @@ class AzureAuthenticationResult:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

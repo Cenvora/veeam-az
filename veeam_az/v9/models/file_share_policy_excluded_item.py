@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -9,7 +9,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.file_share import FileShare
-    from ..models.file_share_policy_item_deleted_from_azure import FileSharePolicyItemDeletedFromAzure
+    from ..models.file_share_policy_item_deleted_from_azure import (
+        FileSharePolicyItemDeletedFromAzure,
+    )
 
 
 T = TypeVar("T", bound="FileSharePolicyExcludedItem")
@@ -48,9 +50,11 @@ class FileSharePolicyExcludedItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.file_share import FileShare
-        from ..models.file_share_policy_item_deleted_from_azure import FileSharePolicyItemDeletedFromAzure
+        from ..models.file_share_policy_item_deleted_from_azure import (
+            FileSharePolicyItemDeletedFromAzure,
+        )
 
         d = dict(src_dict)
         _file_share = d.pop("fileShare", UNSET)

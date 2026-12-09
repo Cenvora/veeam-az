@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectionPolicySlaComplianceStatus(str, Enum):
+class ProtectionPolicySlaComplianceStatus(StrEnum):
     METSLA = "MetSla"
     MISSEDSLA = "MissedSla"
     NOTEXECUTED = "NotExecuted"

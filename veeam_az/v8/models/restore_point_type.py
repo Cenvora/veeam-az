@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RestorePointType(str, Enum):
+class RestorePointType(StrEnum):
     CONTINUOUS = "Continuous"
     FULL = "Full"
     INCREMENTAL = "Incremental"

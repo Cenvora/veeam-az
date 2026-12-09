@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -17,7 +17,7 @@ T = TypeVar("T", bound="WorkerProfile")
 
 @_attrs_define
 class WorkerProfile:
-    r"""
+    """
     Attributes:
         min_instances (int | Unset): Number of worker instances that are deployed in the specified region and kept in
             the Azure environment even when no operations are performed by Veeam Backup for Microsoft Azure.
@@ -27,7 +27,7 @@ class WorkerProfile:
             instances running for 10 minutes and then deallocates them; other instances are automatically removed from the
             backup infrastructure.
         region (Region | Unset): Specifies Azure regions for which the operation is performed.
-        virtual_machine_simple_type (None | str | Unset): \[Applies only if one single VM size will be used to launch
+        virtual_machine_simple_type (None | str | Unset): \\[Applies only if one single VM size will be used to launch
             all worker instances in the specified region] Profile used for backup, restore and archive operations.
         virtual_machine_small_type (None | str | Unset): Profile used to create image-level backups and restore data if
             the total disk size of the processed Azure VM or the total size of the processed Azure SQL database is less than
@@ -127,7 +127,7 @@ class WorkerProfile:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
         from ..models.region import Region
 
@@ -150,7 +150,9 @@ class WorkerProfile:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_machine_simple_type = _parse_virtual_machine_simple_type(d.pop("virtualMachineSimpleType", UNSET))
+        virtual_machine_simple_type = _parse_virtual_machine_simple_type(
+            d.pop("virtualMachineSimpleType", UNSET)
+        )
 
         def _parse_virtual_machine_small_type(data: object) -> None | str | Unset:
             if data is None:
@@ -159,7 +161,9 @@ class WorkerProfile:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_machine_small_type = _parse_virtual_machine_small_type(d.pop("virtualMachineSmallType", UNSET))
+        virtual_machine_small_type = _parse_virtual_machine_small_type(
+            d.pop("virtualMachineSmallType", UNSET)
+        )
 
         def _parse_virtual_machine_medium_type(data: object) -> None | str | Unset:
             if data is None:
@@ -168,7 +172,9 @@ class WorkerProfile:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_machine_medium_type = _parse_virtual_machine_medium_type(d.pop("virtualMachineMediumType", UNSET))
+        virtual_machine_medium_type = _parse_virtual_machine_medium_type(
+            d.pop("virtualMachineMediumType", UNSET)
+        )
 
         def _parse_virtual_machine_large_type(data: object) -> None | str | Unset:
             if data is None:
@@ -177,7 +183,9 @@ class WorkerProfile:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_machine_large_type = _parse_virtual_machine_large_type(d.pop("virtualMachineLargeType", UNSET))
+        virtual_machine_large_type = _parse_virtual_machine_large_type(
+            d.pop("virtualMachineLargeType", UNSET)
+        )
 
         def _parse_virtual_machine_archive_type(data: object) -> None | str | Unset:
             if data is None:
@@ -186,7 +194,9 @@ class WorkerProfile:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_machine_archive_type = _parse_virtual_machine_archive_type(d.pop("virtualMachineArchiveType", UNSET))
+        virtual_machine_archive_type = _parse_virtual_machine_archive_type(
+            d.pop("virtualMachineArchiveType", UNSET)
+        )
 
         def _parse_field_links(data: object) -> LinksDictionaryType0 | None | Unset:
             if data is None:
@@ -196,7 +206,9 @@ class WorkerProfile:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PolicyBackupItemType(str, Enum):
+class PolicyBackupItemType(StrEnum):
     REGION = "Region"
     RESOURCEGROUP = "ResourceGroup"
     SUBSCRIPTION = "Subscription"

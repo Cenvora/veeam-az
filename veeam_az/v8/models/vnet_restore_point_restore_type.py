@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetRestorePointRestoreType(str, Enum):
+class VnetRestorePointRestoreType(StrEnum):
     SELECTEDITEMS = "SelectedItems"
     TODIFFERENT = "ToDifferent"
     TOORIGINAL = "ToOriginal"

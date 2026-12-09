@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureAccountSortField(str, Enum):
+class AzureAccountSortField(StrEnum):
     AZUREACCOUNTORIGINASC = "AzureAccountOriginAsc"
     AZUREACCOUNTORIGINDESC = "AzureAccountOriginDesc"
     AZUREACCOUNTSTATEASC = "AzureAccountStateAsc"

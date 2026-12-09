@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupJobProtectedItemsSort(str, Enum):
+class BackupJobProtectedItemsSort(StrEnum):
     FAILEDASC = "FailedAsc"
     FAILEDDESC = "FailedDesc"
     IDASC = "IdAsc"

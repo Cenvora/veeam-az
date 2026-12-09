@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -9,7 +9,9 @@ from ..models.protected_data_backup_tier_nullable import ProtectedDataBackupTier
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.validate_delete_backup_response_restore_point import ValidateDeleteBackupResponseRestorePoint
+    from ..models.validate_delete_backup_response_restore_point import (
+        ValidateDeleteBackupResponseRestorePoint,
+    )
 
 
 T = TypeVar("T", bound="ValidateDeleteBackupResponseResource")
@@ -30,7 +32,9 @@ class ValidateDeleteBackupResponseResource:
     resource_not_found: bool | None | Unset = UNSET
     restore_point_not_found: bool | None | Unset = UNSET
     disabled_backups: list[ProtectedDataBackupTierNullable] | None | Unset = UNSET
-    immutable_restore_points: list[ValidateDeleteBackupResponseRestorePoint] | None | Unset = UNSET
+    immutable_restore_points: (
+        list[ValidateDeleteBackupResponseRestorePoint] | None | Unset
+    ) = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         hash_id = self.hash_id
@@ -64,8 +68,12 @@ class ValidateDeleteBackupResponseResource:
             immutable_restore_points = UNSET
         elif isinstance(self.immutable_restore_points, list):
             immutable_restore_points = []
-            for immutable_restore_points_type_0_item_data in self.immutable_restore_points:
-                immutable_restore_points_type_0_item = immutable_restore_points_type_0_item_data.to_dict()
+            for (
+                immutable_restore_points_type_0_item_data
+            ) in self.immutable_restore_points:
+                immutable_restore_points_type_0_item = (
+                    immutable_restore_points_type_0_item_data.to_dict()
+                )
                 immutable_restore_points.append(immutable_restore_points_type_0_item)
 
         else:
@@ -90,8 +98,10 @@ class ValidateDeleteBackupResponseResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.validate_delete_backup_response_restore_point import ValidateDeleteBackupResponseRestorePoint
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.validate_delete_backup_response_restore_point import (
+            ValidateDeleteBackupResponseRestorePoint,
+        )
 
         d = dict(src_dict)
         hash_id = d.pop("hashId")
@@ -112,9 +122,13 @@ class ValidateDeleteBackupResponseResource:
                 return data
             return cast(bool | None | Unset, data)
 
-        restore_point_not_found = _parse_restore_point_not_found(d.pop("restorePointNotFound", UNSET))
+        restore_point_not_found = _parse_restore_point_not_found(
+            d.pop("restorePointNotFound", UNSET)
+        )
 
-        def _parse_disabled_backups(data: object) -> list[ProtectedDataBackupTierNullable] | None | Unset:
+        def _parse_disabled_backups(
+            data: object,
+        ) -> list[ProtectedDataBackupTierNullable] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -125,7 +139,9 @@ class ValidateDeleteBackupResponseResource:
                 disabled_backups_type_0 = []
                 _disabled_backups_type_0 = data
                 for disabled_backups_type_0_item_data in _disabled_backups_type_0:
-                    disabled_backups_type_0_item = ProtectedDataBackupTierNullable(disabled_backups_type_0_item_data)
+                    disabled_backups_type_0_item = ProtectedDataBackupTierNullable(
+                        disabled_backups_type_0_item_data
+                    )
 
                     disabled_backups_type_0.append(disabled_backups_type_0_item)
 
@@ -148,19 +164,29 @@ class ValidateDeleteBackupResponseResource:
                     raise TypeError()
                 immutable_restore_points_type_0 = []
                 _immutable_restore_points_type_0 = data
-                for immutable_restore_points_type_0_item_data in _immutable_restore_points_type_0:
-                    immutable_restore_points_type_0_item = ValidateDeleteBackupResponseRestorePoint.from_dict(
-                        immutable_restore_points_type_0_item_data
+                for (
+                    immutable_restore_points_type_0_item_data
+                ) in _immutable_restore_points_type_0:
+                    immutable_restore_points_type_0_item = (
+                        ValidateDeleteBackupResponseRestorePoint.from_dict(
+                            immutable_restore_points_type_0_item_data
+                        )
                     )
 
-                    immutable_restore_points_type_0.append(immutable_restore_points_type_0_item)
+                    immutable_restore_points_type_0.append(
+                        immutable_restore_points_type_0_item
+                    )
 
                 return immutable_restore_points_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[ValidateDeleteBackupResponseRestorePoint] | None | Unset, data)
+            return cast(
+                list[ValidateDeleteBackupResponseRestorePoint] | None | Unset, data
+            )
 
-        immutable_restore_points = _parse_immutable_restore_points(d.pop("immutableRestorePoints", UNSET))
+        immutable_restore_points = _parse_immutable_restore_points(
+            d.pop("immutableRestorePoints", UNSET)
+        )
 
         validate_delete_backup_response_resource = cls(
             hash_id=hash_id,
