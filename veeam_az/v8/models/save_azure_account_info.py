@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -46,7 +46,7 @@ class SaveAzureAccountInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_account_info import AzureAccountInfo
         from ..models.client_login_parameters import ClientLoginParameters
 
@@ -58,7 +58,9 @@ class SaveAzureAccountInfo:
         if isinstance(_client_login_parameters, Unset):
             client_login_parameters = UNSET
         else:
-            client_login_parameters = ClientLoginParameters.from_dict(_client_login_parameters)
+            client_login_parameters = ClientLoginParameters.from_dict(
+                _client_login_parameters
+            )
 
         save_azure_account_info = cls(
             account_info=account_info,

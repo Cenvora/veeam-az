@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetRestorePointExpansion(str, Enum):
+class VnetRestorePointExpansion(StrEnum):
     ALL = "All"
     CHANGES = "Changes"
     NONE = "None"

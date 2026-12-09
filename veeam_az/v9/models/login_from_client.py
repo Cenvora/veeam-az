@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -13,24 +13,24 @@ T = TypeVar("T", bound="LoginFromClient")
 
 @_attrs_define
 class LoginFromClient:
-    r"""
+    """
     Attributes:
-        username (None | str | Unset): \[Required if the `grant_type` parameter value is *Password*\] User name.
-        password (None | str | Unset): \[Required if the `grant_type` parameter value is *Password*\] Password of the
+        username (None | str | Unset): \\[Required if the `grant_type` parameter value is *Password*\\] User name.
+        password (None | str | Unset): \\[Required if the `grant_type` parameter value is *Password*\\] Password of the
             user.
-        refresh_token (None | str | Unset): \[Required if the `grant_type` parameter value is *Refresh_token*\] Refresh
-            token.
+        refresh_token (None | str | Unset): \\[Required if the `grant_type` parameter value is *Refresh_token*\\]
+            Refresh token.
         grant_type (GrantType | Unset): Grant type that will be used to authenticate a user.
-        mfa_token (None | str | Unset): \[Required if the `grant_type` parameter value is *Mfa*\] MFA token.
-        mfa_code (None | str | Unset): \[Required if the `grant_type` parameter value is *Mfa*\] Verification code.
-        updater_token (None | str | Unset): \[Required if the `grant_type` parameter value is *Updater_token*\] Updater
-            token.
-        saml_response (None | str | Unset): \[Required if the `grant_type` parameter value is *Saml*\] Saml response
+        mfa_token (None | str | Unset): \\[Required if the `grant_type` parameter value is *Mfa*\\] MFA token.
+        mfa_code (None | str | Unset): \\[Required if the `grant_type` parameter value is *Mfa*\\] Verification code.
+        updater_token (None | str | Unset): \\[Required if the `grant_type` parameter value is *Updater_token*\\]
+            Updater token.
+        saml_response (None | str | Unset): \\[Required if the `grant_type` parameter value is *Saml*\\] Saml response
             obtained from the identity provider.
-        sso_token (None | str | Unset): \[Required if the `grant_type` parameter value is *SsoToken*\] Single sign-on
+        sso_token (None | str | Unset): \\[Required if the `grant_type` parameter value is *SsoToken*\\] Single sign-on
             token.
-        authorization_code (None | str | Unset): \[Required if the `grant_type` parameter value is
-            *Authorization_code*\] Short lived authorization code.
+        authorization_code (None | str | Unset): \\[Required if the `grant_type` parameter value is
+            *Authorization_code*\\] Short lived authorization code.
         short_lived_refresh_token (bool | None | Unset): Defines whether to decrease the refresh token lifetime to 60
             minutes.
     """
@@ -141,7 +141,7 @@ class LoginFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_username(data: object) -> None | str | Unset:
@@ -230,7 +230,9 @@ class LoginFromClient:
                 return data
             return cast(None | str | Unset, data)
 
-        authorization_code = _parse_authorization_code(d.pop("authorization_code", UNSET))
+        authorization_code = _parse_authorization_code(
+            d.pop("authorization_code", UNSET)
+        )
 
         def _parse_short_lived_refresh_token(data: object) -> bool | None | Unset:
             if data is None:
@@ -239,7 +241,9 @@ class LoginFromClient:
                 return data
             return cast(bool | None | Unset, data)
 
-        short_lived_refresh_token = _parse_short_lived_refresh_token(d.pop("short_lived_refresh_token", UNSET))
+        short_lived_refresh_token = _parse_short_lived_refresh_token(
+            d.pop("short_lived_refresh_token", UNSET)
+        )
 
         login_from_client = cls(
             username=username,

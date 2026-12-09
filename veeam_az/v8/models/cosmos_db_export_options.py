@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -113,7 +113,9 @@ class CosmosDbExportOptions:
         else:
             soft_deleted = self.soft_deleted
 
-        cosmos_db_accounts_from_protected_regions = self.cosmos_db_accounts_from_protected_regions
+        cosmos_db_accounts_from_protected_regions = (
+            self.cosmos_db_accounts_from_protected_regions
+        )
 
         protection_status: list[str] | None | Unset
         if isinstance(self.protection_status, Unset):
@@ -147,14 +149,16 @@ class CosmosDbExportOptions:
         if soft_deleted is not UNSET:
             field_dict["softDeleted"] = soft_deleted
         if cosmos_db_accounts_from_protected_regions is not UNSET:
-            field_dict["cosmosDbAccountsFromProtectedRegions"] = cosmos_db_accounts_from_protected_regions
+            field_dict["cosmosDbAccountsFromProtectedRegions"] = (
+                cosmos_db_accounts_from_protected_regions
+            )
         if protection_status is not UNSET:
             field_dict["protectionStatus"] = protection_status
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_subscription_id(data: object) -> None | Unset | UUID:
@@ -241,9 +245,13 @@ class CosmosDbExportOptions:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        cosmos_db_account_ids = _parse_cosmos_db_account_ids(d.pop("cosmosDbAccountIds", UNSET))
+        cosmos_db_account_ids = _parse_cosmos_db_account_ids(
+            d.pop("cosmosDbAccountIds", UNSET)
+        )
 
-        def _parse_account_types(data: object) -> list[CosmosDbAccountTypeFromClient] | None | Unset:
+        def _parse_account_types(
+            data: object,
+        ) -> list[CosmosDbAccountTypeFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -254,7 +262,9 @@ class CosmosDbExportOptions:
                 account_types_type_0 = []
                 _account_types_type_0 = data
                 for account_types_type_0_item_data in _account_types_type_0:
-                    account_types_type_0_item = CosmosDbAccountTypeFromClient(account_types_type_0_item_data)
+                    account_types_type_0_item = CosmosDbAccountTypeFromClient(
+                        account_types_type_0_item_data
+                    )
 
                     account_types_type_0.append(account_types_type_0_item)
 
@@ -274,9 +284,13 @@ class CosmosDbExportOptions:
 
         soft_deleted = _parse_soft_deleted(d.pop("softDeleted", UNSET))
 
-        cosmos_db_accounts_from_protected_regions = d.pop("cosmosDbAccountsFromProtectedRegions", UNSET)
+        cosmos_db_accounts_from_protected_regions = d.pop(
+            "cosmosDbAccountsFromProtectedRegions", UNSET
+        )
 
-        def _parse_protection_status(data: object) -> list[ProtectionStatus] | None | Unset:
+        def _parse_protection_status(
+            data: object,
+        ) -> list[ProtectionStatus] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -287,7 +301,9 @@ class CosmosDbExportOptions:
                 protection_status_type_0 = []
                 _protection_status_type_0 = data
                 for protection_status_type_0_item_data in _protection_status_type_0:
-                    protection_status_type_0_item = ProtectionStatus(protection_status_type_0_item_data)
+                    protection_status_type_0_item = ProtectionStatus(
+                        protection_status_type_0_item_data
+                    )
 
                     protection_status_type_0.append(protection_status_type_0_item)
 

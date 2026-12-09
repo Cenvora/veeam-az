@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureStorageFolderSort(str, Enum):
+class AzureStorageFolderSort(StrEnum):
     NAMEASC = "NameAsc"
     NAMEDESC = "NameDesc"
 

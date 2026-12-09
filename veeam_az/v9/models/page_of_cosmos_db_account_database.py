@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.cosmos_db_account_database import CosmosDbAccountDatabase
-    from ..models.page_of_cosmos_db_account_database_links import PageOfCosmosDbAccountDatabaseLinks
+    from ..models.page_of_cosmos_db_account_database_links import (
+        PageOfCosmosDbAccountDatabaseLinks,
+    )
 
 
 T = TypeVar("T", bound="PageOfCosmosDbAccountDatabase")
@@ -76,9 +78,11 @@ class PageOfCosmosDbAccountDatabase:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cosmos_db_account_database import CosmosDbAccountDatabase
-        from ..models.page_of_cosmos_db_account_database_links import PageOfCosmosDbAccountDatabaseLinks
+        from ..models.page_of_cosmos_db_account_database_links import (
+            PageOfCosmosDbAccountDatabaseLinks,
+        )
 
         d = dict(src_dict)
         offset = d.pop("offset")

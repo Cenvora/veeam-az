@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SlaFilterSessionStatus(str, Enum):
+class SlaFilterSessionStatus(StrEnum):
     ALL = "All"
     FAILURE = "Failure"
     SUCCESS = "Success"

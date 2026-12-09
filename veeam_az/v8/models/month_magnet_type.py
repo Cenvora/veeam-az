@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MonthMagnetType(str, Enum):
+class MonthMagnetType(StrEnum):
     FIRSTDAY = "FirstDay"
     LASTDAY = "LastDay"
 

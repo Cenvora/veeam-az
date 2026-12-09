@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RegionExpansion(str, Enum):
+class RegionExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     SUBSCRIPTION = "Subscription"

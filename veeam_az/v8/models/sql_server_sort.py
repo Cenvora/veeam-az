@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SqlServerSort(str, Enum):
+class SqlServerSort(StrEnum):
     NAMEASC = "NameAsc"
     NAMEDESC = "NameDesc"
     REGIONASC = "RegionAsc"

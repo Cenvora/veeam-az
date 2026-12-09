@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.flr_session_item_type import FlrSessionItemType
 from ..types import UNSET, Unset
@@ -62,7 +61,7 @@ class FlrSessionItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         item_path = d.pop("itemPath", UNSET)
 
@@ -82,7 +81,9 @@ class FlrSessionItem:
         if isinstance(_last_modification_time, Unset):
             last_modification_time = UNSET
         else:
-            last_modification_time = isoparse(_last_modification_time)
+            last_modification_time = datetime.datetime.fromisoformat(
+                _last_modification_time
+            )
 
         flr_session_item = cls(
             item_path=item_path,

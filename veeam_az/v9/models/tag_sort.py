@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TagSort(str, Enum):
+class TagSort(StrEnum):
     NAMEASC = "NameAsc"
     NAMEDESC = "NameDesc"
     VALUEASC = "ValueAsc"

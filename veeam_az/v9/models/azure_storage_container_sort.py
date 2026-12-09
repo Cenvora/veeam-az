@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureStorageContainerSort(str, Enum):
+class AzureStorageContainerSort(StrEnum):
     IMMUTABILITYENABLEDASC = "ImmutabilityEnabledAsc"
     IMMUTABILITYENABLEDDESC = "ImmutabilityEnabledDesc"
     NAMEASC = "NameAsc"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SmtpAccountType(str, Enum):
+class SmtpAccountType(StrEnum):
     BASIC = "Basic"
     NONE = "None"
     OAUTH2 = "OAuth2"

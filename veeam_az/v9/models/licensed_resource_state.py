@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LicensedResourceState(str, Enum):
+class LicensedResourceState(StrEnum):
     EXCEEDED = "Exceeded"
     GRACED = "Graced"
     LICENSED = "Licensed"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -162,7 +162,7 @@ class DeployServerResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         virtual_machine_name = d.pop("virtualMachineName", UNSET)
 
@@ -175,7 +175,9 @@ class DeployServerResult:
                 return data
             return cast(None | str | Unset, data)
 
-        resource_group_name = _parse_resource_group_name(d.pop("resourceGroupName", UNSET))
+        resource_group_name = _parse_resource_group_name(
+            d.pop("resourceGroupName", UNSET)
+        )
 
         resource_group_created = d.pop("resourceGroupCreated", UNSET)
 
@@ -199,7 +201,9 @@ class DeployServerResult:
                 return data
             return cast(None | str | Unset, data)
 
-        network_security_group_id = _parse_network_security_group_id(d.pop("networkSecurityGroupId", UNSET))
+        network_security_group_id = _parse_network_security_group_id(
+            d.pop("networkSecurityGroupId", UNSET)
+        )
 
         network_security_group_created = d.pop("networkSecurityGroupCreated", UNSET)
 
@@ -219,7 +223,9 @@ class DeployServerResult:
                 return data
             return cast(None | str | Unset, data)
 
-        public_ip_address_id = _parse_public_ip_address_id(d.pop("publicIpAddressId", UNSET))
+        public_ip_address_id = _parse_public_ip_address_id(
+            d.pop("publicIpAddressId", UNSET)
+        )
 
         public_ip_address_created = d.pop("publicIpAddressCreated", UNSET)
 
@@ -238,7 +244,9 @@ class DeployServerResult:
                 pass
             return cast(None | Unset | UUID, data)
 
-        azure_application_id = _parse_azure_application_id(d.pop("azureApplicationId", UNSET))
+        azure_application_id = _parse_azure_application_id(
+            d.pop("azureApplicationId", UNSET)
+        )
 
         azure_application_created = d.pop("azureApplicationCreated", UNSET)
 
@@ -251,7 +259,9 @@ class DeployServerResult:
                 return data
             return cast(None | str | Unset, data)
 
-        network_interface_id = _parse_network_interface_id(d.pop("networkInterfaceId", UNSET))
+        network_interface_id = _parse_network_interface_id(
+            d.pop("networkInterfaceId", UNSET)
+        )
 
         def _parse_service_account_id(data: object) -> None | str | Unset:
             if data is None:

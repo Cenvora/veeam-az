@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..models.check_result_severity import CheckResultSeverity
-from ..models.repository_ownership_check_result_status import RepositoryOwnershipCheckResultStatus
+from ..models.repository_ownership_check_result_status import (
+    RepositoryOwnershipCheckResultStatus,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -85,7 +87,7 @@ class RepositoryOwnershipCheckResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.repository import Repository
 
         d = dict(src_dict)

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,13 +17,13 @@ T = TypeVar("T", bound="AzureAccountByToken")
 
 @_attrs_define
 class AzureAccountByToken:
-    r"""Result of the performed operation.
+    """Result of the performed operation.
 
     Attributes:
         account_id (str): System ID assigned to a service account in the Veeam Backup for Microsoft Azure REST API.
         application_id (str | Unset): Microsoft Azure ID assigned to the Entra ID application with which the service
             account is associated.
-        azure_permissions_update (AzurePermissionsUpdate | Unset): \[Applies if any permissions of the account must be
+        azure_permissions_update (AzurePermissionsUpdate | Unset): \\[Applies if any permissions of the account must be
             updated] Information on the update of the account permissions.
     """
 
@@ -56,7 +56,7 @@ class AzureAccountByToken:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_permissions_update import AzurePermissionsUpdate
 
         d = dict(src_dict)
@@ -69,7 +69,9 @@ class AzureAccountByToken:
         if isinstance(_azure_permissions_update, Unset):
             azure_permissions_update = UNSET
         else:
-            azure_permissions_update = AzurePermissionsUpdate.from_dict(_azure_permissions_update)
+            azure_permissions_update = AzurePermissionsUpdate.from_dict(
+                _azure_permissions_update
+            )
 
         azure_account_by_token = cls(
             account_id=account_id,

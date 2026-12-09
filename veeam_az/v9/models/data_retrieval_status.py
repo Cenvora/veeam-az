@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DataRetrievalStatus(str, Enum):
+class DataRetrievalStatus(StrEnum):
     NONE = "None"
     RETRIEVED = "Retrieved"
     RETRIEVING = "Retrieving"

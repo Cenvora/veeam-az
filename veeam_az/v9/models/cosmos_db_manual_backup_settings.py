@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,7 +9,9 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cosmos_db_processing_credentials_type_0 import CosmosDbProcessingCredentialsType0
+    from ..models.cosmos_db_processing_credentials_type_0 import (
+        CosmosDbProcessingCredentialsType0,
+    )
 
 
 T = TypeVar("T", bound="CosmosDbManualBackupSettings")
@@ -38,7 +40,9 @@ class CosmosDbManualBackupSettings:
     credentials_list: CosmosDbProcessingCredentialsType0 | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.cosmos_db_processing_credentials_type_0 import CosmosDbProcessingCredentialsType0
+        from ..models.cosmos_db_processing_credentials_type_0 import (
+            CosmosDbProcessingCredentialsType0,
+        )
 
         cosmos_db_account_ids = self.cosmos_db_account_ids
 
@@ -76,8 +80,10 @@ class CosmosDbManualBackupSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cosmos_db_processing_credentials_type_0 import CosmosDbProcessingCredentialsType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cosmos_db_processing_credentials_type_0 import (
+            CosmosDbProcessingCredentialsType0,
+        )
 
         d = dict(src_dict)
         cosmos_db_account_ids = cast(list[str], d.pop("cosmosDbAccountIds"))
@@ -101,7 +107,9 @@ class CosmosDbManualBackupSettings:
 
         service_account_id = UUID(d.pop("serviceAccountId"))
 
-        def _parse_credentials_list(data: object) -> CosmosDbProcessingCredentialsType0 | None | Unset:
+        def _parse_credentials_list(
+            data: object,
+        ) -> CosmosDbProcessingCredentialsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

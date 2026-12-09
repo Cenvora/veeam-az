@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -74,8 +74,10 @@ class CostEstimationItemCostsData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cost_estimation_item_costs_meter import CostEstimationItemCostsMeter
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cost_estimation_item_costs_meter import (
+            CostEstimationItemCostsMeter,
+        )
         from ..models.cost_estimation_warning import CostEstimationWarning
         from ..models.price_per_month import PricePerMonth
 
@@ -87,7 +89,9 @@ class CostEstimationItemCostsData:
         else:
             price_per_month = PricePerMonth.from_dict(_price_per_month)
 
-        def _parse_meters(data: object) -> list[CostEstimationItemCostsMeter] | None | Unset:
+        def _parse_meters(
+            data: object,
+        ) -> list[CostEstimationItemCostsMeter] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -98,7 +102,9 @@ class CostEstimationItemCostsData:
                 meters_type_0 = []
                 _meters_type_0 = data
                 for meters_type_0_item_data in _meters_type_0:
-                    meters_type_0_item = CostEstimationItemCostsMeter.from_dict(meters_type_0_item_data)
+                    meters_type_0_item = CostEstimationItemCostsMeter.from_dict(
+                        meters_type_0_item_data
+                    )
 
                     meters_type_0.append(meters_type_0_item)
 
@@ -120,7 +126,9 @@ class CostEstimationItemCostsData:
                 warnings_type_0 = []
                 _warnings_type_0 = data
                 for warnings_type_0_item_data in _warnings_type_0:
-                    warnings_type_0_item = CostEstimationWarning.from_dict(warnings_type_0_item_data)
+                    warnings_type_0_item = CostEstimationWarning.from_dict(
+                        warnings_type_0_item_data
+                    )
 
                     warnings_type_0.append(warnings_type_0_item)
 

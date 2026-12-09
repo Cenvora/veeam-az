@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RepositoryOwnershipCheckResultStatus(str, Enum):
+class RepositoryOwnershipCheckResultStatus(StrEnum):
     HASANOTHEROWNER = "HasAnotherOwner"
     UNKNOWN = "Unknown"
     VALID = "Valid"

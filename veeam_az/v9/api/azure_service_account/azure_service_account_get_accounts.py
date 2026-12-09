@@ -1,11 +1,13 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.async_operation_of_page_of_azure_account import AsyncOperationOfPageOfAzureAccount
+from ...models.async_operation_of_page_of_azure_account import (
+    AsyncOperationOfPageOfAzureAccount,
+)
 from ...models.azure_account_purpose import AzureAccountPurpose
 from ...models.page_of_azure_account import PageOfAzureAccount
 from ...models.problem_details_400 import ProblemDetails400
@@ -60,7 +62,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     AsyncOperationOfPageOfAzureAccount
     | PageOfAzureAccount
@@ -101,9 +103,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    AsyncOperationOfPageOfAzureAccount | PageOfAzureAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+    AsyncOperationOfPageOfAzureAccount
+    | PageOfAzureAccount
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -121,7 +127,11 @@ def sync_detailed(
     limit: int | Unset = UNSET,
     purpose: list[AzureAccountPurpose] | None | Unset = UNSET,
 ) -> Response[
-    AsyncOperationOfPageOfAzureAccount | PageOfAzureAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+    AsyncOperationOfPageOfAzureAccount
+    | PageOfAzureAccount
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
 ]:
     """Get Collection of Service Accounts
 
@@ -136,7 +146,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfAzureAccount | PageOfAzureAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -184,7 +194,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfAzureAccount | PageOfAzureAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -207,7 +217,11 @@ async def asyncio_detailed(
     limit: int | Unset = UNSET,
     purpose: list[AzureAccountPurpose] | None | Unset = UNSET,
 ) -> Response[
-    AsyncOperationOfPageOfAzureAccount | PageOfAzureAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+    AsyncOperationOfPageOfAzureAccount
+    | PageOfAzureAccount
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
 ]:
     """Get Collection of Service Accounts
 
@@ -222,7 +236,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfAzureAccount | PageOfAzureAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -268,7 +282,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfAzureAccount | PageOfAzureAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

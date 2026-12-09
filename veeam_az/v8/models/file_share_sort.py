@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FileShareSort(str, Enum):
+class FileShareSort(StrEnum):
     ACCESSTIERASC = "AccessTierAsc"
     ACCESSTIERDESC = "AccessTierDesc"
     NAMEASC = "NameAsc"

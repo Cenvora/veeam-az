@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -122,7 +122,9 @@ class VirtualMachineRestoreConfigParameters:
         if network_security_group_name is not UNSET:
             field_dict["networkSecurityGroupName"] = network_security_group_name
         if is_accelerated_networking_enabled is not UNSET:
-            field_dict["isAcceleratedNetworkingEnabled"] = is_accelerated_networking_enabled
+            field_dict["isAcceleratedNetworkingEnabled"] = (
+                is_accelerated_networking_enabled
+            )
         if availability_zone is not UNSET:
             field_dict["availabilityZone"] = availability_zone
         if availability_set_name is not UNSET:
@@ -131,7 +133,7 @@ class VirtualMachineRestoreConfigParameters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_name(data: object) -> None | str | Unset:
@@ -186,7 +188,9 @@ class VirtualMachineRestoreConfigParameters:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_network_name = _parse_virtual_network_name(d.pop("virtualNetworkName", UNSET))
+        virtual_network_name = _parse_virtual_network_name(
+            d.pop("virtualNetworkName", UNSET)
+        )
 
         def _parse_virtual_network_subnet_name(data: object) -> None | str | Unset:
             if data is None:
@@ -195,7 +199,9 @@ class VirtualMachineRestoreConfigParameters:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_network_subnet_name = _parse_virtual_network_subnet_name(d.pop("virtualNetworkSubnetName", UNSET))
+        virtual_network_subnet_name = _parse_virtual_network_subnet_name(
+            d.pop("virtualNetworkSubnetName", UNSET)
+        )
 
         def _parse_network_security_group_name(data: object) -> None | str | Unset:
             if data is None:
@@ -204,9 +210,13 @@ class VirtualMachineRestoreConfigParameters:
                 return data
             return cast(None | str | Unset, data)
 
-        network_security_group_name = _parse_network_security_group_name(d.pop("networkSecurityGroupName", UNSET))
+        network_security_group_name = _parse_network_security_group_name(
+            d.pop("networkSecurityGroupName", UNSET)
+        )
 
-        is_accelerated_networking_enabled = d.pop("isAcceleratedNetworkingEnabled", UNSET)
+        is_accelerated_networking_enabled = d.pop(
+            "isAcceleratedNetworkingEnabled", UNSET
+        )
 
         def _parse_availability_zone(data: object) -> None | str | Unset:
             if data is None:
@@ -224,7 +234,9 @@ class VirtualMachineRestoreConfigParameters:
                 return data
             return cast(None | str | Unset, data)
 
-        availability_set_name = _parse_availability_set_name(d.pop("availabilitySetName", UNSET))
+        availability_set_name = _parse_availability_set_name(
+            d.pop("availabilitySetName", UNSET)
+        )
 
         virtual_machine_restore_config_parameters = cls(
             name=name,

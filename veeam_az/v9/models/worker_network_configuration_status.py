@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -41,7 +41,9 @@ class WorkerNetworkConfigurationStatus:
         if isinstance(self.has_service_endpoint_microsoft_storage, Unset):
             has_service_endpoint_microsoft_storage = UNSET
         else:
-            has_service_endpoint_microsoft_storage = self.has_service_endpoint_microsoft_storage
+            has_service_endpoint_microsoft_storage = (
+                self.has_service_endpoint_microsoft_storage
+            )
 
         virtual_network_found = self.virtual_network_found
 
@@ -61,7 +63,9 @@ class WorkerNetworkConfigurationStatus:
         if isinstance(self.network_security_group_region_match, Unset):
             network_security_group_region_match = UNSET
         else:
-            network_security_group_region_match = self.network_security_group_region_match
+            network_security_group_region_match = (
+                self.network_security_group_region_match
+            )
 
         network_security_group_deleted: bool | None | Unset
         if isinstance(self.network_security_group_deleted, Unset):
@@ -89,7 +93,9 @@ class WorkerNetworkConfigurationStatus:
 
         field_dict.update({})
         if has_service_endpoint_microsoft_storage is not UNSET:
-            field_dict["hasServiceEndpointMicrosoftStorage"] = has_service_endpoint_microsoft_storage
+            field_dict["hasServiceEndpointMicrosoftStorage"] = (
+                has_service_endpoint_microsoft_storage
+            )
         if virtual_network_found is not UNSET:
             field_dict["virtualNetworkFound"] = virtual_network_found
         if virtual_network_region_match is not UNSET:
@@ -97,7 +103,9 @@ class WorkerNetworkConfigurationStatus:
         if network_security_group_found is not UNSET:
             field_dict["networkSecurityGroupFound"] = network_security_group_found
         if network_security_group_region_match is not UNSET:
-            field_dict["networkSecurityGroupRegionMatch"] = network_security_group_region_match
+            field_dict["networkSecurityGroupRegionMatch"] = (
+                network_security_group_region_match
+            )
         if network_security_group_deleted is not UNSET:
             field_dict["networkSecurityGroupDeleted"] = network_security_group_deleted
         if virtual_network_subnet_match is not UNSET:
@@ -110,18 +118,22 @@ class WorkerNetworkConfigurationStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_has_service_endpoint_microsoft_storage(data: object) -> bool | None | Unset:
+        def _parse_has_service_endpoint_microsoft_storage(
+            data: object,
+        ) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(bool | None | Unset, data)
 
-        has_service_endpoint_microsoft_storage = _parse_has_service_endpoint_microsoft_storage(
-            d.pop("hasServiceEndpointMicrosoftStorage", UNSET)
+        has_service_endpoint_microsoft_storage = (
+            _parse_has_service_endpoint_microsoft_storage(
+                d.pop("hasServiceEndpointMicrosoftStorage", UNSET)
+            )
         )
 
         virtual_network_found = d.pop("virtualNetworkFound", UNSET)
@@ -133,7 +145,9 @@ class WorkerNetworkConfigurationStatus:
                 return data
             return cast(bool | None | Unset, data)
 
-        virtual_network_region_match = _parse_virtual_network_region_match(d.pop("virtualNetworkRegionMatch", UNSET))
+        virtual_network_region_match = _parse_virtual_network_region_match(
+            d.pop("virtualNetworkRegionMatch", UNSET)
+        )
 
         def _parse_network_security_group_found(data: object) -> bool | None | Unset:
             if data is None:
@@ -142,17 +156,23 @@ class WorkerNetworkConfigurationStatus:
                 return data
             return cast(bool | None | Unset, data)
 
-        network_security_group_found = _parse_network_security_group_found(d.pop("networkSecurityGroupFound", UNSET))
+        network_security_group_found = _parse_network_security_group_found(
+            d.pop("networkSecurityGroupFound", UNSET)
+        )
 
-        def _parse_network_security_group_region_match(data: object) -> bool | None | Unset:
+        def _parse_network_security_group_region_match(
+            data: object,
+        ) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(bool | None | Unset, data)
 
-        network_security_group_region_match = _parse_network_security_group_region_match(
-            d.pop("networkSecurityGroupRegionMatch", UNSET)
+        network_security_group_region_match = (
+            _parse_network_security_group_region_match(
+                d.pop("networkSecurityGroupRegionMatch", UNSET)
+            )
         )
 
         def _parse_network_security_group_deleted(data: object) -> bool | None | Unset:
@@ -173,7 +193,9 @@ class WorkerNetworkConfigurationStatus:
                 return data
             return cast(bool | None | Unset, data)
 
-        virtual_network_subnet_match = _parse_virtual_network_subnet_match(d.pop("virtualNetworkSubnetMatch", UNSET))
+        virtual_network_subnet_match = _parse_virtual_network_subnet_match(
+            d.pop("virtualNetworkSubnetMatch", UNSET)
+        )
 
         def _parse_subscription_match(data: object) -> bool | None | Unset:
             if data is None:
@@ -182,7 +204,9 @@ class WorkerNetworkConfigurationStatus:
                 return data
             return cast(bool | None | Unset, data)
 
-        subscription_match = _parse_subscription_match(d.pop("subscriptionMatch", UNSET))
+        subscription_match = _parse_subscription_match(
+            d.pop("subscriptionMatch", UNSET)
+        )
 
         _summary = d.pop("summary", UNSET)
         summary: WorkerConfigurationStatusResult | Unset

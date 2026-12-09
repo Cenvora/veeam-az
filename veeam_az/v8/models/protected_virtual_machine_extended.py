@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.os_type_nullable import OSTypeNullable
 from ..types import UNSET, Unset
@@ -173,7 +172,7 @@ class ProtectedVirtualMachineExtended:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.protection_vm_state import ProtectionVMState
 
         d = dict(src_dict)
@@ -219,7 +218,9 @@ class ProtectedVirtualMachineExtended:
                 return data
             return cast(None | str | Unset, data)
 
-        resource_group_name = _parse_resource_group_name(d.pop("resourceGroupName", UNSET))
+        resource_group_name = _parse_resource_group_name(
+            d.pop("resourceGroupName", UNSET)
+        )
 
         def _parse_vm_size(data: object) -> None | str | Unset:
             if data is None:
@@ -237,7 +238,7 @@ class ProtectedVirtualMachineExtended:
         if isinstance(_last_backup, Unset):
             last_backup = UNSET
         else:
-            last_backup = isoparse(_last_backup)
+            last_backup = datetime.datetime.fromisoformat(_last_backup)
 
         _subscription_id = d.pop("subscriptionId", UNSET)
         subscription_id: UUID | Unset

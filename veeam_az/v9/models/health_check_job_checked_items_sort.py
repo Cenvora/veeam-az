@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class HealthCheckJobCheckedItemsSort(str, Enum):
+class HealthCheckJobCheckedItemsSort(StrEnum):
     CORRUPTEDRESTOREPOINTSASC = "CorruptedRestorePointsAsc"
     CORRUPTEDRESTOREPOINTSDESC = "CorruptedRestorePointsDesc"
     IDASC = "IdAsc"

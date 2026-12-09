@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PrivateDnsSetting(str, Enum):
+class PrivateDnsSetting(StrEnum):
     DISABLED = "Disabled"
     MANAGEARECORDS = "ManageARecords"
     MANAGEAUTOMATICALLY = "ManageAutomatically"

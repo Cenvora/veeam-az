@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureSubscriptionSort(str, Enum):
+class AzureSubscriptionSort(StrEnum):
     AZUREACCOUNTEXPIRINGASC = "AzureAccountExpiringAsc"
     AZUREACCOUNTEXPIRINGDESC = "AzureAccountExpiringDesc"
     AZUREACCOUNTNAMEASC = "AzureAccountNameAsc"

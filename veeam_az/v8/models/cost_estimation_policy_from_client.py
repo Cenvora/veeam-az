@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from ..models.backup_type_nullable import BackupTypeNullable
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cost_estimation_assumption_from_client import CostEstimationAssumptionFromClient
+    from ..models.cost_estimation_assumption_from_client import (
+        CostEstimationAssumptionFromClient,
+    )
     from ..models.daily_schedule import DailySchedule
     from ..models.health_check_schedule import HealthCheckSchedule
     from ..models.monthly_schedule import MonthlySchedule
@@ -29,7 +31,7 @@ T = TypeVar("T", bound="CostEstimationPolicyFromClient")
 
 @_attrs_define
 class CostEstimationPolicyFromClient:
-    r"""
+    """
     Attributes:
         priority (int | Unset): Specifies the priority ordinal number of the backup policy.
         tenant_id (None | str | Unset): Specifies the tenant ID for which the policy is created.
@@ -37,7 +39,7 @@ class CostEstimationPolicyFromClient:
             API to a service account whose permissions will be used to access Microsoft Azure resources.
         regions (list[PolicyRegionFromClient] | None | Unset): Specifies Azure regions where the protected resources
             reside.
-        selected_items (PolicyBackupItemsFromClient | Unset): \[Applies if the *SelectedItems* value is specified for
+        selected_items (PolicyBackupItemsFromClient | Unset): \\[Applies if the *SelectedItems* value is specified for
             the `backupType` parameter] Specifies Azure resources to protect by the backup policy.
         excluded_items (PolicyExcludedItemsFromClient | Unset): Specifies Azure tags to identify the resources that
             should be excluded from the backup scope.
@@ -54,9 +56,9 @@ class CostEstimationPolicyFromClient:
         weekly_schedule (WeeklySchedule | Unset): Specifies the weekly schedule settings for the backup policy.
         monthly_schedule (MonthlySchedule | Unset): Specifies the monthly schedule settings for the backup policy.
         yearly_schedule (YearlySchedule | Unset): Specifies the yearly schedule settings for the backup policy.
-        health_check_schedule (HealthCheckSchedule | Unset): \[Applies if backup creation is enabled for the backup
+        health_check_schedule (HealthCheckSchedule | Unset): \\[Applies if backup creation is enabled for the backup
             policy] Specifies the health check schedule settings.
-        cost_estimation_assumption (CostEstimationAssumptionFromClient | Unset): \[Optional assumptions about protected
+        cost_estimation_assumption (CostEstimationAssumptionFromClient | Unset): \\[Optional assumptions about protected
             items] Specifies average daily churn and expected disk occupy ratio.
     """
 
@@ -216,13 +218,17 @@ class CostEstimationPolicyFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cost_estimation_assumption_from_client import CostEstimationAssumptionFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cost_estimation_assumption_from_client import (
+            CostEstimationAssumptionFromClient,
+        )
         from ..models.daily_schedule import DailySchedule
         from ..models.health_check_schedule import HealthCheckSchedule
         from ..models.monthly_schedule import MonthlySchedule
         from ..models.policy_backup_items_from_client import PolicyBackupItemsFromClient
-        from ..models.policy_excluded_items_from_client import PolicyExcludedItemsFromClient
+        from ..models.policy_excluded_items_from_client import (
+            PolicyExcludedItemsFromClient,
+        )
         from ..models.policy_notification_settings import PolicyNotificationSettings
         from ..models.policy_region_from_client import PolicyRegionFromClient
         from ..models.retry_settings import RetrySettings
@@ -260,7 +266,9 @@ class CostEstimationPolicyFromClient:
                 regions_type_0 = []
                 _regions_type_0 = data
                 for regions_type_0_item_data in _regions_type_0:
-                    regions_type_0_item = PolicyRegionFromClient.from_dict(regions_type_0_item_data)
+                    regions_type_0_item = PolicyRegionFromClient.from_dict(
+                        regions_type_0_item_data
+                    )
 
                     regions_type_0.append(regions_type_0_item)
 
@@ -315,7 +323,9 @@ class CostEstimationPolicyFromClient:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
         def _parse_is_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -373,14 +383,18 @@ class CostEstimationPolicyFromClient:
         if isinstance(_health_check_schedule, Unset):
             health_check_schedule = UNSET
         else:
-            health_check_schedule = HealthCheckSchedule.from_dict(_health_check_schedule)
+            health_check_schedule = HealthCheckSchedule.from_dict(
+                _health_check_schedule
+            )
 
         _cost_estimation_assumption = d.pop("costEstimationAssumption", UNSET)
         cost_estimation_assumption: CostEstimationAssumptionFromClient | Unset
         if isinstance(_cost_estimation_assumption, Unset):
             cost_estimation_assumption = UNSET
         else:
-            cost_estimation_assumption = CostEstimationAssumptionFromClient.from_dict(_cost_estimation_assumption)
+            cost_estimation_assumption = CostEstimationAssumptionFromClient.from_dict(
+                _cost_estimation_assumption
+            )
 
         cost_estimation_policy_from_client = cls(
             priority=priority,

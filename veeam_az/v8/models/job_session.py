@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.job_session_type import JobSessionType
 from ..models.job_status import JobStatus
@@ -14,12 +13,16 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.backup_job_info import BackupJobInfo
     from ..models.file_level_restore_job_info import FileLevelRestoreJobInfo
-    from ..models.file_share_file_level_restore_job_info import FileShareFileLevelRestoreJobInfo
+    from ..models.file_share_file_level_restore_job_info import (
+        FileShareFileLevelRestoreJobInfo,
+    )
     from ..models.health_check_job_info import HealthCheckJobInfo
     from ..models.links_dictionary_type_0 import LinksDictionaryType0
     from ..models.repository_job_info import RepositoryJobInfo
     from ..models.restore_job_info import RestoreJobInfo
-    from ..models.restore_point_data_retrieval_job_info import RestorePointDataRetrievalJobInfo
+    from ..models.restore_point_data_retrieval_job_info import (
+        RestorePointDataRetrievalJobInfo,
+    )
     from ..models.retention_job_info import RetentionJobInfo
 
 
@@ -28,7 +31,7 @@ T = TypeVar("T", bound="JobSession")
 
 @_attrs_define
 class JobSession:
-    r"""
+    """
     Attributes:
         status (JobStatus): Specifies the status of the performed session.
         id (None | str | Unset): System ID assigned in the Veeam Backup for Microsoft Azure REST API to the session.
@@ -38,16 +41,16 @@ class JobSession:
         execution_stop_time (datetime.datetime | None | Unset): Date and time when the session will stop.
         execution_duration (None | str | Unset): The duration of the session.
         backup_job_info (BackupJobInfo | Unset): Information on a backup policy.
-        health_check_job_info (HealthCheckJobInfo | Unset): \[Applies only if backup creation is enabled for the backup
+        health_check_job_info (HealthCheckJobInfo | Unset): \\[Applies only if backup creation is enabled for the backup
             policy] Health check schedule settings configured for the backup policy.
-        restore_job_info (RestoreJobInfo | Unset): \[Applies only if restore operation is performed for the backup
+        restore_job_info (RestoreJobInfo | Unset): \\[Applies only if restore operation is performed for the backup
             policy] Restore settings configured for the backup policy.
-        file_level_restore_job_info (FileLevelRestoreJobInfo | Unset): \[Applies only if file-level restore operation is
-            performed for the backup policy] File-level restore settings configured for the backup policy.
-        file_share_file_level_restore_job_info (FileShareFileLevelRestoreJobInfo | Unset): \[Applies only if restore
+        file_level_restore_job_info (FileLevelRestoreJobInfo | Unset): \\[Applies only if file-level restore operation
+            is performed for the backup policy] File-level restore settings configured for the backup policy.
+        file_share_file_level_restore_job_info (FileShareFileLevelRestoreJobInfo | Unset): \\[Applies only if restore
             operation is performed for the backup policy] File-level restore settings of a file share configured for the
             backup policy.
-        repository_job_info (RepositoryJobInfo | Unset): \[Applies only if backup creation is enabled for the backup
+        repository_job_info (RepositoryJobInfo | Unset): \\[Applies only if backup creation is enabled for the backup
             policy] Information on a backup repository added to the policy.
         restore_point_data_retrieval_job_info (RestorePointDataRetrievalJobInfo | Unset): Information on retrieved
             restore points.
@@ -67,9 +70,13 @@ class JobSession:
     health_check_job_info: HealthCheckJobInfo | Unset = UNSET
     restore_job_info: RestoreJobInfo | Unset = UNSET
     file_level_restore_job_info: FileLevelRestoreJobInfo | Unset = UNSET
-    file_share_file_level_restore_job_info: FileShareFileLevelRestoreJobInfo | Unset = UNSET
+    file_share_file_level_restore_job_info: FileShareFileLevelRestoreJobInfo | Unset = (
+        UNSET
+    )
     repository_job_info: RepositoryJobInfo | Unset = UNSET
-    restore_point_data_retrieval_job_info: RestorePointDataRetrievalJobInfo | Unset = UNSET
+    restore_point_data_retrieval_job_info: RestorePointDataRetrievalJobInfo | Unset = (
+        UNSET
+    )
     retention_job_info: RetentionJobInfo | Unset = UNSET
     field_links: LinksDictionaryType0 | None | Unset = UNSET
 
@@ -134,7 +141,9 @@ class JobSession:
 
         file_share_file_level_restore_job_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.file_share_file_level_restore_job_info, Unset):
-            file_share_file_level_restore_job_info = self.file_share_file_level_restore_job_info.to_dict()
+            file_share_file_level_restore_job_info = (
+                self.file_share_file_level_restore_job_info.to_dict()
+            )
 
         repository_job_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.repository_job_info, Unset):
@@ -142,7 +151,9 @@ class JobSession:
 
         restore_point_data_retrieval_job_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.restore_point_data_retrieval_job_info, Unset):
-            restore_point_data_retrieval_job_info = self.restore_point_data_retrieval_job_info.to_dict()
+            restore_point_data_retrieval_job_info = (
+                self.restore_point_data_retrieval_job_info.to_dict()
+            )
 
         retention_job_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.retention_job_info, Unset):
@@ -184,11 +195,15 @@ class JobSession:
         if file_level_restore_job_info is not UNSET:
             field_dict["fileLevelRestoreJobInfo"] = file_level_restore_job_info
         if file_share_file_level_restore_job_info is not UNSET:
-            field_dict["fileShareFileLevelRestoreJobInfo"] = file_share_file_level_restore_job_info
+            field_dict["fileShareFileLevelRestoreJobInfo"] = (
+                file_share_file_level_restore_job_info
+            )
         if repository_job_info is not UNSET:
             field_dict["repositoryJobInfo"] = repository_job_info
         if restore_point_data_retrieval_job_info is not UNSET:
-            field_dict["restorePointDataRetrievalJobInfo"] = restore_point_data_retrieval_job_info
+            field_dict["restorePointDataRetrievalJobInfo"] = (
+                restore_point_data_retrieval_job_info
+            )
         if retention_job_info is not UNSET:
             field_dict["retentionJobInfo"] = retention_job_info
         if field_links is not UNSET:
@@ -197,15 +212,19 @@ class JobSession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_job_info import BackupJobInfo
         from ..models.file_level_restore_job_info import FileLevelRestoreJobInfo
-        from ..models.file_share_file_level_restore_job_info import FileShareFileLevelRestoreJobInfo
+        from ..models.file_share_file_level_restore_job_info import (
+            FileShareFileLevelRestoreJobInfo,
+        )
         from ..models.health_check_job_info import HealthCheckJobInfo
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
         from ..models.repository_job_info import RepositoryJobInfo
         from ..models.restore_job_info import RestoreJobInfo
-        from ..models.restore_point_data_retrieval_job_info import RestorePointDataRetrievalJobInfo
+        from ..models.restore_point_data_retrieval_job_info import (
+            RestorePointDataRetrievalJobInfo,
+        )
         from ..models.retention_job_info import RetentionJobInfo
 
         d = dict(src_dict)
@@ -236,7 +255,9 @@ class JobSession:
 
         localized_type = _parse_localized_type(d.pop("localizedType", UNSET))
 
-        def _parse_execution_start_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_execution_start_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -244,16 +265,20 @@ class JobSession:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                execution_start_time_type_0 = isoparse(data)
+                execution_start_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return execution_start_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        execution_start_time = _parse_execution_start_time(d.pop("executionStartTime", UNSET))
+        execution_start_time = _parse_execution_start_time(
+            d.pop("executionStartTime", UNSET)
+        )
 
-        def _parse_execution_stop_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_execution_stop_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -261,14 +286,16 @@ class JobSession:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                execution_stop_time_type_0 = isoparse(data)
+                execution_stop_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return execution_stop_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        execution_stop_time = _parse_execution_stop_time(d.pop("executionStopTime", UNSET))
+        execution_stop_time = _parse_execution_stop_time(
+            d.pop("executionStopTime", UNSET)
+        )
 
         def _parse_execution_duration(data: object) -> None | str | Unset:
             if data is None:
@@ -277,7 +304,9 @@ class JobSession:
                 return data
             return cast(None | str | Unset, data)
 
-        execution_duration = _parse_execution_duration(d.pop("executionDuration", UNSET))
+        execution_duration = _parse_execution_duration(
+            d.pop("executionDuration", UNSET)
+        )
 
         _backup_job_info = d.pop("backupJobInfo", UNSET)
         backup_job_info: BackupJobInfo | Unset
@@ -305,15 +334,21 @@ class JobSession:
         if isinstance(_file_level_restore_job_info, Unset):
             file_level_restore_job_info = UNSET
         else:
-            file_level_restore_job_info = FileLevelRestoreJobInfo.from_dict(_file_level_restore_job_info)
+            file_level_restore_job_info = FileLevelRestoreJobInfo.from_dict(
+                _file_level_restore_job_info
+            )
 
-        _file_share_file_level_restore_job_info = d.pop("fileShareFileLevelRestoreJobInfo", UNSET)
+        _file_share_file_level_restore_job_info = d.pop(
+            "fileShareFileLevelRestoreJobInfo", UNSET
+        )
         file_share_file_level_restore_job_info: FileShareFileLevelRestoreJobInfo | Unset
         if isinstance(_file_share_file_level_restore_job_info, Unset):
             file_share_file_level_restore_job_info = UNSET
         else:
-            file_share_file_level_restore_job_info = FileShareFileLevelRestoreJobInfo.from_dict(
-                _file_share_file_level_restore_job_info
+            file_share_file_level_restore_job_info = (
+                FileShareFileLevelRestoreJobInfo.from_dict(
+                    _file_share_file_level_restore_job_info
+                )
             )
 
         _repository_job_info = d.pop("repositoryJobInfo", UNSET)
@@ -323,13 +358,17 @@ class JobSession:
         else:
             repository_job_info = RepositoryJobInfo.from_dict(_repository_job_info)
 
-        _restore_point_data_retrieval_job_info = d.pop("restorePointDataRetrievalJobInfo", UNSET)
+        _restore_point_data_retrieval_job_info = d.pop(
+            "restorePointDataRetrievalJobInfo", UNSET
+        )
         restore_point_data_retrieval_job_info: RestorePointDataRetrievalJobInfo | Unset
         if isinstance(_restore_point_data_retrieval_job_info, Unset):
             restore_point_data_retrieval_job_info = UNSET
         else:
-            restore_point_data_retrieval_job_info = RestorePointDataRetrievalJobInfo.from_dict(
-                _restore_point_data_retrieval_job_info
+            restore_point_data_retrieval_job_info = (
+                RestorePointDataRetrievalJobInfo.from_dict(
+                    _restore_point_data_retrieval_job_info
+                )
             )
 
         _retention_job_info = d.pop("retentionJobInfo", UNSET)
@@ -347,7 +386,9 @@ class JobSession:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

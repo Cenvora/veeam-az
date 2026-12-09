@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbPolicyExpansion(str, Enum):
+class CosmosDbPolicyExpansion(StrEnum):
     ALL = "All"
     EXCLUDEDRESOURCES = "ExcludedResources"
     LASTBACKUPSESSION = "LastBackupSession"

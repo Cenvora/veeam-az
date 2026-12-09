@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -25,7 +25,7 @@ T = TypeVar("T", bound="CostEstimationVmProtectionPolicyFromClient")
 
 @_attrs_define
 class CostEstimationVmProtectionPolicyFromClient:
-    r"""
+    """
     Attributes:
         priority (int | Unset): Specifies the priority ordinal number of the the SLA-based backup policy.
         tenant_id (None | str | Unset): Specifies the tenant ID to which the resources protected by the policy belong.
@@ -33,7 +33,7 @@ class CostEstimationVmProtectionPolicyFromClient:
             API to a service account whose permissions will be used to access Microsoft Azure resources.
         regions (list[PolicyRegionFromClient] | None | Unset): Specifies Azure regions where the protected resources
             reside.
-        selected_items (PolicyBackupItemsFromClient | Unset): \[Applies if the *SelectedItems* value is specified for
+        selected_items (PolicyBackupItemsFromClient | Unset): \\[Applies if the *SelectedItems* value is specified for
             the `backupType` parameter] Specifies Azure resources to protect by the backup policy.
         excluded_items (PolicyExcludedItemsFromClient | Unset): Specifies Azure tags to identify the resources that
             should be excluded from the backup scope.
@@ -128,7 +128,9 @@ class CostEstimationVmProtectionPolicyFromClient:
 
         sla_policy_notification_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.sla_policy_notification_settings, Unset):
-            sla_policy_notification_settings = self.sla_policy_notification_settings.to_dict()
+            sla_policy_notification_settings = (
+                self.sla_policy_notification_settings.to_dict()
+            )
 
         is_enabled: bool | None | Unset
         if isinstance(self.is_enabled, Unset):
@@ -162,7 +164,9 @@ class CostEstimationVmProtectionPolicyFromClient:
         elif isinstance(self.snapshot_destinations, list):
             snapshot_destinations = []
             for snapshot_destinations_type_0_item_data in self.snapshot_destinations:
-                snapshot_destinations_type_0_item = snapshot_destinations_type_0_item_data.to_dict()
+                snapshot_destinations_type_0_item = (
+                    snapshot_destinations_type_0_item_data.to_dict()
+                )
                 snapshot_destinations.append(snapshot_destinations_type_0_item)
 
         else:
@@ -192,7 +196,9 @@ class CostEstimationVmProtectionPolicyFromClient:
         if policy_notification_settings is not UNSET:
             field_dict["policyNotificationSettings"] = policy_notification_settings
         if sla_policy_notification_settings is not UNSET:
-            field_dict["slaPolicyNotificationSettings"] = sla_policy_notification_settings
+            field_dict["slaPolicyNotificationSettings"] = (
+                sla_policy_notification_settings
+            )
         if is_enabled is not UNSET:
             field_dict["isEnabled"] = is_enabled
         if backup_type is not UNSET:
@@ -209,13 +215,17 @@ class CostEstimationVmProtectionPolicyFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.policy_backup_items_from_client import PolicyBackupItemsFromClient
-        from ..models.policy_excluded_items_from_client import PolicyExcludedItemsFromClient
+        from ..models.policy_excluded_items_from_client import (
+            PolicyExcludedItemsFromClient,
+        )
         from ..models.policy_notification_settings import PolicyNotificationSettings
         from ..models.policy_region_from_client import PolicyRegionFromClient
         from ..models.retry_settings import RetrySettings
-        from ..models.sla_policy_notification_settings import SlaPolicyNotificationSettings
+        from ..models.sla_policy_notification_settings import (
+            SlaPolicyNotificationSettings,
+        )
         from ..models.snapshot_destination import SnapshotDestination
         from ..models.snapshot_settings import SnapshotSettings
 
@@ -249,7 +259,9 @@ class CostEstimationVmProtectionPolicyFromClient:
                 regions_type_0 = []
                 _regions_type_0 = data
                 for regions_type_0_item_data in _regions_type_0:
-                    regions_type_0_item = PolicyRegionFromClient.from_dict(regions_type_0_item_data)
+                    regions_type_0_item = PolicyRegionFromClient.from_dict(
+                        regions_type_0_item_data
+                    )
 
                     regions_type_0.append(regions_type_0_item)
 
@@ -304,9 +316,13 @@ class CostEstimationVmProtectionPolicyFromClient:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
-        _sla_policy_notification_settings = d.pop("slaPolicyNotificationSettings", UNSET)
+        _sla_policy_notification_settings = d.pop(
+            "slaPolicyNotificationSettings", UNSET
+        )
         sla_policy_notification_settings: SlaPolicyNotificationSettings | Unset
         if isinstance(_sla_policy_notification_settings, Unset):
             sla_policy_notification_settings = UNSET
@@ -360,9 +376,13 @@ class CostEstimationVmProtectionPolicyFromClient:
                 pass
             return cast(None | Unset | UUID, data)
 
-        storage_policy_template_id = _parse_storage_policy_template_id(d.pop("storagePolicyTemplateId", UNSET))
+        storage_policy_template_id = _parse_storage_policy_template_id(
+            d.pop("storagePolicyTemplateId", UNSET)
+        )
 
-        def _parse_snapshot_destinations(data: object) -> list[SnapshotDestination] | None | Unset:
+        def _parse_snapshot_destinations(
+            data: object,
+        ) -> list[SnapshotDestination] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -372,19 +392,25 @@ class CostEstimationVmProtectionPolicyFromClient:
                     raise TypeError()
                 snapshot_destinations_type_0 = []
                 _snapshot_destinations_type_0 = data
-                for snapshot_destinations_type_0_item_data in _snapshot_destinations_type_0:
+                for (
+                    snapshot_destinations_type_0_item_data
+                ) in _snapshot_destinations_type_0:
                     snapshot_destinations_type_0_item = SnapshotDestination.from_dict(
                         snapshot_destinations_type_0_item_data
                     )
 
-                    snapshot_destinations_type_0.append(snapshot_destinations_type_0_item)
+                    snapshot_destinations_type_0.append(
+                        snapshot_destinations_type_0_item
+                    )
 
                 return snapshot_destinations_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[SnapshotDestination] | None | Unset, data)
 
-        snapshot_destinations = _parse_snapshot_destinations(d.pop("snapshotDestinations", UNSET))
+        snapshot_destinations = _parse_snapshot_destinations(
+            d.pop("snapshotDestinations", UNSET)
+        )
 
         cost_estimation_vm_protection_policy_from_client = cls(
             priority=priority,

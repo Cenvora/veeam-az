@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ReportPeriod(str, Enum):
+class ReportPeriod(StrEnum):
     DAY = "Day"
     MONTH = "Month"
     UNKNOWN = "Unknown"

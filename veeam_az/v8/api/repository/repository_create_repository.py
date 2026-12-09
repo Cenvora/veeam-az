@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -11,7 +11,9 @@ from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_404 import ProblemDetails404
 from ...models.problem_details_409 import ProblemDetails409
 from ...models.problem_details_415 import ProblemDetails415
-from ...models.repository_create_from_client_with_key_vault import RepositoryCreateFromClientWithKeyVault
+from ...models.repository_create_from_client_with_key_vault import (
+    RepositoryCreateFromClientWithKeyVault,
+)
 from ...types import Response
 
 
@@ -35,7 +37,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     ProblemDetails400
     | ProblemDetails401
@@ -87,9 +89,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | list[JobSession]
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | ProblemDetails409
+    | ProblemDetails415
+    | list[JobSession]
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -104,7 +111,12 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: RepositoryCreateFromClientWithKeyVault,
 ) -> Response[
-    ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | list[JobSession]
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | ProblemDetails409
+    | ProblemDetails415
+    | list[JobSession]
 ]:
     """Add Backup Repository
 
@@ -116,7 +128,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | list[JobSession]]
@@ -156,7 +168,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | list[JobSession]
@@ -173,7 +185,12 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: RepositoryCreateFromClientWithKeyVault,
 ) -> Response[
-    ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | list[JobSession]
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | ProblemDetails409
+    | ProblemDetails415
+    | list[JobSession]
 ]:
     """Add Backup Repository
 
@@ -185,7 +202,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | list[JobSession]]
@@ -223,7 +240,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | list[JobSession]

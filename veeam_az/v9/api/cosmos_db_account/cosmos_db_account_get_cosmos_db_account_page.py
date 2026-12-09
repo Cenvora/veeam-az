@@ -2,11 +2,13 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.cosmos_backup_destination_filter_options import CosmosBackupDestinationFilterOptions
+from ...models.cosmos_backup_destination_filter_options import (
+    CosmosBackupDestinationFilterOptions,
+)
 from ...models.cosmos_db_account_type_from_client import CosmosDbAccountTypeFromClient
 from ...models.page_of_cosmos_db_account import PageOfCosmosDbAccount
 from ...models.problem_details_400 import ProblemDetails400
@@ -29,7 +31,9 @@ def _get_kwargs(
     protection_status: list[ProtectionStatus] | None | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-    backup_destination: list[CosmosBackupDestinationFilterOptions] | None | Unset = UNSET,
+    backup_destination: list[CosmosBackupDestinationFilterOptions]
+    | None
+    | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -91,7 +95,9 @@ def _get_kwargs(
         json_soft_deleted = soft_deleted
     params["SoftDeleted"] = json_soft_deleted
 
-    params["CosmosDbAccountsFromProtectedRegions"] = cosmos_db_accounts_from_protected_regions
+    params["CosmosDbAccountsFromProtectedRegions"] = (
+        cosmos_db_accounts_from_protected_regions
+    )
 
     json_protection_status: list[str] | None | Unset
     if isinstance(protection_status, Unset):
@@ -135,8 +141,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfCosmosDbAccount
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfCosmosDbAccount.from_dict(response.json())
 
@@ -164,8 +176,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -188,8 +202,12 @@ def sync_detailed(
     protection_status: list[ProtectionStatus] | None | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-    backup_destination: list[CosmosBackupDestinationFilterOptions] | None | Unset = UNSET,
-) -> Response[PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    backup_destination: list[CosmosBackupDestinationFilterOptions]
+    | None
+    | Unset = UNSET,
+) -> Response[
+    PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Collection of Cosmos DB Accounts
 
      The HTTP GET request to the `/cosmosDb` endpoint retrieves all Cosmos DB accounts that can be
@@ -211,7 +229,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -253,8 +271,16 @@ def sync(
     protection_status: list[ProtectionStatus] | None | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-    backup_destination: list[CosmosBackupDestinationFilterOptions] | None | Unset = UNSET,
-) -> PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    backup_destination: list[CosmosBackupDestinationFilterOptions]
+    | None
+    | Unset = UNSET,
+) -> (
+    PageOfCosmosDbAccount
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Cosmos DB Accounts
 
      The HTTP GET request to the `/cosmosDb` endpoint retrieves all Cosmos DB accounts that can be
@@ -276,7 +302,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -313,8 +339,12 @@ async def asyncio_detailed(
     protection_status: list[ProtectionStatus] | None | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-    backup_destination: list[CosmosBackupDestinationFilterOptions] | None | Unset = UNSET,
-) -> Response[PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    backup_destination: list[CosmosBackupDestinationFilterOptions]
+    | None
+    | Unset = UNSET,
+) -> Response[
+    PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Collection of Cosmos DB Accounts
 
      The HTTP GET request to the `/cosmosDb` endpoint retrieves all Cosmos DB accounts that can be
@@ -336,7 +366,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -376,8 +406,16 @@ async def asyncio(
     protection_status: list[ProtectionStatus] | None | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-    backup_destination: list[CosmosBackupDestinationFilterOptions] | None | Unset = UNSET,
-) -> PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    backup_destination: list[CosmosBackupDestinationFilterOptions]
+    | None
+    | Unset = UNSET,
+) -> (
+    PageOfCosmosDbAccount
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Cosmos DB Accounts
 
      The HTTP GET request to the `/cosmosDb` endpoint retrieves all Cosmos DB accounts that can be
@@ -399,7 +437,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCosmosDbAccount | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

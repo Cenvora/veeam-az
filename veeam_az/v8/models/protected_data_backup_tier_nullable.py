@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedDataBackupTierNullable(str, Enum):
+class ProtectedDataBackupTierNullable(StrEnum):
     ALL = "All"
     ARCHIVE = "Archive"
     NONARCHIVE = "NonArchive"

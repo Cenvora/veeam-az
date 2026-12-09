@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.protection_status import ProtectionStatus
 from ..types import UNSET, Unset
@@ -99,7 +98,7 @@ class ProtectionState:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_destination_details import BackupDestinationDetails
         from ..models.policy_link import PolicyLink
 
@@ -116,7 +115,9 @@ class ProtectionState:
         if isinstance(_backup_destination_details, Unset):
             backup_destination_details = UNSET
         else:
-            backup_destination_details = BackupDestinationDetails.from_dict(_backup_destination_details)
+            backup_destination_details = BackupDestinationDetails.from_dict(
+                _backup_destination_details
+            )
 
         def _parse_policy_name(data: object) -> None | str | Unset:
             if data is None:
@@ -138,7 +139,9 @@ class ProtectionState:
                 policies_type_0 = []
                 _policies_type_0 = data
                 for policies_type_0_item_data in _policies_type_0:
-                    policies_type_0_item = PolicyLink.from_dict(policies_type_0_item_data)
+                    policies_type_0_item = PolicyLink.from_dict(
+                        policies_type_0_item_data
+                    )
 
                     policies_type_0.append(policies_type_0_item)
 
@@ -161,7 +164,7 @@ class ProtectionState:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_backup_type_0 = isoparse(data)
+                last_backup_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_backup_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

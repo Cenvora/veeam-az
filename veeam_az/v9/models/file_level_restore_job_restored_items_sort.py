@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FileLevelRestoreJobRestoredItemsSort(str, Enum):
+class FileLevelRestoreJobRestoredItemsSort(StrEnum):
     FILEPATHASC = "FilePathAsc"
     FILEPATHDESC = "FilePathDesc"
     IDASC = "IdAsc"

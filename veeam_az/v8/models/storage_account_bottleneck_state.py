@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StorageAccountBottleneckState(str, Enum):
+class StorageAccountBottleneckState(StrEnum):
     NOISSUES = "NoIssues"
     THROTTLED = "Throttled"
     UNKNOWN = "Unknown"

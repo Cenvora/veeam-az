@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TopPolicySort(str, Enum):
+class TopPolicySort(StrEnum):
     PERCENTAGEASC = "PercentageAsc"
     PERCENTAGEDESC = "PercentageDesc"
     UNKNOWN = "Unknown"

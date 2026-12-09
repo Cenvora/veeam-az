@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.job_status import JobStatus
 from ..types import UNSET, Unset
@@ -17,7 +16,9 @@ if TYPE_CHECKING:
         AsyncOperationOfWorkerNetworkConfigurationDeletionResultLinks,
     )
     from ..models.problem_details import ProblemDetails
-    from ..models.worker_network_configuration_deletion_result import WorkerNetworkConfigurationDeletionResult
+    from ..models.worker_network_configuration_deletion_result import (
+        WorkerNetworkConfigurationDeletionResult,
+    )
 
 
 T = TypeVar("T", bound="AsyncOperationOfWorkerNetworkConfigurationDeletionResult")
@@ -25,13 +26,14 @@ T = TypeVar("T", bound="AsyncOperationOfWorkerNetworkConfigurationDeletionResult
 
 @_attrs_define
 class AsyncOperationOfWorkerNetworkConfigurationDeletionResult:
-    r"""Information on the session.
+    """Information on the session.
 
     Attributes:
         id (UUID): System ID assigned to the session in the Veeam Backup for Microsoft Azure REST API.
         start_time (datetime.datetime): Date and time when the session started.
         status (JobStatus): Specifies the status of the performed session.
-        error (ProblemDetails | Unset): \[Applies only if the session completes with an error] Information on the error.
+        error (ProblemDetails | Unset): \\[Applies only if the session completes with an error] Information on the
+            error.
         field_links (AsyncOperationOfWorkerNetworkConfigurationDeletionResultLinks | Unset): URLs of operations where
             the properties obtained in the response can be used as an input.
         result (WorkerNetworkConfigurationDeletionResult | Unset): Result of the worker configuration deletion.
@@ -41,7 +43,9 @@ class AsyncOperationOfWorkerNetworkConfigurationDeletionResult:
     start_time: datetime.datetime
     status: JobStatus
     error: ProblemDetails | Unset = UNSET
-    field_links: AsyncOperationOfWorkerNetworkConfigurationDeletionResultLinks | Unset = UNSET
+    field_links: (
+        AsyncOperationOfWorkerNetworkConfigurationDeletionResultLinks | Unset
+    ) = UNSET
     result: WorkerNetworkConfigurationDeletionResult | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -83,17 +87,19 @@ class AsyncOperationOfWorkerNetworkConfigurationDeletionResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.async_operation_of_worker_network_configuration_deletion_result_links import (
             AsyncOperationOfWorkerNetworkConfigurationDeletionResultLinks,
         )
         from ..models.problem_details import ProblemDetails
-        from ..models.worker_network_configuration_deletion_result import WorkerNetworkConfigurationDeletionResult
+        from ..models.worker_network_configuration_deletion_result import (
+            WorkerNetworkConfigurationDeletionResult,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
-        start_time = isoparse(d.pop("startTime"))
+        start_time = datetime.datetime.fromisoformat(d.pop("startTime"))
 
         status = JobStatus(d.pop("status"))
 
@@ -105,11 +111,17 @@ class AsyncOperationOfWorkerNetworkConfigurationDeletionResult:
             error = ProblemDetails.from_dict(_error)
 
         _field_links = d.pop("_links", UNSET)
-        field_links: AsyncOperationOfWorkerNetworkConfigurationDeletionResultLinks | Unset
+        field_links: (
+            AsyncOperationOfWorkerNetworkConfigurationDeletionResultLinks | Unset
+        )
         if isinstance(_field_links, Unset):
             field_links = UNSET
         else:
-            field_links = AsyncOperationOfWorkerNetworkConfigurationDeletionResultLinks.from_dict(_field_links)
+            field_links = (
+                AsyncOperationOfWorkerNetworkConfigurationDeletionResultLinks.from_dict(
+                    _field_links
+                )
+            )
 
         _result = d.pop("result", UNSET)
         result: WorkerNetworkConfigurationDeletionResult | Unset

@@ -1,11 +1,13 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.cost_estimation_sql_policy_from_client import CostEstimationSqlPolicyFromClient
+from ...models.cost_estimation_sql_policy_from_client import (
+    CostEstimationSqlPolicyFromClient,
+)
 from ...models.page_of_cost_estimation_sql_item import PageOfCostEstimationSqlItem
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
@@ -53,8 +55,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfCostEstimationSqlItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfCostEstimationSqlItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfCostEstimationSqlItem.from_dict(response.json())
 
@@ -87,9 +96,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    PageOfCostEstimationSqlItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+    PageOfCostEstimationSqlItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -107,7 +120,11 @@ def sync_detailed(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
 ) -> Response[
-    PageOfCostEstimationSqlItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+    PageOfCostEstimationSqlItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
 ]:
     """Calculate Estimated Cost of SQL Backup Policy
 
@@ -122,7 +139,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCostEstimationSqlItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -149,7 +166,14 @@ def sync(
     resource_name_filter: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfCostEstimationSqlItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+) -> (
+    PageOfCostEstimationSqlItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     """Calculate Estimated Cost of SQL Backup Policy
 
      The HTTP POST request to the `/policies/sql/estimateCost` endpoint calculates the estimated monthly
@@ -163,7 +187,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCostEstimationSqlItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
@@ -186,7 +210,11 @@ async def asyncio_detailed(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
 ) -> Response[
-    PageOfCostEstimationSqlItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+    PageOfCostEstimationSqlItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
 ]:
     """Calculate Estimated Cost of SQL Backup Policy
 
@@ -201,7 +229,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCostEstimationSqlItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -226,7 +254,14 @@ async def asyncio(
     resource_name_filter: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfCostEstimationSqlItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+) -> (
+    PageOfCostEstimationSqlItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     """Calculate Estimated Cost of SQL Backup Policy
 
      The HTTP POST request to the `/policies/sql/estimateCost` endpoint calculates the estimated monthly
@@ -240,7 +275,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCostEstimationSqlItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415

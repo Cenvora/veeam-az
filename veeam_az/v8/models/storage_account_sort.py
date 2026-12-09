@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StorageAccountSort(str, Enum):
+class StorageAccountSort(StrEnum):
     ACCESSTIERASC = "AccessTierAsc"
     ACCESSTIERDESC = "AccessTierDesc"
     IMMUTABILITYENABLEDASC = "ImmutabilityEnabledAsc"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class OSTypeNullable(str, Enum):
+class OSTypeNullable(StrEnum):
     LINUX = "Linux"
     UNKNOWN = "Unknown"
     WINDOWS = "Windows"

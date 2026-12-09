@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -56,7 +55,9 @@ class CosmosDbAccountRestoreTimeRange:
         if isinstance(self.earliest_restorable_timestamp, Unset):
             earliest_restorable_timestamp = UNSET
         elif isinstance(self.earliest_restorable_timestamp, datetime.datetime):
-            earliest_restorable_timestamp = self.earliest_restorable_timestamp.isoformat()
+            earliest_restorable_timestamp = (
+                self.earliest_restorable_timestamp.isoformat()
+            )
         else:
             earliest_restorable_timestamp = self.earliest_restorable_timestamp
 
@@ -75,7 +76,7 @@ class CosmosDbAccountRestoreTimeRange:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_id(data: object) -> None | str | Unset:
@@ -96,7 +97,9 @@ class CosmosDbAccountRestoreTimeRange:
 
         name = _parse_name(d.pop("name", UNSET))
 
-        def _parse_latest_restorable_timestamp(data: object) -> datetime.datetime | None | Unset:
+        def _parse_latest_restorable_timestamp(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -104,16 +107,22 @@ class CosmosDbAccountRestoreTimeRange:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                latest_restorable_timestamp_type_0 = isoparse(data)
+                latest_restorable_timestamp_type_0 = datetime.datetime.fromisoformat(
+                    data
+                )
 
                 return latest_restorable_timestamp_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        latest_restorable_timestamp = _parse_latest_restorable_timestamp(d.pop("latestRestorableTimestamp", UNSET))
+        latest_restorable_timestamp = _parse_latest_restorable_timestamp(
+            d.pop("latestRestorableTimestamp", UNSET)
+        )
 
-        def _parse_earliest_restorable_timestamp(data: object) -> datetime.datetime | None | Unset:
+        def _parse_earliest_restorable_timestamp(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -121,7 +130,9 @@ class CosmosDbAccountRestoreTimeRange:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                earliest_restorable_timestamp_type_0 = isoparse(data)
+                earliest_restorable_timestamp_type_0 = datetime.datetime.fromisoformat(
+                    data
+                )
 
                 return earliest_restorable_timestamp_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

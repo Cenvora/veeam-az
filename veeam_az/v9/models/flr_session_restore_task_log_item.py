@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
-from ..models.flr_session_restore_task_log_item_status_nullable import FlrSessionRestoreTaskLogItemStatusNullable
+from ..models.flr_session_restore_task_log_item_status_nullable import (
+    FlrSessionRestoreTaskLogItemStatusNullable,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="FlrSessionRestoreTaskLogItem")
@@ -76,7 +77,7 @@ class FlrSessionRestoreTaskLogItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         message = d.pop("message", UNSET)
 
@@ -104,7 +105,7 @@ class FlrSessionRestoreTaskLogItem:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                start_time_type_0 = isoparse(data)
+                start_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return start_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -121,7 +122,7 @@ class FlrSessionRestoreTaskLogItem:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                stop_time_type_0 = isoparse(data)
+                stop_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return stop_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

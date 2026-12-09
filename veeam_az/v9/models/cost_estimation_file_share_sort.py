@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CostEstimationFileShareSort(str, Enum):
+class CostEstimationFileShareSort(StrEnum):
     RESOURCENAMEASC = "ResourceNameAsc"
     RESOURCENAMEDESC = "ResourceNameDesc"
     SNAPSHOTCOSTASC = "SnapshotCostAsc"

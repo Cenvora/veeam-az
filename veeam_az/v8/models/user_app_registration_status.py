@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserAppRegistrationStatus(str, Enum):
+class UserAppRegistrationStatus(StrEnum):
     ALLOWED = "Allowed"
     NOTALLOWED = "NotAllowed"
     UNKNOWN = "Unknown"

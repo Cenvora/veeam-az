@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedVnetExtendedSort(str, Enum):
+class ProtectedVnetExtendedSort(StrEnum):
     IDASC = "IdAsc"
     IDDESC = "IdDesc"
     LASTBACKUPASC = "LastBackupAsc"

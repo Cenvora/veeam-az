@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserType(str, Enum):
+class UserType(StrEnum):
     IDENTITYPROVIDER = "IdentityProvider"
     INTERNAL = "Internal"
     UNKNOWN = "Unknown"

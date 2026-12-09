@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StorageAccountPerformance(str, Enum):
+class StorageAccountPerformance(StrEnum):
     PREMIUM = "Premium"
     STANDARD = "Standard"
     UNKNOWN = "Unknown"

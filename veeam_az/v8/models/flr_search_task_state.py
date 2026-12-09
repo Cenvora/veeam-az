@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FlrSearchTaskState(str, Enum):
+class FlrSearchTaskState(StrEnum):
     NODATA = "NoData"
     PREPARING = "Preparing"
     READY = "Ready"

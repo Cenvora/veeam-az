@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -64,12 +64,14 @@ class GrantPermissionsRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_authentication_result import AzureAuthenticationResult
         from ..models.management_group_settings import ManagementGroupSettings
 
         d = dict(src_dict)
-        azure_authentication_result = AzureAuthenticationResult.from_dict(d.pop("azureAuthenticationResult"))
+        azure_authentication_result = AzureAuthenticationResult.from_dict(
+            d.pop("azureAuthenticationResult")
+        )
 
         def _parse_subscriptions(data: object) -> list[UUID] | None | Unset:
             if data is None:
@@ -98,7 +100,9 @@ class GrantPermissionsRequest:
         if isinstance(_management_group_settings, Unset):
             management_group_settings = UNSET
         else:
-            management_group_settings = ManagementGroupSettings.from_dict(_management_group_settings)
+            management_group_settings = ManagementGroupSettings.from_dict(
+                _management_group_settings
+            )
 
         grant_permissions_request = cls(
             azure_authentication_result=azure_authentication_result,

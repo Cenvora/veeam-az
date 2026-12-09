@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -96,7 +96,7 @@ class SmtpSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.o_auth_2_account import OAuth2Account
         from ..models.smtp_server_state_model import SmtpServerStateModel
         from ..models.standard_account import StandardAccount
@@ -141,7 +141,9 @@ class SmtpSettings:
                 return data
             return cast(bool | None | Unset, data)
 
-        use_secure_connection = _parse_use_secure_connection(d.pop("useSecureConnection", UNSET))
+        use_secure_connection = _parse_use_secure_connection(
+            d.pop("useSecureConnection", UNSET)
+        )
 
         def _parse_time_out_mili_seconds(data: object) -> int | None | Unset:
             if data is None:
@@ -150,7 +152,9 @@ class SmtpSettings:
                 return data
             return cast(int | None | Unset, data)
 
-        time_out_mili_seconds = _parse_time_out_mili_seconds(d.pop("timeOutMiliSeconds", UNSET))
+        time_out_mili_seconds = _parse_time_out_mili_seconds(
+            d.pop("timeOutMiliSeconds", UNSET)
+        )
 
         _server_state = d.pop("serverState", UNSET)
         server_state: SmtpServerStateModel | Unset

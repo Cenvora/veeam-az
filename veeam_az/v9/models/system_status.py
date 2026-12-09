@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.system_state import SystemState
 from ..types import UNSET, Unset
@@ -44,7 +43,7 @@ class SystemStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _state = d.pop("state", UNSET)
         state: SystemState | Unset
@@ -58,7 +57,7 @@ class SystemStatus:
         if isinstance(_server_time, Unset):
             server_time = UNSET
         else:
-            server_time = isoparse(_server_time)
+            server_time = datetime.datetime.fromisoformat(_server_time)
 
         system_status = cls(
             state=state,

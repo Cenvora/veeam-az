@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureAccountExpansion(str, Enum):
+class AzureAccountExpansion(StrEnum):
     ALL = "All"
     ASSIGNEDUSERS = "AssignedUsers"
     CLOUDSTATE = "CloudState"

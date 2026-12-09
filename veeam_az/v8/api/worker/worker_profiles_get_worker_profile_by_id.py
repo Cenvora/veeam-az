@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -29,8 +29,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | WorkerProfile | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | WorkerProfile
+    | None
+):
     if response.status_code == 200:
         response_200 = WorkerProfile.from_dict(response.json())
 
@@ -63,8 +70,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | WorkerProfile]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | WorkerProfile
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -77,7 +90,13 @@ def sync_detailed(
     region_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | WorkerProfile]:
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | WorkerProfile
+]:
     """Get Worker Profiles for Region
 
      The HTTP GET request to the `/workers/profiles/{regionId}` endpoint retrieves information on a set
@@ -88,7 +107,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | WorkerProfile]
@@ -109,7 +128,14 @@ def sync(
     region_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | WorkerProfile | None:
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | WorkerProfile
+    | None
+):
     """Get Worker Profiles for Region
 
      The HTTP GET request to the `/workers/profiles/{regionId}` endpoint retrieves information on a set
@@ -120,7 +146,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | WorkerProfile
@@ -136,7 +162,13 @@ async def asyncio_detailed(
     region_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | WorkerProfile]:
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | WorkerProfile
+]:
     """Get Worker Profiles for Region
 
      The HTTP GET request to the `/workers/profiles/{regionId}` endpoint retrieves information on a set
@@ -147,7 +179,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | WorkerProfile]
@@ -166,7 +198,14 @@ async def asyncio(
     region_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | WorkerProfile | None:
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | WorkerProfile
+    | None
+):
     """Get Worker Profiles for Region
 
      The HTTP GET request to the `/workers/profiles/{regionId}` endpoint retrieves information on a set
@@ -177,7 +216,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | WorkerProfile

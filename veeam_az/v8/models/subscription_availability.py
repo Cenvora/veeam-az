@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionAvailability(str, Enum):
+class SubscriptionAvailability(StrEnum):
     AVAILABLE = "Available"
     NOTAVAILABLE = "NotAvailable"
     UNKNOWN = "Unknown"

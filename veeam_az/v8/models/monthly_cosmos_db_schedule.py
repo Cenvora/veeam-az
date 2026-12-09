@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -18,13 +18,13 @@ T = TypeVar("T", bound="MonthlyCosmosDbSchedule")
 
 @_attrs_define
 class MonthlyCosmosDbSchedule:
-    r"""/[Applies only to backup policies that have the *Backup to repository* option enabled] Specifies monthly schedule
+    """/[Applies only to backup policies that have the *Backup to repository* option enabled] Specifies monthly schedule
     settings for the backup policy.
 
         Attributes:
             start_time (int | None | Unset): Specifies the time when the backup policy will run.
             type_ (MonthlyTypeNullable | Unset): Specifies the day of the month when the backup policy will run.
-            day_of_week (DayOfWeekNullable | Unset): \[Applies if one of the *First*, *Second*, *Third*, *Fourth* or *Last*
+            day_of_week (DayOfWeekNullable | Unset): \\[Applies if one of the *First*, *Second*, *Third*, *Fourth* or *Last*
                 values is specified for the `type` parameter] Specifies the days of the week when the backup policy will run.
             day_of_month (int | None | Unset): Specifies ordinal number of the day of the month when the backup policy will
                 run.
@@ -91,7 +91,7 @@ class MonthlyCosmosDbSchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.monthly_backup_schedule import MonthlyBackupSchedule
 
         d = dict(src_dict)

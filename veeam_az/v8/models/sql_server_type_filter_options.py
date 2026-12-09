@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SqlServerTypeFilterOptions(str, Enum):
+class SqlServerTypeFilterOptions(StrEnum):
     ALL = "All"
     MANAGED = "Managed"
     UNMANAGED = "Unmanaged"

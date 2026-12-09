@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.standard_account_sql_server_from_client import StandardAccountSqlServerFromClient
+    from ..models.standard_account_sql_server_from_client import (
+        StandardAccountSqlServerFromClient,
+    )
 
 
 T = TypeVar("T", bound="StandardAccountSqlOptionsFromClient")
@@ -46,12 +48,16 @@ class StandardAccountSqlOptionsFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.standard_account_sql_server_from_client import StandardAccountSqlServerFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.standard_account_sql_server_from_client import (
+            StandardAccountSqlServerFromClient,
+        )
 
         d = dict(src_dict)
 
-        def _parse_sql_servers(data: object) -> list[StandardAccountSqlServerFromClient] | None | Unset:
+        def _parse_sql_servers(
+            data: object,
+        ) -> list[StandardAccountSqlServerFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -62,7 +68,11 @@ class StandardAccountSqlOptionsFromClient:
                 sql_servers_type_0 = []
                 _sql_servers_type_0 = data
                 for sql_servers_type_0_item_data in _sql_servers_type_0:
-                    sql_servers_type_0_item = StandardAccountSqlServerFromClient.from_dict(sql_servers_type_0_item_data)
+                    sql_servers_type_0_item = (
+                        StandardAccountSqlServerFromClient.from_dict(
+                            sql_servers_type_0_item_data
+                        )
+                    )
 
                     sql_servers_type_0.append(sql_servers_type_0_item)
 

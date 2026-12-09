@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -46,7 +46,7 @@ class RepositoryRetentionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_time_retention_duration(data: object) -> int | None | Unset:
@@ -56,14 +56,18 @@ class RepositoryRetentionSettings:
                 return data
             return cast(int | None | Unset, data)
 
-        time_retention_duration = _parse_time_retention_duration(d.pop("timeRetentionDuration", UNSET))
+        time_retention_duration = _parse_time_retention_duration(
+            d.pop("timeRetentionDuration", UNSET)
+        )
 
         _retention_duration_type = d.pop("retentionDurationType", UNSET)
         retention_duration_type: RetentionDurationTypeNullable | Unset
         if isinstance(_retention_duration_type, Unset):
             retention_duration_type = UNSET
         else:
-            retention_duration_type = RetentionDurationTypeNullable(_retention_duration_type)
+            retention_duration_type = RetentionDurationTypeNullable(
+                _retention_duration_type
+            )
 
         repository_retention_settings = cls(
             time_retention_duration=time_retention_duration,

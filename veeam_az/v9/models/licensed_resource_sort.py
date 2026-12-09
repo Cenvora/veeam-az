@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LicensedResourceSort(str, Enum):
+class LicensedResourceSort(StrEnum):
     INSTANCESASC = "InstancesAsc"
     INSTANCESDESC = "InstancesDesc"
     LASTBACKUPASC = "LastBackupAsc"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PolicyStatus(str, Enum):
+class PolicyStatus(StrEnum):
     DISABLED = "Disabled"
     ENABLED = "Enabled"
     UNKNOWN = "Unknown"

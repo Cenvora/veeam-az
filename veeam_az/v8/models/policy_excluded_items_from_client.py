@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.policy_virtual_machine_from_client import PolicyVirtualMachineFromClient
+    from ..models.policy_virtual_machine_from_client import (
+        PolicyVirtualMachineFromClient,
+    )
     from ..models.tag_from_client import TagFromClient
 
 
@@ -36,7 +38,9 @@ class PolicyExcludedItemsFromClient:
         elif isinstance(self.virtual_machines, list):
             virtual_machines = []
             for virtual_machines_type_0_item_data in self.virtual_machines:
-                virtual_machines_type_0_item = virtual_machines_type_0_item_data.to_dict()
+                virtual_machines_type_0_item = (
+                    virtual_machines_type_0_item_data.to_dict()
+                )
                 virtual_machines.append(virtual_machines_type_0_item)
 
         else:
@@ -65,13 +69,17 @@ class PolicyExcludedItemsFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.policy_virtual_machine_from_client import PolicyVirtualMachineFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.policy_virtual_machine_from_client import (
+            PolicyVirtualMachineFromClient,
+        )
         from ..models.tag_from_client import TagFromClient
 
         d = dict(src_dict)
 
-        def _parse_virtual_machines(data: object) -> list[PolicyVirtualMachineFromClient] | None | Unset:
+        def _parse_virtual_machines(
+            data: object,
+        ) -> list[PolicyVirtualMachineFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -82,8 +90,10 @@ class PolicyExcludedItemsFromClient:
                 virtual_machines_type_0 = []
                 _virtual_machines_type_0 = data
                 for virtual_machines_type_0_item_data in _virtual_machines_type_0:
-                    virtual_machines_type_0_item = PolicyVirtualMachineFromClient.from_dict(
-                        virtual_machines_type_0_item_data
+                    virtual_machines_type_0_item = (
+                        PolicyVirtualMachineFromClient.from_dict(
+                            virtual_machines_type_0_item_data
+                        )
                     )
 
                     virtual_machines_type_0.append(virtual_machines_type_0_item)

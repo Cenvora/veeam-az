@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -11,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.azure_account import AzureAccount
-    from ..models.azure_account_subscription_check_result import AzureAccountSubscriptionCheckResult
+    from ..models.azure_account_subscription_check_result import (
+        AzureAccountSubscriptionCheckResult,
+    )
 
 
 T = TypeVar("T", bound="AzureAccountCheckResult")
@@ -69,9 +71,11 @@ class AzureAccountCheckResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_account import AzureAccount
-        from ..models.azure_account_subscription_check_result import AzureAccountSubscriptionCheckResult
+        from ..models.azure_account_subscription_check_result import (
+            AzureAccountSubscriptionCheckResult,
+        )
 
         d = dict(src_dict)
         _account = d.pop("account", UNSET)
@@ -86,7 +90,9 @@ class AzureAccountCheckResult:
         if _subscriptions is not UNSET:
             subscriptions = []
             for subscriptions_item_data in _subscriptions:
-                subscriptions_item = AzureAccountSubscriptionCheckResult.from_dict(subscriptions_item_data)
+                subscriptions_item = AzureAccountSubscriptionCheckResult.from_dict(
+                    subscriptions_item_data
+                )
 
                 subscriptions.append(subscriptions_item)
 

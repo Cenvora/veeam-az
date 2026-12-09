@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureEnvironment(str, Enum):
+class AzureEnvironment(StrEnum):
     CHINA = "China"
     GERMANY = "Germany"
     GLOBAL = "Global"

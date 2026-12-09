@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -119,8 +119,10 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409 | None
+):
     if response.status_code == 200:
         response_200 = PageOfRepository.from_dict(response.json())
 
@@ -148,8 +150,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -171,7 +175,9 @@ def sync_detailed(
     tenant_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
     immutability_enabled: bool | None | Unset = UNSET,
-) -> Response[PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409]:
+) -> Response[
+    PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409
+]:
     """Get Collection of Backup Repositories
 
      The HTTP GET request to the `/repositories` endpoint retrieves a list of backup repositories added
@@ -191,7 +197,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409]
@@ -230,7 +236,9 @@ def sync(
     tenant_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
     immutability_enabled: bool | None | Unset = UNSET,
-) -> PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409 | None:
+) -> (
+    PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409 | None
+):
     """Get Collection of Backup Repositories
 
      The HTTP GET request to the `/repositories` endpoint retrieves a list of backup repositories added
@@ -250,7 +258,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409
@@ -284,7 +292,9 @@ async def asyncio_detailed(
     tenant_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
     immutability_enabled: bool | None | Unset = UNSET,
-) -> Response[PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409]:
+) -> Response[
+    PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409
+]:
     """Get Collection of Backup Repositories
 
      The HTTP GET request to the `/repositories` endpoint retrieves a list of backup repositories added
@@ -304,7 +314,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409]
@@ -341,7 +351,9 @@ async def asyncio(
     tenant_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
     immutability_enabled: bool | None | Unset = UNSET,
-) -> PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409 | None:
+) -> (
+    PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409 | None
+):
     """Get Collection of Backup Repositories
 
      The HTTP GET request to the `/repositories` endpoint retrieves a list of backup repositories added
@@ -361,7 +373,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfRepository | ProblemDetails400 | ProblemDetails401 | ProblemDetails409

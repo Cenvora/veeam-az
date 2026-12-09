@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -29,8 +29,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfSlaTemplateAssignment | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfSlaTemplateAssignment
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfSlaTemplateAssignment.from_dict(response.json())
 
@@ -58,8 +64,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfSlaTemplateAssignment | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfSlaTemplateAssignment
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,7 +83,12 @@ def sync_detailed(
     template_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[PageOfSlaTemplateAssignment | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfSlaTemplateAssignment
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Policies That Have SLA Template Assigned
 
      The HTTP GET request to the `/policyTemplates/slaTemplate/{templateId}/assignedProtectionPolicies`
@@ -84,7 +100,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfSlaTemplateAssignment | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -105,7 +121,13 @@ def sync(
     template_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> PageOfSlaTemplateAssignment | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfSlaTemplateAssignment
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Policies That Have SLA Template Assigned
 
      The HTTP GET request to the `/policyTemplates/slaTemplate/{templateId}/assignedProtectionPolicies`
@@ -117,7 +139,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfSlaTemplateAssignment | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -133,7 +155,12 @@ async def asyncio_detailed(
     template_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[PageOfSlaTemplateAssignment | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfSlaTemplateAssignment
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Get Policies That Have SLA Template Assigned
 
      The HTTP GET request to the `/policyTemplates/slaTemplate/{templateId}/assignedProtectionPolicies`
@@ -145,7 +172,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfSlaTemplateAssignment | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -164,7 +191,13 @@ async def asyncio(
     template_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> PageOfSlaTemplateAssignment | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfSlaTemplateAssignment
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Policies That Have SLA Template Assigned
 
      The HTTP GET request to the `/policyTemplates/slaTemplate/{templateId}/assignedProtectionPolicies`
@@ -176,7 +209,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfSlaTemplateAssignment | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

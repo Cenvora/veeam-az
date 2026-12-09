@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -46,7 +46,7 @@ class CostEstimationFileShareTotals:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cost_estimation_total_value import CostEstimationTotalValue
 
         d = dict(src_dict)
@@ -62,7 +62,9 @@ class CostEstimationFileShareTotals:
         if isinstance(_total_snapshot_costs, Unset):
             total_snapshot_costs = UNSET
         else:
-            total_snapshot_costs = CostEstimationTotalValue.from_dict(_total_snapshot_costs)
+            total_snapshot_costs = CostEstimationTotalValue.from_dict(
+                _total_snapshot_costs
+            )
 
         cost_estimation_file_share_totals = cls(
             total_costs=total_costs,

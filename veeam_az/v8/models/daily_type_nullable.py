@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DailyTypeNullable(str, Enum):
+class DailyTypeNullable(StrEnum):
     EVERYDAY = "Everyday"
     SELECTEDDAYS = "SelectedDays"
     UNKNOWN = "Unknown"

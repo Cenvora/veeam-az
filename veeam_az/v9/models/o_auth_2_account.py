@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,7 +14,7 @@ T = TypeVar("T", bound="OAuth2Account")
 
 @_attrs_define
 class OAuth2Account:
-    r"""
+    """
     Attributes:
         id (UUID): System ID assigned in the Veeam Backup for Microsoft Azure REST API to the account used to send email
             notifications.
@@ -24,7 +24,7 @@ class OAuth2Account:
         kind (OAuth2MailServiceKind | Unset): Specifies the type of the mail server that you want to use to send email
             notifications.
         description (None | str | Unset): Description of the account.
-        tenant_id (None | str | Unset): \[Applies only if the *Microsoft* value is specified for the
+        tenant_id (None | str | Unset): \\[Applies only if the *Microsoft* value is specified for the
             `OAuth2MailServiceKind` parameter] Tenant ID obtained for the application upon registration in the Microsoft
             Azure portal.
         is_refresh_token_expired (bool | Unset): Defines whether the refresh token is expired for specified account.
@@ -84,7 +84,7 @@ class OAuth2Account:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 

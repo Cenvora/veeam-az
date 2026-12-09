@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -16,7 +16,9 @@ if TYPE_CHECKING:
     from ..models.network_security_group import NetworkSecurityGroup
     from ..models.region import Region
     from ..models.resource_group import ResourceGroup
-    from ..models.virtual_network_from_client_for_to_alternative import VirtualNetworkFromClientForToAlternative
+    from ..models.virtual_network_from_client_for_to_alternative import (
+        VirtualNetworkFromClientForToAlternative,
+    )
     from ..models.virtual_network_subnet import VirtualNetworkSubnet
 
 
@@ -159,7 +161,7 @@ class VirtualMachineToAlternativeRestoreOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.availability_set_from_client import AvailabilitySetFromClient
         from ..models.availability_zone_info import AvailabilityZoneInfo
         from ..models.azure_subscription import AzureSubscription
@@ -167,7 +169,9 @@ class VirtualMachineToAlternativeRestoreOptions:
         from ..models.network_security_group import NetworkSecurityGroup
         from ..models.region import Region
         from ..models.resource_group import ResourceGroup
-        from ..models.virtual_network_from_client_for_to_alternative import VirtualNetworkFromClientForToAlternative
+        from ..models.virtual_network_from_client_for_to_alternative import (
+            VirtualNetworkFromClientForToAlternative,
+        )
         from ..models.virtual_network_subnet import VirtualNetworkSubnet
 
         d = dict(src_dict)
@@ -216,7 +220,9 @@ class VirtualMachineToAlternativeRestoreOptions:
         if isinstance(_virtual_network, Unset):
             virtual_network = UNSET
         else:
-            virtual_network = VirtualNetworkFromClientForToAlternative.from_dict(_virtual_network)
+            virtual_network = VirtualNetworkFromClientForToAlternative.from_dict(
+                _virtual_network
+            )
 
         _subnet = d.pop("subnet", UNSET)
         subnet: VirtualNetworkSubnet | Unset
@@ -230,7 +236,9 @@ class VirtualMachineToAlternativeRestoreOptions:
         if isinstance(_network_security_group, Unset):
             network_security_group = UNSET
         else:
-            network_security_group = NetworkSecurityGroup.from_dict(_network_security_group)
+            network_security_group = NetworkSecurityGroup.from_dict(
+                _network_security_group
+            )
 
         _availability_set = d.pop("availabilitySet", UNSET)
         availability_set: AvailabilitySetFromClient | Unset
@@ -260,7 +268,9 @@ class VirtualMachineToAlternativeRestoreOptions:
         else:
             os_disk = DiskRestoreOptionsBase.from_dict(_os_disk)
 
-        def _parse_data_disks(data: object) -> list[DiskRestoreOptionsBase] | None | Unset:
+        def _parse_data_disks(
+            data: object,
+        ) -> list[DiskRestoreOptionsBase] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -271,7 +281,9 @@ class VirtualMachineToAlternativeRestoreOptions:
                 data_disks_type_0 = []
                 _data_disks_type_0 = data
                 for data_disks_type_0_item_data in _data_disks_type_0:
-                    data_disks_type_0_item = DiskRestoreOptionsBase.from_dict(data_disks_type_0_item_data)
+                    data_disks_type_0_item = DiskRestoreOptionsBase.from_dict(
+                        data_disks_type_0_item_data
+                    )
 
                     data_disks_type_0.append(data_disks_type_0_item)
 

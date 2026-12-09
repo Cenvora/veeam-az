@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CredentialsStateFilterOptions(str, Enum):
+class CredentialsStateFilterOptions(StrEnum):
     ALL = "All"
     ONLYWITHCREDENTIALS = "OnlyWithCredentials"
     ONLYWITHOUTCREDENTIALS = "OnlyWithoutCredentials"

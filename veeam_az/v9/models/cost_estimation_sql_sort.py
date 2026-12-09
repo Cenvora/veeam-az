@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CostEstimationSqlSort(str, Enum):
+class CostEstimationSqlSort(StrEnum):
     BACKUPCOSTASC = "BackupCostAsc"
     BACKUPCOSTDESC = "BackupCostDesc"
     RESOURCENAMEASC = "ResourceNameAsc"

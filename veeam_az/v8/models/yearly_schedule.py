@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -15,16 +15,16 @@ T = TypeVar("T", bound="YearlySchedule")
 
 @_attrs_define
 class YearlySchedule:
-    r"""Specifies the yearly schedule settings for the backup policy.
+    """Specifies the yearly schedule settings for the backup policy.
 
     Attributes:
         start_time (int | None | Unset): Specifies the time when the backup policy will run.
-        month (MonthNullable | Unset): \[Applies if the *SelectedDay* value is specified for the `type` parameter]
+        month (MonthNullable | Unset): \\[Applies if the *SelectedDay* value is specified for the `type` parameter]
             Specifies the ordinal number of the day of the month when the backup policy will run.
         type_ (YearlyTypeNullable | Unset): Specifies the day of the month when the backup policy will run.
-        day_of_week (DayOfWeekNullable | Unset): \[Applies if one of the *First*, *Second*, *Third*, *Fourth* or *Last*
+        day_of_week (DayOfWeekNullable | Unset): \\[Applies if one of the *First*, *Second*, *Third*, *Fourth* or *Last*
             values is specified for the `type` parameter] Specifies the days of the week when the backup policy will run.
-        day_of_month (int | None | Unset): \[Applies if the *SelectedDay* value is specified for the `type` parameter]
+        day_of_month (int | None | Unset): \\[Applies if the *SelectedDay* value is specified for the `type` parameter]
             Specifies the ordinal number of the day of the month when the backup policy will run.
         yearly_last_day (bool | None | Unset): Defines whether the backup policy must run always on last day of the
             year.
@@ -109,7 +109,7 @@ class YearlySchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_start_time(data: object) -> int | None | Unset:
@@ -167,7 +167,9 @@ class YearlySchedule:
                 return data
             return cast(int | None | Unset, data)
 
-        retention_years_count = _parse_retention_years_count(d.pop("retentionYearsCount", UNSET))
+        retention_years_count = _parse_retention_years_count(
+            d.pop("retentionYearsCount", UNSET)
+        )
 
         def _parse_target_repository_id(data: object) -> None | str | Unset:
             if data is None:
@@ -176,7 +178,9 @@ class YearlySchedule:
                 return data
             return cast(None | str | Unset, data)
 
-        target_repository_id = _parse_target_repository_id(d.pop("targetRepositoryId", UNSET))
+        target_repository_id = _parse_target_repository_id(
+            d.pop("targetRepositoryId", UNSET)
+        )
 
         yearly_schedule = cls(
             start_time=start_time,

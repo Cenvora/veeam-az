@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -34,8 +34,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfJobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfJobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     if response.status_code == 202:
         response_202 = PageOfJobSession.from_dict(response.json())
 
@@ -68,8 +75,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfJobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfJobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,7 +95,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ManualSnapshotRequest,
-) -> Response[PageOfJobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+) -> Response[
+    PageOfJobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+]:
     """Create Snapshots of Azure VMs
 
      The HTTP POST request to the `/virtualMachines/takeSnapshot` endpoint creates snapshots of the
@@ -93,7 +112,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfJobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -114,7 +133,14 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ManualSnapshotRequest,
-) -> PageOfJobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+) -> (
+    PageOfJobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     """Create Snapshots of Azure VMs
 
      The HTTP POST request to the `/virtualMachines/takeSnapshot` endpoint creates snapshots of the
@@ -125,7 +151,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfJobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
@@ -141,7 +167,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ManualSnapshotRequest,
-) -> Response[PageOfJobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+) -> Response[
+    PageOfJobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+]:
     """Create Snapshots of Azure VMs
 
      The HTTP POST request to the `/virtualMachines/takeSnapshot` endpoint creates snapshots of the
@@ -152,7 +184,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfJobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -171,7 +203,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ManualSnapshotRequest,
-) -> PageOfJobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+) -> (
+    PageOfJobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     """Create Snapshots of Azure VMs
 
      The HTTP POST request to the `/virtualMachines/takeSnapshot` endpoint creates snapshots of the
@@ -182,7 +221,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfJobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415

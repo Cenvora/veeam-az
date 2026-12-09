@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PolicyExpansion(str, Enum):
+class PolicyExpansion(StrEnum):
     ALL = "All"
     EXCLUDEDRESOURCES = "ExcludedResources"
     LASTBACKUPSESSION = "LastBackupSession"

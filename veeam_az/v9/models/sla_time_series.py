@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -42,7 +42,7 @@ class SlaTimeSeries:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sla_time_series_point import SlaTimeSeriesPoint
 
         d = dict(src_dict)
@@ -51,7 +51,9 @@ class SlaTimeSeries:
         if _sla_time_series_point is not UNSET:
             sla_time_series_point = []
             for sla_time_series_point_item_data in _sla_time_series_point:
-                sla_time_series_point_item = SlaTimeSeriesPoint.from_dict(sla_time_series_point_item_data)
+                sla_time_series_point_item = SlaTimeSeriesPoint.from_dict(
+                    sla_time_series_point_item_data
+                )
 
                 sla_time_series_point.append(sla_time_series_point_item)
 

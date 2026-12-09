@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StandardAccountKind(str, Enum):
+class StandardAccountKind(StrEnum):
     DATABASE = "Database"
     SMTP = "Smtp"
     UNKNOWN = "Unknown"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -44,7 +44,7 @@ class MongoDbRestorableSubresource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mongo_db_throughput_settings import MongoDbThroughputSettings
 
         d = dict(src_dict)
@@ -55,7 +55,9 @@ class MongoDbRestorableSubresource:
         if isinstance(_throughput_settings, Unset):
             throughput_settings = UNSET
         else:
-            throughput_settings = MongoDbThroughputSettings.from_dict(_throughput_settings)
+            throughput_settings = MongoDbThroughputSettings.from_dict(
+                _throughput_settings
+            )
 
         mongo_db_restorable_subresource = cls(
             name=name,

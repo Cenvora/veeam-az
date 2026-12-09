@@ -1,12 +1,16 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.cost_estimation_cosmos_db_policy_from_client import CostEstimationCosmosDbPolicyFromClient
-from ...models.page_of_cost_estimation_cosmos_db_item import PageOfCostEstimationCosmosDbItem
+from ...models.cost_estimation_cosmos_db_policy_from_client import (
+    CostEstimationCosmosDbPolicyFromClient,
+)
+from ...models.page_of_cost_estimation_cosmos_db_item import (
+    PageOfCostEstimationCosmosDbItem,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -53,7 +57,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     PageOfCostEstimationCosmosDbItem
     | ProblemDetails400
@@ -94,9 +98,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    PageOfCostEstimationCosmosDbItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+    PageOfCostEstimationCosmosDbItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -114,7 +122,11 @@ def sync_detailed(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
 ) -> Response[
-    PageOfCostEstimationCosmosDbItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+    PageOfCostEstimationCosmosDbItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
 ]:
     """Calculate Estimated Cost of Cosmos DB Backup Policy
 
@@ -129,7 +141,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCostEstimationCosmosDbItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -177,7 +189,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCostEstimationCosmosDbItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
@@ -200,7 +212,11 @@ async def asyncio_detailed(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
 ) -> Response[
-    PageOfCostEstimationCosmosDbItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+    PageOfCostEstimationCosmosDbItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
 ]:
     """Calculate Estimated Cost of Cosmos DB Backup Policy
 
@@ -215,7 +231,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCostEstimationCosmosDbItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -261,7 +277,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCostEstimationCosmosDbItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415

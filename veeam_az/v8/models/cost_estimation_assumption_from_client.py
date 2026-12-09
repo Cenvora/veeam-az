@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +13,14 @@ T = TypeVar("T", bound="CostEstimationAssumptionFromClient")
 
 @_attrs_define
 class CostEstimationAssumptionFromClient:
-    r"""\[Optional assumptions about protected items] Specifies average daily churn and expected disk occupy ratio.
+    """\\[Optional assumptions about protected items] Specifies average daily churn and expected disk occupy ratio.
 
     Attributes:
-        daily_churn (float | None | Unset): \[Daily churn of protected item] The portion of data which is changed during
-            one day (value 0 - 1 means 0 - 100%).
-        disk_occupied_size_ratio (float | None | Unset): \[Ratio of occupied disk space] valid values are between 0 and
+        daily_churn (float | None | Unset): \\[Daily churn of protected item] The portion of data which is changed
+            during one day (value 0 - 1 means 0 - 100%).
+        disk_occupied_size_ratio (float | None | Unset): \\[Ratio of occupied disk space] valid values are between 0 and
             1. 0 means no data at disk, 1 means full disk).
-        data_compression_ratio (float | None | Unset): \[Ratio how much are data on disk compressible] valid values are
+        data_compression_ratio (float | None | Unset): \\[Ratio how much are data on disk compressible] valid values are
             between 0 and 1. 0 means that data can be compress practically to 0 percent of original, 1 means compression
             will not make data smaller of all).
     """
@@ -62,7 +62,7 @@ class CostEstimationAssumptionFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_daily_churn(data: object) -> float | None | Unset:
@@ -81,7 +81,9 @@ class CostEstimationAssumptionFromClient:
                 return data
             return cast(float | None | Unset, data)
 
-        disk_occupied_size_ratio = _parse_disk_occupied_size_ratio(d.pop("diskOccupiedSizeRatio", UNSET))
+        disk_occupied_size_ratio = _parse_disk_occupied_size_ratio(
+            d.pop("diskOccupiedSizeRatio", UNSET)
+        )
 
         def _parse_data_compression_ratio(data: object) -> float | None | Unset:
             if data is None:
@@ -90,7 +92,9 @@ class CostEstimationAssumptionFromClient:
                 return data
             return cast(float | None | Unset, data)
 
-        data_compression_ratio = _parse_data_compression_ratio(d.pop("dataCompressionRatio", UNSET))
+        data_compression_ratio = _parse_data_compression_ratio(
+            d.pop("dataCompressionRatio", UNSET)
+        )
 
         cost_estimation_assumption_from_client = cls(
             daily_churn=daily_churn,

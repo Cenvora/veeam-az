@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbContinuousRestorePointExpansion(str, Enum):
+class CosmosDbContinuousRestorePointExpansion(StrEnum):
     NONE = "None"
     VBRBACKUP = "VbrBackup"
 

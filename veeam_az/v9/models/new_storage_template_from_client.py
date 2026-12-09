@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.storage_template_configuration_from_client import StorageTemplateConfigurationFromClient
+    from ..models.storage_template_configuration_from_client import (
+        StorageTemplateConfigurationFromClient,
+    )
 
 
 T = TypeVar("T", bound="NewStorageTemplateFromClient")
@@ -52,8 +54,10 @@ class NewStorageTemplateFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.storage_template_configuration_from_client import StorageTemplateConfigurationFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.storage_template_configuration_from_client import (
+            StorageTemplateConfigurationFromClient,
+        )
 
         d = dict(src_dict)
         name = d.pop("name", UNSET)
@@ -65,7 +69,9 @@ class NewStorageTemplateFromClient:
         if isinstance(_storage_configuration, Unset):
             storage_configuration = UNSET
         else:
-            storage_configuration = StorageTemplateConfigurationFromClient.from_dict(_storage_configuration)
+            storage_configuration = StorageTemplateConfigurationFromClient.from_dict(
+                _storage_configuration
+            )
 
         new_storage_template_from_client = cls(
             name=name,

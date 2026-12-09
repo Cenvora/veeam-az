@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.vnet_policy_azure_account import VnetPolicyAzureAccount
-    from ..models.vnet_policy_azure_subscription_with_policies import VnetPolicyAzureSubscriptionWithPolicies
+    from ..models.vnet_policy_azure_subscription_with_policies import (
+        VnetPolicyAzureSubscriptionWithPolicies,
+    )
 
 
 T = TypeVar("T", bound="VnetPolicyAutoDiscoveredProtectedResources")
@@ -29,7 +31,9 @@ class VnetPolicyAutoDiscoveredProtectedResources:
     """
 
     azure_account: VnetPolicyAzureAccount | Unset = UNSET
-    subscriptions_with_policies: list[VnetPolicyAzureSubscriptionWithPolicies] | Unset = UNSET
+    subscriptions_with_policies: (
+        list[VnetPolicyAzureSubscriptionWithPolicies] | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,8 +44,12 @@ class VnetPolicyAutoDiscoveredProtectedResources:
         subscriptions_with_policies: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.subscriptions_with_policies, Unset):
             subscriptions_with_policies = []
-            for subscriptions_with_policies_item_data in self.subscriptions_with_policies:
-                subscriptions_with_policies_item = subscriptions_with_policies_item_data.to_dict()
+            for (
+                subscriptions_with_policies_item_data
+            ) in self.subscriptions_with_policies:
+                subscriptions_with_policies_item = (
+                    subscriptions_with_policies_item_data.to_dict()
+                )
                 subscriptions_with_policies.append(subscriptions_with_policies_item)
 
         field_dict: dict[str, Any] = {}
@@ -55,9 +63,11 @@ class VnetPolicyAutoDiscoveredProtectedResources:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vnet_policy_azure_account import VnetPolicyAzureAccount
-        from ..models.vnet_policy_azure_subscription_with_policies import VnetPolicyAzureSubscriptionWithPolicies
+        from ..models.vnet_policy_azure_subscription_with_policies import (
+            VnetPolicyAzureSubscriptionWithPolicies,
+        )
 
         d = dict(src_dict)
         _azure_account = d.pop("azureAccount", UNSET)
@@ -68,12 +78,16 @@ class VnetPolicyAutoDiscoveredProtectedResources:
             azure_account = VnetPolicyAzureAccount.from_dict(_azure_account)
 
         _subscriptions_with_policies = d.pop("subscriptionsWithPolicies", UNSET)
-        subscriptions_with_policies: list[VnetPolicyAzureSubscriptionWithPolicies] | Unset = UNSET
+        subscriptions_with_policies: (
+            list[VnetPolicyAzureSubscriptionWithPolicies] | Unset
+        ) = UNSET
         if _subscriptions_with_policies is not UNSET:
             subscriptions_with_policies = []
             for subscriptions_with_policies_item_data in _subscriptions_with_policies:
-                subscriptions_with_policies_item = VnetPolicyAzureSubscriptionWithPolicies.from_dict(
-                    subscriptions_with_policies_item_data
+                subscriptions_with_policies_item = (
+                    VnetPolicyAzureSubscriptionWithPolicies.from_dict(
+                        subscriptions_with_policies_item_data
+                    )
                 )
 
                 subscriptions_with_policies.append(subscriptions_with_policies_item)

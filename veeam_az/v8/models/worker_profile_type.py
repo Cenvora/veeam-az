@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerProfileType(str, Enum):
+class WorkerProfileType(StrEnum):
     ARCHIVE = "Archive"
     LARGE = "Large"
     MEDIUM = "Medium"

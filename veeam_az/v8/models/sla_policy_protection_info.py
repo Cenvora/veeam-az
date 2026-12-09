@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,11 +17,11 @@ T = TypeVar("T", bound="SlaPolicyProtectionInfo")
 
 @_attrs_define
 class SlaPolicyProtectionInfo:
-    r"""
+    """
     Attributes:
         tenant_id (UUID):
         service_account_id (UUID):
-        selected_items (PolicyBackupItemsFromClient): \[Applies if the *SelectedItems* value is specified for the
+        selected_items (PolicyBackupItemsFromClient): \\[Applies if the *SelectedItems* value is specified for the
             `backupType` parameter] Specifies Azure resources to protect by the backup policy.
         backup_type (BackupType):
     """
@@ -54,7 +54,7 @@ class SlaPolicyProtectionInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.policy_backup_items_from_client import PolicyBackupItemsFromClient
 
         d = dict(src_dict)

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbBackupDestination(str, Enum):
+class CosmosDbBackupDestination(StrEnum):
     AZUREBLOB = "AzureBlob"
     MANUALBACKUP = "ManualBackup"
     UNKNOWN = "Unknown"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -9,7 +9,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.daily_report_settings import DailyReportSettings
-    from ..models.event_email_notification_settings import EventEmailNotificationSettings
+    from ..models.event_email_notification_settings import (
+        EventEmailNotificationSettings,
+    )
     from ..models.smtp_settings import SmtpSettings
 
 
@@ -109,9 +111,11 @@ class EmailNotificationSettingsObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.daily_report_settings import DailyReportSettings
-        from ..models.event_email_notification_settings import EventEmailNotificationSettings
+        from ..models.event_email_notification_settings import (
+            EventEmailNotificationSettings,
+        )
         from ..models.smtp_settings import SmtpSettings
 
         d = dict(src_dict)
@@ -129,7 +133,9 @@ class EmailNotificationSettingsObject:
                 return data
             return cast(bool | None | Unset, data)
 
-        notifications_enabled = _parse_notifications_enabled(d.pop("notificationsEnabled", UNSET))
+        notifications_enabled = _parse_notifications_enabled(
+            d.pop("notificationsEnabled", UNSET)
+        )
 
         def _parse_from_(data: object) -> None | str | Unset:
             if data is None:
@@ -172,14 +178,18 @@ class EmailNotificationSettingsObject:
         if isinstance(_daily_report_settings, Unset):
             daily_report_settings = UNSET
         else:
-            daily_report_settings = DailyReportSettings.from_dict(_daily_report_settings)
+            daily_report_settings = DailyReportSettings.from_dict(
+                _daily_report_settings
+            )
 
         _email_notification_settings = d.pop("emailNotificationSettings", UNSET)
         email_notification_settings: EventEmailNotificationSettings | Unset
         if isinstance(_email_notification_settings, Unset):
             email_notification_settings = UNSET
         else:
-            email_notification_settings = EventEmailNotificationSettings.from_dict(_email_notification_settings)
+            email_notification_settings = EventEmailNotificationSettings.from_dict(
+                _email_notification_settings
+            )
 
         email_notification_settings_object = cls(
             smtp_settings=smtp_settings,

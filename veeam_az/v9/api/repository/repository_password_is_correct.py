@@ -2,11 +2,13 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.async_operation_of_nullable_boolean import AsyncOperationOfNullableBoolean
+from ...models.async_operation_of_nullable_boolean import (
+    AsyncOperationOfNullableBoolean,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_404 import ProblemDetails404
@@ -39,7 +41,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     AsyncOperationOfNullableBoolean
     | ProblemDetails400
@@ -91,7 +93,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
     AsyncOperationOfNullableBoolean
     | ProblemDetails400
@@ -134,7 +136,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfNullableBoolean | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails415 | ProblemDetails429 | bool]
@@ -178,7 +180,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfNullableBoolean | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails415 | ProblemDetails429 | bool
@@ -216,7 +218,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfNullableBoolean | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails415 | ProblemDetails429 | bool]
@@ -258,7 +260,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfNullableBoolean | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails415 | ProblemDetails429 | bool

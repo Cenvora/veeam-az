@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FileShareBackupDestinationFilterOptions(str, Enum):
+class FileShareBackupDestinationFilterOptions(StrEnum):
     IMPORTEDSNAPSHOT = "ImportedSnapshot"
     MANUALSNAPSHOT = "ManualSnapshot"
     SNAPSHOT = "Snapshot"

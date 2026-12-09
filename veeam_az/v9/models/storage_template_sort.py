@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StorageTemplateSort(str, Enum):
+class StorageTemplateSort(StrEnum):
     ARCHIVEENABLEDASC = "ArchiveEnabledAsc"
     ARCHIVEENABLEDDESC = "ArchiveEnabledDesc"
     BACKUPSENABLEDASC = "BackupsEnabledAsc"

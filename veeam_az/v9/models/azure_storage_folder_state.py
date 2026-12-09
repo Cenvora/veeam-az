@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureStorageFolderState(str, Enum):
+class AzureStorageFolderState(StrEnum):
     CONTAINSREPOSITORY = "ContainsRepository"
     EMPTY = "Empty"
     NOTEMPTY = "NotEmpty"

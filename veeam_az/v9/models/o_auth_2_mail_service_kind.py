@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class OAuth2MailServiceKind(str, Enum):
+class OAuth2MailServiceKind(StrEnum):
     GOOGLE = "Google"
     MICROSOFT = "Microsoft"
     UNKNOWN = "Unknown"

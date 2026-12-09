@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DailyType(str, Enum):
+class DailyType(StrEnum):
     EVERYDAY = "Everyday"
     SELECTEDDAYS = "SelectedDays"
     UNKNOWN = "Unknown"

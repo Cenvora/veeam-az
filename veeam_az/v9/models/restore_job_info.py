@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -12,7 +12,7 @@ T = TypeVar("T", bound="RestoreJobInfo")
 
 @_attrs_define
 class RestoreJobInfo:
-    r"""\[Applies only if restore operation is performed for the backup policy] Restore settings configured for the backup
+    """\\[Applies only if restore operation is performed for the backup policy] Restore settings configured for the backup
     policy.
 
         Attributes:
@@ -47,7 +47,7 @@ class RestoreJobInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_reason(data: object) -> None | str | Unset:
@@ -66,7 +66,9 @@ class RestoreJobInfo:
                 return data
             return cast(None | str | Unset, data)
 
-        backup_policy_display_name = _parse_backup_policy_display_name(d.pop("backupPolicyDisplayName", UNSET))
+        backup_policy_display_name = _parse_backup_policy_display_name(
+            d.pop("backupPolicyDisplayName", UNSET)
+        )
 
         restore_job_info = cls(
             reason=reason,

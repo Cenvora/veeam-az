@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SlaComplianceStatusFilter(str, Enum):
+class SlaComplianceStatusFilter(StrEnum):
     ALL = "All"
     METSLA = "MetSla"
     MISSEDSLA = "MissedSla"

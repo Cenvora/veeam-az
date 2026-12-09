@@ -2,18 +2,19 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.job_status import JobStatus
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.async_operation_of_sql_server_links import AsyncOperationOfSqlServerLinks
+    from ..models.async_operation_of_sql_server_links import (
+        AsyncOperationOfSqlServerLinks,
+    )
     from ..models.problem_details import ProblemDetails
     from ..models.sql_server import SqlServer
 
@@ -23,13 +24,14 @@ T = TypeVar("T", bound="AsyncOperationOfSqlServer")
 
 @_attrs_define
 class AsyncOperationOfSqlServer:
-    r"""Information on the session.
+    """Information on the session.
 
     Attributes:
         id (UUID): System ID assigned to the session in the Veeam Backup for Microsoft Azure REST API.
         start_time (datetime.datetime): Date and time when the session started.
         status (JobStatus): Specifies the status of the performed session.
-        error (ProblemDetails | Unset): \[Applies only if the session completes with an error] Information on the error.
+        error (ProblemDetails | Unset): \\[Applies only if the session completes with an error] Information on the
+            error.
         field_links (AsyncOperationOfSqlServerLinks | Unset): URLs of operations where the properties obtained in the
             response can be used as an input.
         result (SqlServer | Unset): Information on an Azure SQL Server.
@@ -81,15 +83,17 @@ class AsyncOperationOfSqlServer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.async_operation_of_sql_server_links import AsyncOperationOfSqlServerLinks
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.async_operation_of_sql_server_links import (
+            AsyncOperationOfSqlServerLinks,
+        )
         from ..models.problem_details import ProblemDetails
         from ..models.sql_server import SqlServer
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
-        start_time = isoparse(d.pop("startTime"))
+        start_time = datetime.datetime.fromisoformat(d.pop("startTime"))
 
         status = JobStatus(d.pop("status"))
 

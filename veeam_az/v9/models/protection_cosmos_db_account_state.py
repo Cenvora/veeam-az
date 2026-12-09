@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -77,7 +77,7 @@ class ProtectionCosmosDbAccountState:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_restore_point_count(data: object) -> int | None:
@@ -89,7 +89,9 @@ class ProtectionCosmosDbAccountState:
 
         data_retrieval_status = DataRetrievalStatus(d.pop("dataRetrievalStatus"))
 
-        def _parse_destinations(data: object) -> list[CosmosDbBackupDestination] | None | Unset:
+        def _parse_destinations(
+            data: object,
+        ) -> list[CosmosDbBackupDestination] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -100,7 +102,9 @@ class ProtectionCosmosDbAccountState:
                 destinations_type_0 = []
                 _destinations_type_0 = data
                 for destinations_type_0_item_data in _destinations_type_0:
-                    destinations_type_0_item = CosmosDbBackupDestination(destinations_type_0_item_data)
+                    destinations_type_0_item = CosmosDbBackupDestination(
+                        destinations_type_0_item_data
+                    )
 
                     destinations_type_0.append(destinations_type_0_item)
 
@@ -111,7 +115,9 @@ class ProtectionCosmosDbAccountState:
 
         destinations = _parse_destinations(d.pop("destinations", UNSET))
 
-        def _parse_storage_tiers(data: object) -> list[StorageTierNullable] | None | Unset:
+        def _parse_storage_tiers(
+            data: object,
+        ) -> list[StorageTierNullable] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -122,7 +128,9 @@ class ProtectionCosmosDbAccountState:
                 storage_tiers_type_0 = []
                 _storage_tiers_type_0 = data
                 for storage_tiers_type_0_item_data in _storage_tiers_type_0:
-                    storage_tiers_type_0_item = StorageTierNullable(storage_tiers_type_0_item_data)
+                    storage_tiers_type_0_item = StorageTierNullable(
+                        storage_tiers_type_0_item_data
+                    )
 
                     storage_tiers_type_0.append(storage_tiers_type_0_item)
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,9 +13,15 @@ if TYPE_CHECKING:
     from ..models.check_response_azure_accounts import CheckResponseAzureAccounts
     from ..models.check_response_portal_users import CheckResponsePortalUsers
     from ..models.check_response_repositories import CheckResponseRepositories
-    from ..models.check_response_repository_encryption import CheckResponseRepositoryEncryption
-    from ..models.check_response_repository_ownership import CheckResponseRepositoryOwnership
-    from ..models.check_response_worker_configurations import CheckResponseWorkerConfigurations
+    from ..models.check_response_repository_encryption import (
+        CheckResponseRepositoryEncryption,
+    )
+    from ..models.check_response_repository_ownership import (
+        CheckResponseRepositoryOwnership,
+    )
+    from ..models.check_response_worker_configurations import (
+        CheckResponseWorkerConfigurations,
+    )
 
 
 T = TypeVar("T", bound="CheckResponse")
@@ -97,13 +103,19 @@ class CheckResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.check_response_azure_accounts import CheckResponseAzureAccounts
         from ..models.check_response_portal_users import CheckResponsePortalUsers
         from ..models.check_response_repositories import CheckResponseRepositories
-        from ..models.check_response_repository_encryption import CheckResponseRepositoryEncryption
-        from ..models.check_response_repository_ownership import CheckResponseRepositoryOwnership
-        from ..models.check_response_worker_configurations import CheckResponseWorkerConfigurations
+        from ..models.check_response_repository_encryption import (
+            CheckResponseRepositoryEncryption,
+        )
+        from ..models.check_response_repository_ownership import (
+            CheckResponseRepositoryOwnership,
+        )
+        from ..models.check_response_worker_configurations import (
+            CheckResponseWorkerConfigurations,
+        )
 
         d = dict(src_dict)
         _missing_roles = d.pop("missingRoles", UNSET)
@@ -118,7 +130,9 @@ class CheckResponse:
         if isinstance(_worker_configuration, Unset):
             worker_configuration = UNSET
         else:
-            worker_configuration = CheckResponseWorkerConfigurations.from_dict(_worker_configuration)
+            worker_configuration = CheckResponseWorkerConfigurations.from_dict(
+                _worker_configuration
+            )
 
         _repositories = d.pop("repositories", UNSET)
         repositories: CheckResponseRepositories | Unset
@@ -132,14 +146,18 @@ class CheckResponse:
         if isinstance(_repository_ownership, Unset):
             repository_ownership = UNSET
         else:
-            repository_ownership = CheckResponseRepositoryOwnership.from_dict(_repository_ownership)
+            repository_ownership = CheckResponseRepositoryOwnership.from_dict(
+                _repository_ownership
+            )
 
         _repository_encryption = d.pop("repositoryEncryption", UNSET)
         repository_encryption: CheckResponseRepositoryEncryption | Unset
         if isinstance(_repository_encryption, Unset):
             repository_encryption = UNSET
         else:
-            repository_encryption = CheckResponseRepositoryEncryption.from_dict(_repository_encryption)
+            repository_encryption = CheckResponseRepositoryEncryption.from_dict(
+                _repository_encryption
+            )
 
         _mfa_users = d.pop("mfaUsers", UNSET)
         mfa_users: CheckResponsePortalUsers | Unset

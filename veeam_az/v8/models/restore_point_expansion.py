@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RestorePointExpansion(str, Enum):
+class RestorePointExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     REPOSITORYNAME = "RepositoryName"

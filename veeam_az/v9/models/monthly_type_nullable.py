@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MonthlyTypeNullable(str, Enum):
+class MonthlyTypeNullable(StrEnum):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

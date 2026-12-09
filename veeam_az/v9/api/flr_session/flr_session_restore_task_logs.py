@@ -3,12 +3,16 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.flr_session_restore_task_logs_request import FlrSessionRestoreTaskLogsRequest
-from ...models.flr_session_restore_task_logs_response import FlrSessionRestoreTaskLogsResponse
+from ...models.flr_session_restore_task_logs_request import (
+    FlrSessionRestoreTaskLogsRequest,
+)
+from ...models.flr_session_restore_task_logs_response import (
+    FlrSessionRestoreTaskLogsResponse,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -52,7 +56,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     FlrSessionRestoreTaskLogsResponse
     | ProblemDetails400
@@ -93,9 +97,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    FlrSessionRestoreTaskLogsResponse | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    FlrSessionRestoreTaskLogsResponse
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -114,7 +122,11 @@ def sync_detailed(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
 ) -> Response[
-    FlrSessionRestoreTaskLogsResponse | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    FlrSessionRestoreTaskLogsResponse
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     """Get Restore Logs
 
@@ -131,7 +143,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[FlrSessionRestoreTaskLogsResponse | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -183,7 +195,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         FlrSessionRestoreTaskLogsResponse | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -208,7 +220,11 @@ async def asyncio_detailed(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
 ) -> Response[
-    FlrSessionRestoreTaskLogsResponse | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    FlrSessionRestoreTaskLogsResponse
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     """Get Restore Logs
 
@@ -225,7 +241,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[FlrSessionRestoreTaskLogsResponse | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -275,7 +291,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         FlrSessionRestoreTaskLogsResponse | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

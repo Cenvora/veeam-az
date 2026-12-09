@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CertificateType(str, Enum):
+class CertificateType(StrEnum):
     WEBSERVER = "WebServer"
     WORKER = "Worker"
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FlrSessionRestoreTaskLogItemStatus(str, Enum):
+class FlrSessionRestoreTaskLogItemStatus(StrEnum):
     CANCELLED = "Cancelled"
     ERROR = "Error"
     PENDING = "Pending"

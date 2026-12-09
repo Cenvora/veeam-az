@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MonthNullable(str, Enum):
+class MonthNullable(StrEnum):
     APRIL = "April"
     AUGUST = "August"
     DECEMBER = "December"

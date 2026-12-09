@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.azure_account_cloud_state_nullable import AzureAccountCloudStateNullable
 from ..models.azure_account_origin import AzureAccountOrigin
@@ -206,8 +205,12 @@ class AzureAccount:
             azure_permissions_state = UNSET
         elif isinstance(self.azure_permissions_state, list):
             azure_permissions_state = []
-            for azure_permissions_state_type_0_item_data in self.azure_permissions_state:
-                azure_permissions_state_type_0_item = azure_permissions_state_type_0_item_data.value
+            for (
+                azure_permissions_state_type_0_item_data
+            ) in self.azure_permissions_state:
+                azure_permissions_state_type_0_item = (
+                    azure_permissions_state_type_0_item_data.value
+                )
                 azure_permissions_state.append(azure_permissions_state_type_0_item)
 
         else:
@@ -217,17 +220,25 @@ class AzureAccount:
         if isinstance(self.azure_permissions_state_check_time_utc, Unset):
             azure_permissions_state_check_time_utc = UNSET
         elif isinstance(self.azure_permissions_state_check_time_utc, datetime.datetime):
-            azure_permissions_state_check_time_utc = self.azure_permissions_state_check_time_utc.isoformat()
+            azure_permissions_state_check_time_utc = (
+                self.azure_permissions_state_check_time_utc.isoformat()
+            )
         else:
-            azure_permissions_state_check_time_utc = self.azure_permissions_state_check_time_utc
+            azure_permissions_state_check_time_utc = (
+                self.azure_permissions_state_check_time_utc
+            )
 
         subscription_id_for_worker_deployment: None | str | Unset
         if isinstance(self.subscription_id_for_worker_deployment, Unset):
             subscription_id_for_worker_deployment = UNSET
         elif isinstance(self.subscription_id_for_worker_deployment, UUID):
-            subscription_id_for_worker_deployment = str(self.subscription_id_for_worker_deployment)
+            subscription_id_for_worker_deployment = str(
+                self.subscription_id_for_worker_deployment
+            )
         else:
-            subscription_id_for_worker_deployment = self.subscription_id_for_worker_deployment
+            subscription_id_for_worker_deployment = (
+                self.subscription_id_for_worker_deployment
+            )
 
         field_links: dict[str, Any] | None | Unset
         if isinstance(self.field_links, Unset):
@@ -281,16 +292,20 @@ class AzureAccount:
         if azure_permissions_state is not UNSET:
             field_dict["azurePermissionsState"] = azure_permissions_state
         if azure_permissions_state_check_time_utc is not UNSET:
-            field_dict["azurePermissionsStateCheckTimeUtc"] = azure_permissions_state_check_time_utc
+            field_dict["azurePermissionsStateCheckTimeUtc"] = (
+                azure_permissions_state_check_time_utc
+            )
         if subscription_id_for_worker_deployment is not UNSET:
-            field_dict["subscriptionIdForWorkerDeployment"] = subscription_id_for_worker_deployment
+            field_dict["subscriptionIdForWorkerDeployment"] = (
+                subscription_id_for_worker_deployment
+            )
         if field_links is not UNSET:
             field_dict["_links"] = field_links
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
         d = dict(src_dict)
@@ -318,7 +333,9 @@ class AzureAccount:
                 return data
             return cast(None | str | Unset, data)
 
-        application_certificate_name = _parse_application_certificate_name(d.pop("applicationCertificateName", UNSET))
+        application_certificate_name = _parse_application_certificate_name(
+            d.pop("applicationCertificateName", UNSET)
+        )
 
         def _parse_name(data: object) -> None | str | Unset:
             if data is None:
@@ -378,7 +395,7 @@ class AzureAccount:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expiration_date_type_0 = isoparse(data)
+                expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expiration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -438,7 +455,9 @@ class AzureAccount:
                 purposes_type_0 = []
                 _purposes_type_0 = data
                 for purposes_type_0_item_data in _purposes_type_0:
-                    purposes_type_0_item = AzureAccountPurpose(purposes_type_0_item_data)
+                    purposes_type_0_item = AzureAccountPurpose(
+                        purposes_type_0_item_data
+                    )
 
                     purposes_type_0.append(purposes_type_0_item)
 
@@ -456,7 +475,9 @@ class AzureAccount:
                 return data
             return cast(None | str | Unset, data)
 
-        management_group_id = _parse_management_group_id(d.pop("managementGroupId", UNSET))
+        management_group_id = _parse_management_group_id(
+            d.pop("managementGroupId", UNSET)
+        )
 
         def _parse_management_group_name(data: object) -> None | str | Unset:
             if data is None:
@@ -465,13 +486,17 @@ class AzureAccount:
                 return data
             return cast(None | str | Unset, data)
 
-        management_group_name = _parse_management_group_name(d.pop("managementGroupName", UNSET))
+        management_group_name = _parse_management_group_name(
+            d.pop("managementGroupName", UNSET)
+        )
 
         subscription_ids = cast(list[str], d.pop("subscriptionIds", UNSET))
 
         selected_for_workermanagement = d.pop("selectedForWorkermanagement", UNSET)
 
-        def _parse_azure_permissions_state(data: object) -> list[AzureAccountPermissionsState] | None | Unset:
+        def _parse_azure_permissions_state(
+            data: object,
+        ) -> list[AzureAccountPermissionsState] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -481,21 +506,29 @@ class AzureAccount:
                     raise TypeError()
                 azure_permissions_state_type_0 = []
                 _azure_permissions_state_type_0 = data
-                for azure_permissions_state_type_0_item_data in _azure_permissions_state_type_0:
+                for (
+                    azure_permissions_state_type_0_item_data
+                ) in _azure_permissions_state_type_0:
                     azure_permissions_state_type_0_item = AzureAccountPermissionsState(
                         azure_permissions_state_type_0_item_data
                     )
 
-                    azure_permissions_state_type_0.append(azure_permissions_state_type_0_item)
+                    azure_permissions_state_type_0.append(
+                        azure_permissions_state_type_0_item
+                    )
 
                 return azure_permissions_state_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[AzureAccountPermissionsState] | None | Unset, data)
 
-        azure_permissions_state = _parse_azure_permissions_state(d.pop("azurePermissionsState", UNSET))
+        azure_permissions_state = _parse_azure_permissions_state(
+            d.pop("azurePermissionsState", UNSET)
+        )
 
-        def _parse_azure_permissions_state_check_time_utc(data: object) -> datetime.datetime | None | Unset:
+        def _parse_azure_permissions_state_check_time_utc(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -503,18 +536,24 @@ class AzureAccount:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                azure_permissions_state_check_time_utc_type_0 = isoparse(data)
+                azure_permissions_state_check_time_utc_type_0 = (
+                    datetime.datetime.fromisoformat(data)
+                )
 
                 return azure_permissions_state_check_time_utc_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        azure_permissions_state_check_time_utc = _parse_azure_permissions_state_check_time_utc(
-            d.pop("azurePermissionsStateCheckTimeUtc", UNSET)
+        azure_permissions_state_check_time_utc = (
+            _parse_azure_permissions_state_check_time_utc(
+                d.pop("azurePermissionsStateCheckTimeUtc", UNSET)
+            )
         )
 
-        def _parse_subscription_id_for_worker_deployment(data: object) -> None | Unset | UUID:
+        def _parse_subscription_id_for_worker_deployment(
+            data: object,
+        ) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -529,8 +568,10 @@ class AzureAccount:
                 pass
             return cast(None | Unset | UUID, data)
 
-        subscription_id_for_worker_deployment = _parse_subscription_id_for_worker_deployment(
-            d.pop("subscriptionIdForWorkerDeployment", UNSET)
+        subscription_id_for_worker_deployment = (
+            _parse_subscription_id_for_worker_deployment(
+                d.pop("subscriptionIdForWorkerDeployment", UNSET)
+            )
         )
 
         def _parse_field_links(data: object) -> LinksDictionaryType0 | None | Unset:
@@ -541,7 +582,9 @@ class AzureAccount:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,10 +15,10 @@ T = TypeVar("T", bound="GrantPermissionsResult")
 
 @_attrs_define
 class GrantPermissionsResult:
-    r"""Result of the performed operation.
+    """Result of the performed operation.
 
     Attributes:
-        azure_permissions_update (AzurePermissionsUpdate): \[Applies if any permissions of the account must be updated]
+        azure_permissions_update (AzurePermissionsUpdate): \\[Applies if any permissions of the account must be updated]
             Information on the update of the account permissions.
     """
 
@@ -39,11 +39,13 @@ class GrantPermissionsResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_permissions_update import AzurePermissionsUpdate
 
         d = dict(src_dict)
-        azure_permissions_update = AzurePermissionsUpdate.from_dict(d.pop("azurePermissionsUpdate"))
+        azure_permissions_update = AzurePermissionsUpdate.from_dict(
+            d.pop("azurePermissionsUpdate")
+        )
 
         grant_permissions_result = cls(
             azure_permissions_update=azure_permissions_update,

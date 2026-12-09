@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class JobStatusNullable(str, Enum):
+class JobStatusNullable(StrEnum):
     CANCELED = "Canceled"
     CANCELING = "Canceling"
     ERROR = "Error"

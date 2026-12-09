@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.job_status import JobStatus
 from ..types import UNSET, Unset
@@ -23,13 +22,14 @@ T = TypeVar("T", bound="AsyncOperationOfDatabase")
 
 @_attrs_define
 class AsyncOperationOfDatabase:
-    r"""Information on the session.
+    """Information on the session.
 
     Attributes:
         id (UUID): System ID assigned to the session in the Veeam Backup for Microsoft Azure REST API.
         start_time (datetime.datetime): Date and time when the session started.
         status (JobStatus): Specifies the status of the performed session.
-        error (ProblemDetails | Unset): \[Applies only if the session completes with an error] Information on the error.
+        error (ProblemDetails | Unset): \\[Applies only if the session completes with an error] Information on the
+            error.
         field_links (AsyncOperationOfDatabaseLinks | Unset): URLs of operations where the properties obtained in the
             response can be used as an input.
         result (Database | Unset): Information on an Azure SQL database.
@@ -81,15 +81,17 @@ class AsyncOperationOfDatabase:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.async_operation_of_database_links import AsyncOperationOfDatabaseLinks
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.async_operation_of_database_links import (
+            AsyncOperationOfDatabaseLinks,
+        )
         from ..models.database import Database
         from ..models.problem_details import ProblemDetails
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
-        start_time = isoparse(d.pop("startTime"))
+        start_time = datetime.datetime.fromisoformat(d.pop("startTime"))
 
         status = JobStatus(d.pop("status"))
 

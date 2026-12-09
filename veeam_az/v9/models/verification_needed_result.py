@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VerificationNeededResult(str, Enum):
+class VerificationNeededResult(StrEnum):
     NOTCONFIGUREDATALL = "NotConfiguredAtAll"
     UNKNOWN = "Unknown"
     VERIFICATIONNEEDED = "VerificationNeeded"

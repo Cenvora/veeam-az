@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DatabaseStatus(str, Enum):
+class DatabaseStatus(StrEnum):
     AUTOCLOSED = "AutoClosed"
     COPYING = "Copying"
     CREATING = "Creating"

@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.virtual_machine_to_alternative_restore_options import VirtualMachineToAlternativeRestoreOptions
+    from ..models.virtual_machine_to_alternative_restore_options import (
+        VirtualMachineToAlternativeRestoreOptions,
+    )
 
 
 T = TypeVar("T", bound="VirtualMachineRestoreOptions")
@@ -77,8 +79,10 @@ class VirtualMachineRestoreOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.virtual_machine_to_alternative_restore_options import VirtualMachineToAlternativeRestoreOptions
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.virtual_machine_to_alternative_restore_options import (
+            VirtualMachineToAlternativeRestoreOptions,
+        )
 
         d = dict(src_dict)
         reason = d.pop("reason")
@@ -99,14 +103,18 @@ class VirtualMachineRestoreOptions:
                 return data
             return cast(None | str | Unset, data)
 
-        source_service_account_id = _parse_source_service_account_id(d.pop("sourceServiceAccountId", UNSET))
+        source_service_account_id = _parse_source_service_account_id(
+            d.pop("sourceServiceAccountId", UNSET)
+        )
 
         _to_alternative = d.pop("toAlternative", UNSET)
         to_alternative: VirtualMachineToAlternativeRestoreOptions | Unset
         if isinstance(_to_alternative, Unset):
             to_alternative = UNSET
         else:
-            to_alternative = VirtualMachineToAlternativeRestoreOptions.from_dict(_to_alternative)
+            to_alternative = VirtualMachineToAlternativeRestoreOptions.from_dict(
+                _to_alternative
+            )
 
         start_vm_after_restore = d.pop("startVmAfterRestore", UNSET)
 

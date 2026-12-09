@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TopPolicySource(str, Enum):
+class TopPolicySource(StrEnum):
     ARCHIVE = "Archive"
     BACKUP = "Backup"
     SNAPSHOT = "Snapshot"

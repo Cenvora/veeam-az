@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TenantSort(str, Enum):
+class TenantSort(StrEnum):
     NAMEASC = "NameAsc"
     NAMEDESC = "NameDesc"
     TENANTIDASC = "TenantIdAsc"

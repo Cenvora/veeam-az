@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -57,7 +57,7 @@ class EntraIdResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.region_cpu_core_resource import RegionCpuCoreResource
 
         d = dict(src_dict)
@@ -70,7 +70,9 @@ class EntraIdResource:
         worker_cpu_core_resource = []
         _worker_cpu_core_resource = d.pop("workerCpuCoreResource")
         for worker_cpu_core_resource_item_data in _worker_cpu_core_resource:
-            worker_cpu_core_resource_item = RegionCpuCoreResource.from_dict(worker_cpu_core_resource_item_data)
+            worker_cpu_core_resource_item = RegionCpuCoreResource.from_dict(
+                worker_cpu_core_resource_item_data
+            )
 
             worker_cpu_core_resource.append(worker_cpu_core_resource_item)
 

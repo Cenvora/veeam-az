@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VirtualNetworkExpansion(str, Enum):
+class VirtualNetworkExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     RESOURCEGROUP = "ResourceGroup"

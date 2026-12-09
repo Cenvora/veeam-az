@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -44,8 +44,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AsyncOperationOfPageOfDatabase | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    AsyncOperationOfPageOfDatabase
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 202:
         response_202 = AsyncOperationOfPageOfDatabase.from_dict(response.json())
 
@@ -73,8 +79,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AsyncOperationOfPageOfDatabase | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    AsyncOperationOfPageOfDatabase
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -89,7 +100,12 @@ def sync_detailed(
     body: DatabaseOptions,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[AsyncOperationOfPageOfDatabase | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    AsyncOperationOfPageOfDatabase
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """SQL Databases Rescan
 
      The HTTP POST requests to the `/databases/rescan` endpoint launches a rescan operation for SQL
@@ -102,7 +118,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfDatabase | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -127,7 +143,13 @@ def sync(
     body: DatabaseOptions,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> AsyncOperationOfPageOfDatabase | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AsyncOperationOfPageOfDatabase
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """SQL Databases Rescan
 
      The HTTP POST requests to the `/databases/rescan` endpoint launches a rescan operation for SQL
@@ -140,7 +162,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfDatabase | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -160,7 +182,12 @@ async def asyncio_detailed(
     body: DatabaseOptions,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[AsyncOperationOfPageOfDatabase | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    AsyncOperationOfPageOfDatabase
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """SQL Databases Rescan
 
      The HTTP POST requests to the `/databases/rescan` endpoint launches a rescan operation for SQL
@@ -173,7 +200,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfDatabase | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -196,7 +223,13 @@ async def asyncio(
     body: DatabaseOptions,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> AsyncOperationOfPageOfDatabase | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AsyncOperationOfPageOfDatabase
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """SQL Databases Rescan
 
      The HTTP POST requests to the `/databases/rescan` endpoint launches a rescan operation for SQL
@@ -209,7 +242,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfDatabase | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DatabaseSort(str, Enum):
+class DatabaseSort(StrEnum):
     ACCOUNTASC = "AccountAsc"
     ACCOUNTDESC = "AccountDesc"
     BACKUPPOLICYASC = "BackupPolicyAsc"

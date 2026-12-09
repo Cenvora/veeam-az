@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -45,12 +45,14 @@ class ContainerImmutabilityCheckResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.container_immutability_issue import ContainerImmutabilityIssue
 
         d = dict(src_dict)
 
-        def _parse_issues(data: object) -> list[ContainerImmutabilityIssue] | None | Unset:
+        def _parse_issues(
+            data: object,
+        ) -> list[ContainerImmutabilityIssue] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -61,7 +63,9 @@ class ContainerImmutabilityCheckResult:
                 issues_type_0 = []
                 _issues_type_0 = data
                 for issues_type_0_item_data in _issues_type_0:
-                    issues_type_0_item = ContainerImmutabilityIssue.from_dict(issues_type_0_item_data)
+                    issues_type_0_item = ContainerImmutabilityIssue.from_dict(
+                        issues_type_0_item_data
+                    )
 
                     issues_type_0.append(issues_type_0_item)
 

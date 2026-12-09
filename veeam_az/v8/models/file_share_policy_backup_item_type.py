@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FileSharePolicyBackupItemType(str, Enum):
+class FileSharePolicyBackupItemType(StrEnum):
     FILESHARE = "FileShare"
     RESOURCEGROUP = "ResourceGroup"
     STORAGEACCOUNT = "StorageAccount"

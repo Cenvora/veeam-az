@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ResourceType(str, Enum):
+class ResourceType(StrEnum):
     FILESHARE = "FileShare"
     GREMLINCOSMOSACCOUNT = "GremlinCosmosAccount"
     KEYVAULT = "KeyVault"

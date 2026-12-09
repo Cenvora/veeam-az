@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -36,7 +36,9 @@ class CosmosDbPolicyExcludedItemsFromClient:
         elif isinstance(self.cosmos_db_accounts, list):
             cosmos_db_accounts = []
             for cosmos_db_accounts_type_0_item_data in self.cosmos_db_accounts:
-                cosmos_db_accounts_type_0_item = cosmos_db_accounts_type_0_item_data.to_dict()
+                cosmos_db_accounts_type_0_item = (
+                    cosmos_db_accounts_type_0_item_data.to_dict()
+                )
                 cosmos_db_accounts.append(cosmos_db_accounts_type_0_item)
 
         else:
@@ -65,13 +67,15 @@ class CosmosDbPolicyExcludedItemsFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cosmos_db_account_from_client import CosmosDbAccountFromClient
         from ..models.tag_from_client import TagFromClient
 
         d = dict(src_dict)
 
-        def _parse_cosmos_db_accounts(data: object) -> list[CosmosDbAccountFromClient] | None | Unset:
+        def _parse_cosmos_db_accounts(
+            data: object,
+        ) -> list[CosmosDbAccountFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -82,8 +86,10 @@ class CosmosDbPolicyExcludedItemsFromClient:
                 cosmos_db_accounts_type_0 = []
                 _cosmos_db_accounts_type_0 = data
                 for cosmos_db_accounts_type_0_item_data in _cosmos_db_accounts_type_0:
-                    cosmos_db_accounts_type_0_item = CosmosDbAccountFromClient.from_dict(
-                        cosmos_db_accounts_type_0_item_data
+                    cosmos_db_accounts_type_0_item = (
+                        CosmosDbAccountFromClient.from_dict(
+                            cosmos_db_accounts_type_0_item_data
+                        )
                     )
 
                     cosmos_db_accounts_type_0.append(cosmos_db_accounts_type_0_item)

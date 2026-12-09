@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupDestination(str, Enum):
+class BackupDestination(StrEnum):
     AZUREBLOB = "AzureBlob"
     MANUALSNAPSHOT = "ManualSnapshot"
     SNAPSHOT = "Snapshot"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MonthlyType(str, Enum):
+class MonthlyType(StrEnum):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

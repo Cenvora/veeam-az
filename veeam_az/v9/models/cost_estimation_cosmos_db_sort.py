@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CostEstimationCosmosDbSort(str, Enum):
+class CostEstimationCosmosDbSort(StrEnum):
     BACKUPCOSTASC = "BackupCostAsc"
     BACKUPCOSTDESC = "BackupCostDesc"
     CONTINUOUSBACKUPCOSTASC = "ContinuousBackupCostAsc"

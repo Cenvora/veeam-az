@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosBackupDestinationFilterOptions(str, Enum):
+class CosmosBackupDestinationFilterOptions(StrEnum):
     ARCHIVE = "Archive"
     AZUREBLOB = "AzureBlob"
     CONTINUOUSBACKUP = "ContinuousBackup"

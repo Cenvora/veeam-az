@@ -1,16 +1,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.database_restore_config_parameters import DatabaseRestoreConfigParameters
+    from ..models.database_restore_config_parameters import (
+        DatabaseRestoreConfigParameters,
+    )
     from ..models.disk_restore_config_parameters import DiskRestoreConfigParameters
-    from ..models.virtual_machine_restore_config_parameters import VirtualMachineRestoreConfigParameters
+    from ..models.virtual_machine_restore_config_parameters import (
+        VirtualMachineRestoreConfigParameters,
+    )
 
 
 T = TypeVar("T", bound="RestoreConfigParameters")
@@ -63,10 +67,14 @@ class RestoreConfigParameters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.database_restore_config_parameters import DatabaseRestoreConfigParameters
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.database_restore_config_parameters import (
+            DatabaseRestoreConfigParameters,
+        )
         from ..models.disk_restore_config_parameters import DiskRestoreConfigParameters
-        from ..models.virtual_machine_restore_config_parameters import VirtualMachineRestoreConfigParameters
+        from ..models.virtual_machine_restore_config_parameters import (
+            VirtualMachineRestoreConfigParameters,
+        )
 
         d = dict(src_dict)
         _virtual_machine = d.pop("virtualMachine", UNSET)
@@ -74,9 +82,13 @@ class RestoreConfigParameters:
         if isinstance(_virtual_machine, Unset):
             virtual_machine = UNSET
         else:
-            virtual_machine = VirtualMachineRestoreConfigParameters.from_dict(_virtual_machine)
+            virtual_machine = VirtualMachineRestoreConfigParameters.from_dict(
+                _virtual_machine
+            )
 
-        def _parse_disks(data: object) -> list[DiskRestoreConfigParameters] | None | Unset:
+        def _parse_disks(
+            data: object,
+        ) -> list[DiskRestoreConfigParameters] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -87,7 +99,9 @@ class RestoreConfigParameters:
                 disks_type_0 = []
                 _disks_type_0 = data
                 for disks_type_0_item_data in _disks_type_0:
-                    disks_type_0_item = DiskRestoreConfigParameters.from_dict(disks_type_0_item_data)
+                    disks_type_0_item = DiskRestoreConfigParameters.from_dict(
+                        disks_type_0_item_data
+                    )
 
                     disks_type_0.append(disks_type_0_item)
 

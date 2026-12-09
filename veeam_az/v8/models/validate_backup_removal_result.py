@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ValidateBackupRemovalResult(str, Enum):
+class ValidateBackupRemovalResult(StrEnum):
     ERROR = "Error"
     SUCCESS = "Success"
     WARNING = "Warning"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SqlElasticPoolSort(str, Enum):
+class SqlElasticPoolSort(StrEnum):
     NAMEASC = "NameAsc"
     NAMEDESC = "NameDesc"
 

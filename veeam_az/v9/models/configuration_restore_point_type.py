@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ConfigurationRestorePointType(str, Enum):
+class ConfigurationRestorePointType(StrEnum):
     BYSCHEDULE = "BySchedule"
     MANUAL = "Manual"
     UNKNOWN = "Unknown"

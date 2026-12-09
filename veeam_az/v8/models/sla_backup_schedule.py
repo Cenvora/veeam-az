@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,7 +22,7 @@ T = TypeVar("T", bound="SlaBackupSchedule")
 
 @_attrs_define
 class SlaBackupSchedule:
-    r"""Specifies scheduling, retention and archival settings for backups.
+    """Specifies scheduling, retention and archival settings for backups.
 
     Attributes:
         daily (DailySlaSchedule | Unset): Specifies the daily schedule settings.
@@ -31,7 +31,7 @@ class SlaBackupSchedule:
         archive (ArchiveSlaSchedule | Unset): Specifies the backup archival settings.
         execution_window (TimeWindowSlaSchedule | Unset): Specifies a snapshot or a backup window during which the
             restore points will be created.
-        health_check_schedule (HealthCheckSchedule | Unset): \[Applies if backup creation is enabled for the backup
+        health_check_schedule (HealthCheckSchedule | Unset): \\[Applies if backup creation is enabled for the backup
             policy] Specifies the health check schedule settings.
         change_block_tracking_enabled (bool | None | Unset): Defines whether to enable Changed Block Tracking (CBT) for
             the template. Note that enabling CBT requires an extra snapshot to be permanently stored. For more information,
@@ -100,7 +100,7 @@ class SlaBackupSchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.archive_sla_schedule import ArchiveSlaSchedule
         from ..models.daily_sla_schedule import DailySlaSchedule
         from ..models.health_check_schedule import HealthCheckSchedule
@@ -149,7 +149,9 @@ class SlaBackupSchedule:
         if isinstance(_health_check_schedule, Unset):
             health_check_schedule = UNSET
         else:
-            health_check_schedule = HealthCheckSchedule.from_dict(_health_check_schedule)
+            health_check_schedule = HealthCheckSchedule.from_dict(
+                _health_check_schedule
+            )
 
         def _parse_change_block_tracking_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -158,7 +160,9 @@ class SlaBackupSchedule:
                 return data
             return cast(bool | None | Unset, data)
 
-        change_block_tracking_enabled = _parse_change_block_tracking_enabled(d.pop("changeBlockTrackingEnabled", UNSET))
+        change_block_tracking_enabled = _parse_change_block_tracking_enabled(
+            d.pop("changeBlockTrackingEnabled", UNSET)
+        )
 
         sla_backup_schedule = cls(
             daily=daily,

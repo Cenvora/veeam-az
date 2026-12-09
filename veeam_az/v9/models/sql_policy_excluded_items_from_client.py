@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -46,12 +46,14 @@ class SqlPolicyExcludedItemsFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.sql_policy_database_from_client import SqlPolicyDatabaseFromClient
 
         d = dict(src_dict)
 
-        def _parse_databases(data: object) -> list[SqlPolicyDatabaseFromClient] | None | Unset:
+        def _parse_databases(
+            data: object,
+        ) -> list[SqlPolicyDatabaseFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -62,7 +64,9 @@ class SqlPolicyExcludedItemsFromClient:
                 databases_type_0 = []
                 _databases_type_0 = data
                 for databases_type_0_item_data in _databases_type_0:
-                    databases_type_0_item = SqlPolicyDatabaseFromClient.from_dict(databases_type_0_item_data)
+                    databases_type_0_item = SqlPolicyDatabaseFromClient.from_dict(
+                        databases_type_0_item_data
+                    )
 
                     databases_type_0.append(databases_type_0_item)
 

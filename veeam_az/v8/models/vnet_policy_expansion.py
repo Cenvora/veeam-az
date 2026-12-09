@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetPolicyExpansion(str, Enum):
+class VnetPolicyExpansion(StrEnum):
     ALL = "All"
     LASTBACKUPCOPYSESSION = "LastBackupCopySession"
     LASTBACKUPSESSION = "LastBackupSession"

@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.problem_details_403_extensions_type_0 import ProblemDetails403ExtensionsType0
+    from ..models.problem_details_403_extensions_type_0 import (
+        ProblemDetails403ExtensionsType0,
+    )
 
 
 T = TypeVar("T", bound="ProblemDetails403")
@@ -32,7 +34,9 @@ class ProblemDetails403:
     license_agreement_acceptance_required: bool | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.problem_details_403_extensions_type_0 import ProblemDetails403ExtensionsType0
+        from ..models.problem_details_403_extensions_type_0 import (
+            ProblemDetails403ExtensionsType0,
+        )
 
         extensions: dict[str, Any] | None | Unset
         if isinstance(self.extensions, Unset):
@@ -60,7 +64,9 @@ class ProblemDetails403:
         if isinstance(self.license_agreement_acceptance_required, Unset):
             license_agreement_acceptance_required = UNSET
         else:
-            license_agreement_acceptance_required = self.license_agreement_acceptance_required
+            license_agreement_acceptance_required = (
+                self.license_agreement_acceptance_required
+            )
 
         field_dict: dict[str, Any] = {}
 
@@ -74,17 +80,23 @@ class ProblemDetails403:
         if type_ is not UNSET:
             field_dict["type"] = type_
         if license_agreement_acceptance_required is not UNSET:
-            field_dict["licenseAgreementAcceptanceRequired"] = license_agreement_acceptance_required
+            field_dict["licenseAgreementAcceptanceRequired"] = (
+                license_agreement_acceptance_required
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.problem_details_403_extensions_type_0 import ProblemDetails403ExtensionsType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.problem_details_403_extensions_type_0 import (
+            ProblemDetails403ExtensionsType0,
+        )
 
         d = dict(src_dict)
 
-        def _parse_extensions(data: object) -> None | ProblemDetails403ExtensionsType0 | Unset:
+        def _parse_extensions(
+            data: object,
+        ) -> None | ProblemDetails403ExtensionsType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -121,15 +133,19 @@ class ProblemDetails403:
 
         type_ = _parse_type_(d.pop("type", UNSET))
 
-        def _parse_license_agreement_acceptance_required(data: object) -> bool | None | Unset:
+        def _parse_license_agreement_acceptance_required(
+            data: object,
+        ) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(bool | None | Unset, data)
 
-        license_agreement_acceptance_required = _parse_license_agreement_acceptance_required(
-            d.pop("licenseAgreementAcceptanceRequired", UNSET)
+        license_agreement_acceptance_required = (
+            _parse_license_agreement_acceptance_required(
+                d.pop("licenseAgreementAcceptanceRequired", UNSET)
+            )
         )
 
         problem_details_403 = cls(

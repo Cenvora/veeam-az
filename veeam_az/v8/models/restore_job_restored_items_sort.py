@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RestoreJobRestoredItemsSort(str, Enum):
+class RestoreJobRestoredItemsSort(StrEnum):
     IDASC = "IdAsc"
     IDDESC = "IdDesc"
     NAMEASC = "NameAsc"

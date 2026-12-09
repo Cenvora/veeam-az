@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -56,7 +56,7 @@ class CostEstimationTotalValue:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cost_estimation_warning import CostEstimationWarning
         from ..models.price_per_month import PricePerMonth
 
@@ -79,7 +79,9 @@ class CostEstimationTotalValue:
                 warnings_type_0 = []
                 _warnings_type_0 = data
                 for warnings_type_0_item_data in _warnings_type_0:
-                    warnings_type_0_item = CostEstimationWarning.from_dict(warnings_type_0_item_data)
+                    warnings_type_0_item = CostEstimationWarning.from_dict(
+                        warnings_type_0_item_data
+                    )
 
                     warnings_type_0.append(warnings_type_0_item)
 

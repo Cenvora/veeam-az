@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -60,11 +60,13 @@ class WorkerConfigurationDeletionResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         busy_workers_exists = d.pop("busyWorkersExists", UNSET)
 
-        def _parse_remaining_network_interface_ids(data: object) -> list[str] | None | Unset:
+        def _parse_remaining_network_interface_ids(
+            data: object,
+        ) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -92,7 +94,9 @@ class WorkerConfigurationDeletionResult:
                 return data
             return cast(None | str | Unset, data)
 
-        virtual_network_name = _parse_virtual_network_name(d.pop("virtualNetworkName", UNSET))
+        virtual_network_name = _parse_virtual_network_name(
+            d.pop("virtualNetworkName", UNSET)
+        )
 
         worker_configuration_deletion_result = cls(
             busy_workers_exists=busy_workers_exists,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -35,7 +35,9 @@ class ProblemDetails400:
     type_: None | str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.problem_details_400_errors_type_0 import ProblemDetails400ErrorsType0
+        from ..models.problem_details_400_errors_type_0 import (
+            ProblemDetails400ErrorsType0,
+        )
 
         detail: None | str | Unset
         if isinstance(self.detail, Unset):
@@ -90,8 +92,10 @@ class ProblemDetails400:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.problem_details_400_errors_type_0 import ProblemDetails400ErrorsType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.problem_details_400_errors_type_0 import (
+            ProblemDetails400ErrorsType0,
+        )
 
         d = dict(src_dict)
 

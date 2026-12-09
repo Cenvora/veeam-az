@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -38,8 +38,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     if response.status_code == 202:
         response_202 = JobSession.from_dict(response.json())
 
@@ -72,8 +79,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -87,7 +100,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CosmosDbAccountRestoreOptions,
-) -> Response[JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+) -> Response[
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     """Perform Cosmos DB Account Point-in-time Restore
 
      The HTTP POST request to the `/protectedItem/cosmosDb/{cosmosDbAccountId}/restore` endpoint launches
@@ -100,7 +119,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -123,7 +142,14 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: CosmosDbAccountRestoreOptions,
-) -> JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Perform Cosmos DB Account Point-in-time Restore
 
      The HTTP POST request to the `/protectedItem/cosmosDb/{cosmosDbAccountId}/restore` endpoint launches
@@ -136,7 +162,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -154,7 +180,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CosmosDbAccountRestoreOptions,
-) -> Response[JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+) -> Response[
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     """Perform Cosmos DB Account Point-in-time Restore
 
      The HTTP POST request to the `/protectedItem/cosmosDb/{cosmosDbAccountId}/restore` endpoint launches
@@ -167,7 +199,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -188,7 +220,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: CosmosDbAccountRestoreOptions,
-) -> JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    JobSession
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Perform Cosmos DB Account Point-in-time Restore
 
      The HTTP POST request to the `/protectedItem/cosmosDb/{cosmosDbAccountId}/restore` endpoint launches
@@ -201,7 +240,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         JobSession | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

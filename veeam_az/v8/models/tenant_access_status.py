@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TenantAccessStatus(str, Enum):
+class TenantAccessStatus(StrEnum):
     AVAILABLE = "Available"
     GUESTACCOUNTDISABLED = "GuestAccountDisabled"
     MFAREQUIRED = "MfaRequired"

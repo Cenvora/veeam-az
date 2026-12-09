@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -53,8 +53,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfCostEstimationItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfCostEstimationItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfCostEstimationItem.from_dict(response.json())
 
@@ -87,8 +94,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfCostEstimationItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfCostEstimationItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -104,7 +117,13 @@ def sync_detailed(
     virtual_machine_name_filter: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfCostEstimationItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+) -> Response[
+    PageOfCostEstimationItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+]:
     """Calculate Estimated Cost of Azure VM Schedule-Based Backup Policy
 
      The HTTP POST request to the `/policies/virtualMachines/estimateCost` endpoint calculates the
@@ -118,7 +137,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCostEstimationItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -145,7 +164,14 @@ def sync(
     virtual_machine_name_filter: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfCostEstimationItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+) -> (
+    PageOfCostEstimationItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     """Calculate Estimated Cost of Azure VM Schedule-Based Backup Policy
 
      The HTTP POST request to the `/policies/virtualMachines/estimateCost` endpoint calculates the
@@ -159,7 +185,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCostEstimationItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
@@ -181,7 +207,13 @@ async def asyncio_detailed(
     virtual_machine_name_filter: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfCostEstimationItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+) -> Response[
+    PageOfCostEstimationItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+]:
     """Calculate Estimated Cost of Azure VM Schedule-Based Backup Policy
 
      The HTTP POST request to the `/policies/virtualMachines/estimateCost` endpoint calculates the
@@ -195,7 +227,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCostEstimationItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -220,7 +252,14 @@ async def asyncio(
     virtual_machine_name_filter: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfCostEstimationItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+) -> (
+    PageOfCostEstimationItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     """Calculate Estimated Cost of Azure VM Schedule-Based Backup Policy
 
      The HTTP POST request to the `/policies/virtualMachines/estimateCost` endpoint calculates the
@@ -234,7 +273,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCostEstimationItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415

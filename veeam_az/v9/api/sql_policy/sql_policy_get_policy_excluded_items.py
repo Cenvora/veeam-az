@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -50,8 +50,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfSqlPolicyExcludedItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfSqlPolicyExcludedItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfSqlPolicyExcludedItem.from_dict(response.json())
 
@@ -84,9 +91,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    PageOfSqlPolicyExcludedItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    PageOfSqlPolicyExcludedItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -104,7 +115,11 @@ def sync_detailed(
     limit: int | Unset = UNSET,
     name_search_pattern: None | str | Unset = UNSET,
 ) -> Response[
-    PageOfSqlPolicyExcludedItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    PageOfSqlPolicyExcludedItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     """Get Resources Excluded from Backup Policy
 
@@ -119,7 +134,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfSqlPolicyExcludedItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -146,7 +161,14 @@ def sync(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
     name_search_pattern: None | str | Unset = UNSET,
-) -> PageOfSqlPolicyExcludedItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    PageOfSqlPolicyExcludedItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Get Resources Excluded from Backup Policy
 
      The HTTP GET request to the `/policies/sql/{policyId}/excludedItems` endpoint retrieves a list of
@@ -160,7 +182,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfSqlPolicyExcludedItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -183,7 +205,11 @@ async def asyncio_detailed(
     limit: int | Unset = UNSET,
     name_search_pattern: None | str | Unset = UNSET,
 ) -> Response[
-    PageOfSqlPolicyExcludedItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    PageOfSqlPolicyExcludedItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     """Get Resources Excluded from Backup Policy
 
@@ -198,7 +224,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfSqlPolicyExcludedItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -223,7 +249,14 @@ async def asyncio(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
     name_search_pattern: None | str | Unset = UNSET,
-) -> PageOfSqlPolicyExcludedItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    PageOfSqlPolicyExcludedItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Get Resources Excluded from Backup Policy
 
      The HTTP GET request to the `/policies/sql/{policyId}/excludedItems` endpoint retrieves a list of
@@ -237,7 +270,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfSqlPolicyExcludedItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

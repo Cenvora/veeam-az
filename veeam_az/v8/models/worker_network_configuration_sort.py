@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerNetworkConfigurationSort(str, Enum):
+class WorkerNetworkConfigurationSort(StrEnum):
     CONFIGURATIONTYPEASC = "ConfigurationTypeAsc"
     CONFIGURATIONTYPEDESC = "ConfigurationTypeDesc"
     REGIONASC = "RegionAsc"

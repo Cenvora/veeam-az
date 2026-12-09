@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionPermissionsState(str, Enum):
+class SubscriptionPermissionsState(StrEnum):
     AVAILABLEALL = "AvailableAll"
     AVAILABLESUBSET = "AvailableSubset"
     INSUFFICIENT = "Insufficient"

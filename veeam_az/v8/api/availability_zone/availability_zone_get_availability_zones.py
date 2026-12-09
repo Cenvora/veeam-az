@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -67,8 +67,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfAvailabilityZoneInfo | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfAvailabilityZoneInfo
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfAvailabilityZoneInfo.from_dict(response.json())
 
@@ -101,9 +108,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    PageOfAvailabilityZoneInfo | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409
+    PageOfAvailabilityZoneInfo
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -123,7 +134,11 @@ def sync_detailed(
     service_account_id: str | Unset = UNSET,
     vm_size_name: None | str | Unset = UNSET,
 ) -> Response[
-    PageOfAvailabilityZoneInfo | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409
+    PageOfAvailabilityZoneInfo
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
 ]:
     """Get Collection of Availability Zones
 
@@ -140,7 +155,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfAvailabilityZoneInfo | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409]
@@ -171,7 +186,14 @@ def sync(
     region_id: None | str | Unset = UNSET,
     service_account_id: str | Unset = UNSET,
     vm_size_name: None | str | Unset = UNSET,
-) -> PageOfAvailabilityZoneInfo | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | None:
+) -> (
+    PageOfAvailabilityZoneInfo
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | None
+):
     """Get Collection of Availability Zones
 
      The HTTP GET request to the `/cloudInfrastructure/availabilityZones` endpoint retrieves a list of
@@ -187,7 +209,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfAvailabilityZoneInfo | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409
@@ -214,7 +236,11 @@ async def asyncio_detailed(
     service_account_id: str | Unset = UNSET,
     vm_size_name: None | str | Unset = UNSET,
 ) -> Response[
-    PageOfAvailabilityZoneInfo | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409
+    PageOfAvailabilityZoneInfo
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
 ]:
     """Get Collection of Availability Zones
 
@@ -231,7 +257,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfAvailabilityZoneInfo | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409]
@@ -260,7 +286,14 @@ async def asyncio(
     region_id: None | str | Unset = UNSET,
     service_account_id: str | Unset = UNSET,
     vm_size_name: None | str | Unset = UNSET,
-) -> PageOfAvailabilityZoneInfo | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | None:
+) -> (
+    PageOfAvailabilityZoneInfo
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | None
+):
     """Get Collection of Availability Zones
 
      The HTTP GET request to the `/cloudInfrastructure/availabilityZones` endpoint retrieves a list of
@@ -276,7 +309,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfAvailabilityZoneInfo | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409

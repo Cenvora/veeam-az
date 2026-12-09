@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RepositoryExpansion(str, Enum):
+class RepositoryExpansion(StrEnum):
     ALL = "All"
     AZUREACCOUNT = "AzureAccount"
     KEYVAULT = "KeyVault"

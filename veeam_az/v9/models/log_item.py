@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.job_status import JobStatus
 from ..types import UNSET, Unset
@@ -87,14 +86,14 @@ class LogItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _log_time = d.pop("logTime", UNSET)
         log_time: datetime.datetime | Unset
         if isinstance(_log_time, Unset):
             log_time = UNSET
         else:
-            log_time = isoparse(_log_time)
+            log_time = datetime.datetime.fromisoformat(_log_time)
 
         _status = d.pop("status", UNSET)
         status: JobStatus | Unset
@@ -121,7 +120,9 @@ class LogItem:
 
         resource_hash_id = _parse_resource_hash_id(d.pop("resourceHashId", UNSET))
 
-        def _parse_execution_start_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_execution_start_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -129,14 +130,16 @@ class LogItem:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                execution_start_time_type_0 = isoparse(data)
+                execution_start_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return execution_start_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        execution_start_time = _parse_execution_start_time(d.pop("executionStartTime", UNSET))
+        execution_start_time = _parse_execution_start_time(
+            d.pop("executionStartTime", UNSET)
+        )
 
         def _parse_execution_duration(data: object) -> None | str | Unset:
             if data is None:
@@ -145,7 +148,9 @@ class LogItem:
                 return data
             return cast(None | str | Unset, data)
 
-        execution_duration = _parse_execution_duration(d.pop("executionDuration", UNSET))
+        execution_duration = _parse_execution_duration(
+            d.pop("executionDuration", UNSET)
+        )
 
         log_item = cls(
             log_time=log_time,

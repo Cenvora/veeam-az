@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -25,7 +25,7 @@ T = TypeVar("T", bound="NewVmProtectionPolicyFromClient")
 
 @_attrs_define
 class NewVmProtectionPolicyFromClient:
-    r"""
+    """
     Attributes:
         tenant_id (str): Specifies the tenant ID to which the resources protected by the policy belong.
         service_account_id (UUID): Specifies the system ID assigned in the Veeam Backup for Microsoft Azure REST API to
@@ -39,7 +39,7 @@ class NewVmProtectionPolicyFromClient:
             to the SLA template that will be assigned to the policy.
         snapshot_destinations (list[SnapshotDestination]): Specifies the target location settings for cloud-native
             snapshots.
-        selected_items (PolicyBackupItemsFromClient | Unset): \[Applies if the *SelectedItems* value is specified for
+        selected_items (PolicyBackupItemsFromClient | Unset): \\[Applies if the *SelectedItems* value is specified for
             the `backupType` parameter] Specifies Azure resources to protect by the backup policy.
         excluded_items (PolicyExcludedItemsFromClient | Unset): Specifies Azure tags to identify the resources that
             should be excluded from the backup scope.
@@ -67,12 +67,16 @@ class NewVmProtectionPolicyFromClient:
     description: None | str | Unset = UNSET
     retry_settings: RetrySettings | Unset = UNSET
     policy_notification_settings: PolicyNotificationSettings | Unset = UNSET
-    sla_policy_notification_settings: None | SlaPolicyNotificationSettings | Unset = UNSET
+    sla_policy_notification_settings: None | SlaPolicyNotificationSettings | Unset = (
+        UNSET
+    )
     backup_type: BackupTypeNullable | Unset = UNSET
     storage_policy_template_id: None | Unset | UUID = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.sla_policy_notification_settings import SlaPolicyNotificationSettings
+        from ..models.sla_policy_notification_settings import (
+            SlaPolicyNotificationSettings,
+        )
 
         tenant_id = self.tenant_id
 
@@ -122,8 +126,12 @@ class NewVmProtectionPolicyFromClient:
         sla_policy_notification_settings: dict[str, Any] | None | Unset
         if isinstance(self.sla_policy_notification_settings, Unset):
             sla_policy_notification_settings = UNSET
-        elif isinstance(self.sla_policy_notification_settings, SlaPolicyNotificationSettings):
-            sla_policy_notification_settings = self.sla_policy_notification_settings.to_dict()
+        elif isinstance(
+            self.sla_policy_notification_settings, SlaPolicyNotificationSettings
+        ):
+            sla_policy_notification_settings = (
+                self.sla_policy_notification_settings.to_dict()
+            )
         else:
             sla_policy_notification_settings = self.sla_policy_notification_settings
 
@@ -164,7 +172,9 @@ class NewVmProtectionPolicyFromClient:
         if policy_notification_settings is not UNSET:
             field_dict["policyNotificationSettings"] = policy_notification_settings
         if sla_policy_notification_settings is not UNSET:
-            field_dict["slaPolicyNotificationSettings"] = sla_policy_notification_settings
+            field_dict["slaPolicyNotificationSettings"] = (
+                sla_policy_notification_settings
+            )
         if backup_type is not UNSET:
             field_dict["backupType"] = backup_type
         if storage_policy_template_id is not UNSET:
@@ -173,13 +183,17 @@ class NewVmProtectionPolicyFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.policy_backup_items_from_client import PolicyBackupItemsFromClient
-        from ..models.policy_excluded_items_from_client import PolicyExcludedItemsFromClient
+        from ..models.policy_excluded_items_from_client import (
+            PolicyExcludedItemsFromClient,
+        )
         from ..models.policy_notification_settings import PolicyNotificationSettings
         from ..models.policy_region_from_client import PolicyRegionFromClient
         from ..models.retry_settings import RetrySettings
-        from ..models.sla_policy_notification_settings import SlaPolicyNotificationSettings
+        from ..models.sla_policy_notification_settings import (
+            SlaPolicyNotificationSettings,
+        )
         from ..models.snapshot_destination import SnapshotDestination
         from ..models.snapshot_settings import SnapshotSettings
 
@@ -211,7 +225,9 @@ class NewVmProtectionPolicyFromClient:
         snapshot_destinations = []
         _snapshot_destinations = d.pop("snapshotDestinations")
         for snapshot_destinations_item_data in _snapshot_destinations:
-            snapshot_destinations_item = SnapshotDestination.from_dict(snapshot_destinations_item_data)
+            snapshot_destinations_item = SnapshotDestination.from_dict(
+                snapshot_destinations_item_data
+            )
 
             snapshot_destinations.append(snapshot_destinations_item)
 
@@ -250,9 +266,13 @@ class NewVmProtectionPolicyFromClient:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
-        def _parse_sla_policy_notification_settings(data: object) -> None | SlaPolicyNotificationSettings | Unset:
+        def _parse_sla_policy_notification_settings(
+            data: object,
+        ) -> None | SlaPolicyNotificationSettings | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -260,7 +280,9 @@ class NewVmProtectionPolicyFromClient:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                sla_policy_notification_settings_type_1 = SlaPolicyNotificationSettings.from_dict(data)
+                sla_policy_notification_settings_type_1 = (
+                    SlaPolicyNotificationSettings.from_dict(data)
+                )
 
                 return sla_policy_notification_settings_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -293,7 +315,9 @@ class NewVmProtectionPolicyFromClient:
                 pass
             return cast(None | Unset | UUID, data)
 
-        storage_policy_template_id = _parse_storage_policy_template_id(d.pop("storagePolicyTemplateId", UNSET))
+        storage_policy_template_id = _parse_storage_policy_template_id(
+            d.pop("storagePolicyTemplateId", UNSET)
+        )
 
         new_vm_protection_policy_from_client = cls(
             tenant_id=tenant_id,

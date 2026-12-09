@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.user_type import UserType
 from ..types import UNSET, Unset
@@ -167,7 +166,7 @@ class Login:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_access_token(data: object) -> None | str | Unset:
@@ -207,7 +206,7 @@ class Login:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                issued_type_0 = isoparse(data)
+                issued_type_0 = datetime.datetime.fromisoformat(data)
 
                 return issued_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -224,7 +223,7 @@ class Login:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expires_type_0 = isoparse(data)
+                expires_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expires_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

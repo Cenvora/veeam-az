@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class NetworkSecurityGroupExpansion(str, Enum):
+class NetworkSecurityGroupExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     RESOURCEGROUP = "ResourceGroup"

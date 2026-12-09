@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AvailabilitySetExpansion(str, Enum):
+class AvailabilitySetExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     RESOURCEGROUP = "ResourceGroup"

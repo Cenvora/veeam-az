@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RepositoryRestorePointState(str, Enum):
+class RepositoryRestorePointState(StrEnum):
     CORRUPTED = "Corrupted"
     NOTAPPLICABLE = "NotApplicable"
     OK = "Ok"

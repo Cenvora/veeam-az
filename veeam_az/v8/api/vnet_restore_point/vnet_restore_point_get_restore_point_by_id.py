@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -30,8 +30,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VnetRestorePoint | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VnetRestorePoint
+    | None
+):
     if response.status_code == 200:
         response_200 = VnetRestorePoint.from_dict(response.json())
 
@@ -64,8 +71,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VnetRestorePoint]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VnetRestorePoint
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -78,7 +91,13 @@ def sync_detailed(
     restore_point_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VnetRestorePoint]:
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VnetRestorePoint
+]:
     """Get Virtual Network Configuration Restore Point Data
 
      The HTTP GET request to the `/restorePoints/vnets/{restorePointId}` endpoint retrieves information
@@ -90,7 +109,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VnetRestorePoint]
@@ -111,7 +130,14 @@ def sync(
     restore_point_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VnetRestorePoint | None:
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VnetRestorePoint
+    | None
+):
     """Get Virtual Network Configuration Restore Point Data
 
      The HTTP GET request to the `/restorePoints/vnets/{restorePointId}` endpoint retrieves information
@@ -123,7 +149,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VnetRestorePoint
@@ -139,7 +165,13 @@ async def asyncio_detailed(
     restore_point_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VnetRestorePoint]:
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VnetRestorePoint
+]:
     """Get Virtual Network Configuration Restore Point Data
 
      The HTTP GET request to the `/restorePoints/vnets/{restorePointId}` endpoint retrieves information
@@ -151,7 +183,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VnetRestorePoint]
@@ -170,7 +202,14 @@ async def asyncio(
     restore_point_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VnetRestorePoint | None:
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | VnetRestorePoint
+    | None
+):
     """Get Virtual Network Configuration Restore Point Data
 
      The HTTP GET request to the `/restorePoints/vnets/{restorePointId}` endpoint retrieves information
@@ -182,7 +221,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | VnetRestorePoint

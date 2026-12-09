@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FlrSessionRestoreTaskStatus(str, Enum):
+class FlrSessionRestoreTaskStatus(StrEnum):
     CANCELLED = "Cancelled"
     FAILED = "Failed"
     RUNNING = "Running"

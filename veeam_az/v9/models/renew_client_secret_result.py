@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -35,14 +34,16 @@ class RenewClientSecretResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _client_secret_expiration = d.pop("clientSecretExpiration", UNSET)
         client_secret_expiration: datetime.datetime | Unset
         if isinstance(_client_secret_expiration, Unset):
             client_secret_expiration = UNSET
         else:
-            client_secret_expiration = isoparse(_client_secret_expiration)
+            client_secret_expiration = datetime.datetime.fromisoformat(
+                _client_secret_expiration
+            )
 
         renew_client_secret_result = cls(
             client_secret_expiration=client_secret_expiration,

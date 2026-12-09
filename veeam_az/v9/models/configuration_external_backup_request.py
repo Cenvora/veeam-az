@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from io import BytesIO
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -39,7 +39,9 @@ class ConfigurationExternalBackupRequest:
         if not isinstance(self.session_key, Unset):
             session_key = self.session_key.to_tuple()
 
-        recovery_rec_password_loss_protection = self.recovery_rec_password_loss_protection
+        recovery_rec_password_loss_protection = (
+            self.recovery_rec_password_loss_protection
+        )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -51,12 +53,14 @@ class ConfigurationExternalBackupRequest:
         if session_key is not UNSET:
             field_dict["sessionKey"] = session_key
         if recovery_rec_password_loss_protection is not UNSET:
-            field_dict["recoveryRecPasswordLossProtection"] = recovery_rec_password_loss_protection
+            field_dict["recoveryRecPasswordLossProtection"] = (
+                recovery_rec_password_loss_protection
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         password_hint = d.pop("passwordHint", UNSET)
 
@@ -74,7 +78,9 @@ class ConfigurationExternalBackupRequest:
         else:
             session_key = File(payload=BytesIO(_session_key))
 
-        recovery_rec_password_loss_protection = d.pop("recoveryRecPasswordLossProtection", UNSET)
+        recovery_rec_password_loss_protection = d.pop(
+            "recoveryRecPasswordLossProtection", UNSET
+        )
 
         configuration_external_backup_request = cls(
             password_hint=password_hint,

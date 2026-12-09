@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerConfigurationSort(str, Enum):
+class WorkerConfigurationSort(StrEnum):
     MAXINSTANCESASC = "MaxInstancesAsc"
     MAXINSTANCESDESC = "MaxInstancesDesc"
     MININSTANCESASC = "MinInstancesAsc"

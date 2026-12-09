@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -44,19 +44,25 @@ class SessionsSummaryReport:
 
         latest_sessions_error_count_difference: str | Unset = UNSET
         if not isinstance(self.latest_sessions_error_count_difference, Unset):
-            latest_sessions_error_count_difference = self.latest_sessions_error_count_difference.value
+            latest_sessions_error_count_difference = (
+                self.latest_sessions_error_count_difference.value
+            )
 
         latest_sessions_warning_count = self.latest_sessions_warning_count
 
         latest_sessions_warning_count_difference: str | Unset = UNSET
         if not isinstance(self.latest_sessions_warning_count_difference, Unset):
-            latest_sessions_warning_count_difference = self.latest_sessions_warning_count_difference.value
+            latest_sessions_warning_count_difference = (
+                self.latest_sessions_warning_count_difference.value
+            )
 
         latest_sessions_success_count = self.latest_sessions_success_count
 
         latest_sessions_success_count_difference: str | Unset = UNSET
         if not isinstance(self.latest_sessions_success_count_difference, Unset):
-            latest_sessions_success_count_difference = self.latest_sessions_success_count_difference.value
+            latest_sessions_success_count_difference = (
+                self.latest_sessions_success_count_difference.value
+            )
 
         latest_sessions_running_count = self.latest_sessions_running_count
 
@@ -66,49 +72,67 @@ class SessionsSummaryReport:
         if latest_sessions_error_count is not UNSET:
             field_dict["latestSessionsErrorCount"] = latest_sessions_error_count
         if latest_sessions_error_count_difference is not UNSET:
-            field_dict["latestSessionsErrorCountDifference"] = latest_sessions_error_count_difference
+            field_dict["latestSessionsErrorCountDifference"] = (
+                latest_sessions_error_count_difference
+            )
         if latest_sessions_warning_count is not UNSET:
             field_dict["latestSessionsWarningCount"] = latest_sessions_warning_count
         if latest_sessions_warning_count_difference is not UNSET:
-            field_dict["latestSessionsWarningCountDifference"] = latest_sessions_warning_count_difference
+            field_dict["latestSessionsWarningCountDifference"] = (
+                latest_sessions_warning_count_difference
+            )
         if latest_sessions_success_count is not UNSET:
             field_dict["latestSessionsSuccessCount"] = latest_sessions_success_count
         if latest_sessions_success_count_difference is not UNSET:
-            field_dict["latestSessionsSuccessCountDifference"] = latest_sessions_success_count_difference
+            field_dict["latestSessionsSuccessCountDifference"] = (
+                latest_sessions_success_count_difference
+            )
         if latest_sessions_running_count is not UNSET:
             field_dict["latestSessionsRunningCount"] = latest_sessions_running_count
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         latest_sessions_error_count = d.pop("latestSessionsErrorCount", UNSET)
 
-        _latest_sessions_error_count_difference = d.pop("latestSessionsErrorCountDifference", UNSET)
+        _latest_sessions_error_count_difference = d.pop(
+            "latestSessionsErrorCountDifference", UNSET
+        )
         latest_sessions_error_count_difference: SummaryCountDifference | Unset
         if isinstance(_latest_sessions_error_count_difference, Unset):
             latest_sessions_error_count_difference = UNSET
         else:
-            latest_sessions_error_count_difference = SummaryCountDifference(_latest_sessions_error_count_difference)
+            latest_sessions_error_count_difference = SummaryCountDifference(
+                _latest_sessions_error_count_difference
+            )
 
         latest_sessions_warning_count = d.pop("latestSessionsWarningCount", UNSET)
 
-        _latest_sessions_warning_count_difference = d.pop("latestSessionsWarningCountDifference", UNSET)
+        _latest_sessions_warning_count_difference = d.pop(
+            "latestSessionsWarningCountDifference", UNSET
+        )
         latest_sessions_warning_count_difference: SummaryCountDifference | Unset
         if isinstance(_latest_sessions_warning_count_difference, Unset):
             latest_sessions_warning_count_difference = UNSET
         else:
-            latest_sessions_warning_count_difference = SummaryCountDifference(_latest_sessions_warning_count_difference)
+            latest_sessions_warning_count_difference = SummaryCountDifference(
+                _latest_sessions_warning_count_difference
+            )
 
         latest_sessions_success_count = d.pop("latestSessionsSuccessCount", UNSET)
 
-        _latest_sessions_success_count_difference = d.pop("latestSessionsSuccessCountDifference", UNSET)
+        _latest_sessions_success_count_difference = d.pop(
+            "latestSessionsSuccessCountDifference", UNSET
+        )
         latest_sessions_success_count_difference: SummaryCountDifference | Unset
         if isinstance(_latest_sessions_success_count_difference, Unset):
             latest_sessions_success_count_difference = UNSET
         else:
-            latest_sessions_success_count_difference = SummaryCountDifference(_latest_sessions_success_count_difference)
+            latest_sessions_success_count_difference = SummaryCountDifference(
+                _latest_sessions_success_count_difference
+            )
 
         latest_sessions_running_count = d.pop("latestSessionsRunningCount", UNSET)
 

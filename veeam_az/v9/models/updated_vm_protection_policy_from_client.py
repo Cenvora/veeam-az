@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -25,7 +25,7 @@ T = TypeVar("T", bound="UpdatedVmProtectionPolicyFromClient")
 
 @_attrs_define
 class UpdatedVmProtectionPolicyFromClient:
-    r"""
+    """
     Attributes:
         regions (list[PolicyRegionFromClient]): Specifies a list of regions where the backed-up Azure VM reside.
         name (str): Specifies a name for the backup policy.
@@ -34,7 +34,7 @@ class UpdatedVmProtectionPolicyFromClient:
         tenant_id (None | str | Unset): Specifies the tenant ID to which the resources protected by the policy belong.
         service_account_id (None | Unset | UUID): Specifies the system ID assigned in the Veeam Backup for Microsoft
             Azure REST API to the service account whose permissions will be used to perform backups of Azure VMs.
-        selected_items (PolicyBackupItemsFromClient | Unset): \[Applies if the *SelectedItems* value is specified for
+        selected_items (PolicyBackupItemsFromClient | Unset): \\[Applies if the *SelectedItems* value is specified for
             the `backupType` parameter] Specifies Azure resources to protect by the backup policy.
         excluded_items (PolicyExcludedItemsFromClient | Unset): Specifies Azure tags to identify the resources that
             should be excluded from the backup scope.
@@ -121,7 +121,9 @@ class UpdatedVmProtectionPolicyFromClient:
 
         sla_policy_notification_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.sla_policy_notification_settings, Unset):
-            sla_policy_notification_settings = self.sla_policy_notification_settings.to_dict()
+            sla_policy_notification_settings = (
+                self.sla_policy_notification_settings.to_dict()
+            )
 
         backup_type: str | Unset = UNSET
         if not isinstance(self.backup_type, Unset):
@@ -145,7 +147,9 @@ class UpdatedVmProtectionPolicyFromClient:
         elif isinstance(self.snapshot_destinations, list):
             snapshot_destinations = []
             for snapshot_destinations_type_0_item_data in self.snapshot_destinations:
-                snapshot_destinations_type_0_item = snapshot_destinations_type_0_item_data.to_dict()
+                snapshot_destinations_type_0_item = (
+                    snapshot_destinations_type_0_item_data.to_dict()
+                )
                 snapshot_destinations.append(snapshot_destinations_type_0_item)
 
         else:
@@ -176,7 +180,9 @@ class UpdatedVmProtectionPolicyFromClient:
         if policy_notification_settings is not UNSET:
             field_dict["policyNotificationSettings"] = policy_notification_settings
         if sla_policy_notification_settings is not UNSET:
-            field_dict["slaPolicyNotificationSettings"] = sla_policy_notification_settings
+            field_dict["slaPolicyNotificationSettings"] = (
+                sla_policy_notification_settings
+            )
         if backup_type is not UNSET:
             field_dict["backupType"] = backup_type
         if sla_policy_template_id is not UNSET:
@@ -189,13 +195,17 @@ class UpdatedVmProtectionPolicyFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.policy_backup_items_from_client import PolicyBackupItemsFromClient
-        from ..models.policy_excluded_items_from_client import PolicyExcludedItemsFromClient
+        from ..models.policy_excluded_items_from_client import (
+            PolicyExcludedItemsFromClient,
+        )
         from ..models.policy_notification_settings import PolicyNotificationSettings
         from ..models.policy_region_from_client import PolicyRegionFromClient
         from ..models.retry_settings import RetrySettings
-        from ..models.sla_policy_notification_settings import SlaPolicyNotificationSettings
+        from ..models.sla_policy_notification_settings import (
+            SlaPolicyNotificationSettings,
+        )
         from ..models.snapshot_destination import SnapshotDestination
         from ..models.snapshot_settings import SnapshotSettings
 
@@ -279,9 +289,13 @@ class UpdatedVmProtectionPolicyFromClient:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
-        _sla_policy_notification_settings = d.pop("slaPolicyNotificationSettings", UNSET)
+        _sla_policy_notification_settings = d.pop(
+            "slaPolicyNotificationSettings", UNSET
+        )
         sla_policy_notification_settings: SlaPolicyNotificationSettings | Unset
         if isinstance(_sla_policy_notification_settings, Unset):
             sla_policy_notification_settings = UNSET
@@ -319,9 +333,13 @@ class UpdatedVmProtectionPolicyFromClient:
                 pass
             return cast(None | Unset | UUID, data)
 
-        storage_policy_template_id = _parse_storage_policy_template_id(d.pop("storagePolicyTemplateId", UNSET))
+        storage_policy_template_id = _parse_storage_policy_template_id(
+            d.pop("storagePolicyTemplateId", UNSET)
+        )
 
-        def _parse_snapshot_destinations(data: object) -> list[SnapshotDestination] | None | Unset:
+        def _parse_snapshot_destinations(
+            data: object,
+        ) -> list[SnapshotDestination] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -331,19 +349,25 @@ class UpdatedVmProtectionPolicyFromClient:
                     raise TypeError()
                 snapshot_destinations_type_0 = []
                 _snapshot_destinations_type_0 = data
-                for snapshot_destinations_type_0_item_data in _snapshot_destinations_type_0:
+                for (
+                    snapshot_destinations_type_0_item_data
+                ) in _snapshot_destinations_type_0:
                     snapshot_destinations_type_0_item = SnapshotDestination.from_dict(
                         snapshot_destinations_type_0_item_data
                     )
 
-                    snapshot_destinations_type_0.append(snapshot_destinations_type_0_item)
+                    snapshot_destinations_type_0.append(
+                        snapshot_destinations_type_0_item
+                    )
 
                 return snapshot_destinations_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[SnapshotDestination] | None | Unset, data)
 
-        snapshot_destinations = _parse_snapshot_destinations(d.pop("snapshotDestinations", UNSET))
+        snapshot_destinations = _parse_snapshot_destinations(
+            d.pop("snapshotDestinations", UNSET)
+        )
 
         updated_vm_protection_policy_from_client = cls(
             regions=regions,

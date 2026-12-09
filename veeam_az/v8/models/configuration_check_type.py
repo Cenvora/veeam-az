@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ConfigurationCheckType(str, Enum):
+class ConfigurationCheckType(StrEnum):
     ALLPRIVATEDEPLOYMENT = "AllPrivateDeployment"
     AZUREACCOUNTS = "AzureAccounts"
     PORTALUSERS = "PortalUsers"

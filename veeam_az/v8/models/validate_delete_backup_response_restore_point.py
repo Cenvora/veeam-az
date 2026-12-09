@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="ValidateDeleteBackupResponseRestorePoint")
 
@@ -48,7 +47,7 @@ class ValidateDeleteBackupResponseRestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         restore_point_id = d.pop("restorePointId")
 
@@ -56,7 +55,7 @@ class ValidateDeleteBackupResponseRestorePoint:
 
         repository_id = d.pop("repositoryId")
 
-        immutable_till = isoparse(d.pop("immutableTill"))
+        immutable_till = datetime.datetime.fromisoformat(d.pop("immutableTill"))
 
         validate_delete_backup_response_restore_point = cls(
             restore_point_id=restore_point_id,

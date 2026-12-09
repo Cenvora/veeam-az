@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -106,7 +105,7 @@ class DeviceCodeResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_user_code(data: object) -> None | str | Unset:
@@ -141,7 +140,7 @@ class DeviceCodeResult:
         if isinstance(_expires_on, Unset):
             expires_on = UNSET
         else:
-            expires_on = isoparse(_expires_on)
+            expires_on = datetime.datetime.fromisoformat(_expires_on)
 
         interval = d.pop("interval", UNSET)
 

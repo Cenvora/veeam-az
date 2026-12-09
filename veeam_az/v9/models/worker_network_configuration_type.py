@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerNetworkConfigurationType(str, Enum):
+class WorkerNetworkConfigurationType(StrEnum):
     AUTOMATIC = "Automatic"
     MANUAL = "Manual"
 

@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.cosmos_db_account_status import CosmosDbAccountStatus
 from ..models.cosmos_db_account_type import CosmosDbAccountType
@@ -15,7 +14,9 @@ from ..models.cosmos_db_restore_point_type import CosmosDbRestorePointType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.protection_cosmos_db_account_state import ProtectionCosmosDbAccountState
+    from ..models.protection_cosmos_db_account_state import (
+        ProtectionCosmosDbAccountState,
+    )
 
 
 T = TypeVar("T", bound="ProtectedCosmosDbAccount")
@@ -23,7 +24,7 @@ T = TypeVar("T", bound="ProtectedCosmosDbAccount")
 
 @_attrs_define
 class ProtectedCosmosDbAccount:
-    r"""Information on a Cosmos DB account protected by Veeam Backup for Microsoft Azure.
+    """Information on a Cosmos DB account protected by Veeam Backup for Microsoft Azure.
 
     Attributes:
         id (str | Unset): System ID assigned to the Cosmos DB account in the Veeam Backup for Microsoft Azure REST API.
@@ -55,7 +56,7 @@ class ProtectedCosmosDbAccount:
             account.
         protection_state (ProtectionCosmosDbAccountState | Unset): Information on the backups created for the Cosmos DB
             account.
-        database_name (None | str | Unset): \[Applies only to Cosmos DB for PostgreSQL accounts protected using the
+        database_name (None | str | Unset): \\[Applies only to Cosmos DB for PostgreSQL accounts protected using the
             *Backup to repository* option] Name of the backed-up PostgreSQL database.
         capacity_mode (CosmosDbCapacityMode | Unset):
     """
@@ -116,7 +117,9 @@ class ProtectedCosmosDbAccount:
         if isinstance(self.earliest_restorable_timestamp, Unset):
             earliest_restorable_timestamp = UNSET
         elif isinstance(self.earliest_restorable_timestamp, datetime.datetime):
-            earliest_restorable_timestamp = self.earliest_restorable_timestamp.isoformat()
+            earliest_restorable_timestamp = (
+                self.earliest_restorable_timestamp.isoformat()
+            )
         else:
             earliest_restorable_timestamp = self.earliest_restorable_timestamp
 
@@ -276,8 +279,10 @@ class ProtectedCosmosDbAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.protection_cosmos_db_account_state import ProtectionCosmosDbAccountState
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.protection_cosmos_db_account_state import (
+            ProtectionCosmosDbAccountState,
+        )
 
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -307,7 +312,9 @@ class ProtectedCosmosDbAccount:
 
         policy_name = _parse_policy_name(d.pop("policyName", UNSET))
 
-        def _parse_latest_restorable_timestamp(data: object) -> datetime.datetime | None | Unset:
+        def _parse_latest_restorable_timestamp(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -315,16 +322,22 @@ class ProtectedCosmosDbAccount:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                latest_restorable_timestamp_type_0 = isoparse(data)
+                latest_restorable_timestamp_type_0 = datetime.datetime.fromisoformat(
+                    data
+                )
 
                 return latest_restorable_timestamp_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        latest_restorable_timestamp = _parse_latest_restorable_timestamp(d.pop("latestRestorableTimestamp", UNSET))
+        latest_restorable_timestamp = _parse_latest_restorable_timestamp(
+            d.pop("latestRestorableTimestamp", UNSET)
+        )
 
-        def _parse_earliest_restorable_timestamp(data: object) -> datetime.datetime | None | Unset:
+        def _parse_earliest_restorable_timestamp(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -332,7 +345,9 @@ class ProtectedCosmosDbAccount:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                earliest_restorable_timestamp_type_0 = isoparse(data)
+                earliest_restorable_timestamp_type_0 = datetime.datetime.fromisoformat(
+                    data
+                )
 
                 return earliest_restorable_timestamp_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -351,7 +366,7 @@ class ProtectedCosmosDbAccount:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                latest_backup_type_0 = isoparse(data)
+                latest_backup_type_0 = datetime.datetime.fromisoformat(data)
 
                 return latest_backup_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -483,7 +498,9 @@ class ProtectedCosmosDbAccount:
         if _restore_point_types is not UNSET:
             restore_point_types = []
             for restore_point_types_item_data in _restore_point_types:
-                restore_point_types_item = CosmosDbRestorePointType(restore_point_types_item_data)
+                restore_point_types_item = CosmosDbRestorePointType(
+                    restore_point_types_item_data
+                )
 
                 restore_point_types.append(restore_point_types_item)
 
@@ -492,7 +509,9 @@ class ProtectedCosmosDbAccount:
         if isinstance(_protection_state, Unset):
             protection_state = UNSET
         else:
-            protection_state = ProtectionCosmosDbAccountState.from_dict(_protection_state)
+            protection_state = ProtectionCosmosDbAccountState.from_dict(
+                _protection_state
+            )
 
         def _parse_database_name(data: object) -> None | str | Unset:
             if data is None:

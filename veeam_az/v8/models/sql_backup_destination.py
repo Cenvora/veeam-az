@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SqlBackupDestination(str, Enum):
+class SqlBackupDestination(StrEnum):
     AZUREBLOB = "AzureBlob"
     MANUALBACKUP = "ManualBackup"
     UNKNOWN = "Unknown"

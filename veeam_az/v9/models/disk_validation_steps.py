@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiskValidationSteps(str, Enum):
+class DiskValidationSteps(StrEnum):
     ALL = "All"
     AVAILABILITYZONE = "AvailabilityZone"
     DATARETRIEVAL = "DataRetrieval"

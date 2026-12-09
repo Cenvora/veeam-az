@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -103,7 +103,7 @@ class RestorePointDataRetrievalJobInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_restore_point_id(data: object) -> None | Unset | UUID:
@@ -138,7 +138,9 @@ class RestorePointDataRetrievalJobInfo:
                 pass
             return cast(None | Unset | UUID, data)
 
-        sql_restore_point_id = _parse_sql_restore_point_id(d.pop("sqlRestorePointId", UNSET))
+        sql_restore_point_id = _parse_sql_restore_point_id(
+            d.pop("sqlRestorePointId", UNSET)
+        )
 
         def _parse_cosmos_db_restore_point_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -155,7 +157,9 @@ class RestorePointDataRetrievalJobInfo:
                 pass
             return cast(None | Unset | UUID, data)
 
-        cosmos_db_restore_point_id = _parse_cosmos_db_restore_point_id(d.pop("cosmosDbRestorePointId", UNSET))
+        cosmos_db_restore_point_id = _parse_cosmos_db_restore_point_id(
+            d.pop("cosmosDbRestorePointId", UNSET)
+        )
 
         def _parse_initiator(data: object) -> None | str | Unset:
             if data is None:

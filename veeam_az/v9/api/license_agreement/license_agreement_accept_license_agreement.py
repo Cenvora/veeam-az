@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any, cast
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -35,7 +35,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | ProblemDetails400 | ProblemDetails401 | None:
     if response.status_code == 204:
         response_204 = cast(Any, None)
@@ -58,7 +58,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | ProblemDetails400 | ProblemDetails401]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -73,10 +73,10 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: list[DocumentChecksum] | Unset = UNSET,
 ) -> Response[Any | ProblemDetails400 | ProblemDetails401]:
-    r"""Accept License Agreements
+    """Accept License Agreements
 
      The HTTP POST request to the `/licenseAgreement/accept` endpoint allows you to accept terms of the
-    license agreements.<br> <div class=\"note\"><strong>NOTE</strong> <br>To read the specific agreement
+    license agreements.<br> <div class="note"><strong>NOTE</strong> <br>To read the specific agreement
     and get the parameters `checksum` and `type` required for accepting that agreement, send the HTTP
     GET request to the [Get License
     Agreements](#tag/LicenseAgreement/operation/LicenseAgreement_GetLicenseAgreement) endpoint.</div>
@@ -86,7 +86,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ProblemDetails400 | ProblemDetails401]
@@ -108,10 +108,10 @@ def sync(
     client: AuthenticatedClient | Client,
     body: list[DocumentChecksum] | Unset = UNSET,
 ) -> Any | ProblemDetails400 | ProblemDetails401 | None:
-    r"""Accept License Agreements
+    """Accept License Agreements
 
      The HTTP POST request to the `/licenseAgreement/accept` endpoint allows you to accept terms of the
-    license agreements.<br> <div class=\"note\"><strong>NOTE</strong> <br>To read the specific agreement
+    license agreements.<br> <div class="note"><strong>NOTE</strong> <br>To read the specific agreement
     and get the parameters `checksum` and `type` required for accepting that agreement, send the HTTP
     GET request to the [Get License
     Agreements](#tag/LicenseAgreement/operation/LicenseAgreement_GetLicenseAgreement) endpoint.</div>
@@ -121,7 +121,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ProblemDetails400 | ProblemDetails401
@@ -138,10 +138,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: list[DocumentChecksum] | Unset = UNSET,
 ) -> Response[Any | ProblemDetails400 | ProblemDetails401]:
-    r"""Accept License Agreements
+    """Accept License Agreements
 
      The HTTP POST request to the `/licenseAgreement/accept` endpoint allows you to accept terms of the
-    license agreements.<br> <div class=\"note\"><strong>NOTE</strong> <br>To read the specific agreement
+    license agreements.<br> <div class="note"><strong>NOTE</strong> <br>To read the specific agreement
     and get the parameters `checksum` and `type` required for accepting that agreement, send the HTTP
     GET request to the [Get License
     Agreements](#tag/LicenseAgreement/operation/LicenseAgreement_GetLicenseAgreement) endpoint.</div>
@@ -151,7 +151,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ProblemDetails400 | ProblemDetails401]
@@ -171,10 +171,10 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: list[DocumentChecksum] | Unset = UNSET,
 ) -> Any | ProblemDetails400 | ProblemDetails401 | None:
-    r"""Accept License Agreements
+    """Accept License Agreements
 
      The HTTP POST request to the `/licenseAgreement/accept` endpoint allows you to accept terms of the
-    license agreements.<br> <div class=\"note\"><strong>NOTE</strong> <br>To read the specific agreement
+    license agreements.<br> <div class="note"><strong>NOTE</strong> <br>To read the specific agreement
     and get the parameters `checksum` and `type` required for accepting that agreement, send the HTTP
     GET request to the [Get License
     Agreements](#tag/LicenseAgreement/operation/LicenseAgreement_GetLicenseAgreement) endpoint.</div>
@@ -184,7 +184,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ProblemDetails400 | ProblemDetails401

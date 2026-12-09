@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PeriodicallyType(str, Enum):
+class PeriodicallyType(StrEnum):
     CONTINUOUSLY = "Continuously"
     HOURS = "Hours"
     MINUTES = "Minutes"

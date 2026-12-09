@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 
 from ..models.credentials_state_filter_options import CredentialsStateFilterOptions
 from ..models.protection_status import ProtectionStatus
-from ..models.sql_backup_destination_filter_options import SqlBackupDestinationFilterOptions
+from ..models.sql_backup_destination_filter_options import (
+    SqlBackupDestinationFilterOptions,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="DatabaseExportOptions")
@@ -127,7 +129,9 @@ class DatabaseExportOptions:
         elif isinstance(self.backup_destination, list):
             backup_destination = []
             for backup_destination_type_0_item_data in self.backup_destination:
-                backup_destination_type_0_item = backup_destination_type_0_item_data.value
+                backup_destination_type_0_item = (
+                    backup_destination_type_0_item_data.value
+                )
                 backup_destination.append(backup_destination_type_0_item)
 
         else:
@@ -164,7 +168,7 @@ class DatabaseExportOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_database_ids(data: object) -> list[str] | None | Unset:
@@ -250,7 +254,9 @@ class DatabaseExportOptions:
                 return data
             return cast(int | None | Unset, data)
 
-        assignable_by_sql_account_id = _parse_assignable_by_sql_account_id(d.pop("assignableBySqlAccountId", UNSET))
+        assignable_by_sql_account_id = _parse_assignable_by_sql_account_id(
+            d.pop("assignableBySqlAccountId", UNSET)
+        )
 
         def _parse_region_ids(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -269,7 +275,9 @@ class DatabaseExportOptions:
 
         region_ids = _parse_region_ids(d.pop("regionIds", UNSET))
 
-        def _parse_protection_status(data: object) -> list[ProtectionStatus] | None | Unset:
+        def _parse_protection_status(
+            data: object,
+        ) -> list[ProtectionStatus] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -280,7 +288,9 @@ class DatabaseExportOptions:
                 protection_status_type_0 = []
                 _protection_status_type_0 = data
                 for protection_status_type_0_item_data in _protection_status_type_0:
-                    protection_status_type_0_item = ProtectionStatus(protection_status_type_0_item_data)
+                    protection_status_type_0_item = ProtectionStatus(
+                        protection_status_type_0_item_data
+                    )
 
                     protection_status_type_0.append(protection_status_type_0_item)
 
@@ -291,7 +301,9 @@ class DatabaseExportOptions:
 
         protection_status = _parse_protection_status(d.pop("protectionStatus", UNSET))
 
-        def _parse_backup_destination(data: object) -> list[SqlBackupDestinationFilterOptions] | None | Unset:
+        def _parse_backup_destination(
+            data: object,
+        ) -> list[SqlBackupDestinationFilterOptions] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -313,7 +325,9 @@ class DatabaseExportOptions:
                 pass
             return cast(list[SqlBackupDestinationFilterOptions] | None | Unset, data)
 
-        backup_destination = _parse_backup_destination(d.pop("backupDestination", UNSET))
+        backup_destination = _parse_backup_destination(
+            d.pop("backupDestination", UNSET)
+        )
 
         db_from_protected_regions = d.pop("dbFromProtectedRegions", UNSET)
 

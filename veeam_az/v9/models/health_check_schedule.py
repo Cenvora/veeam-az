@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.day_number_in_month_health_check import DayNumberInMonthHealthCheck
 from ..models.day_of_week import DayOfWeek
@@ -17,7 +16,7 @@ T = TypeVar("T", bound="HealthCheckSchedule")
 
 @_attrs_define
 class HealthCheckSchedule:
-    r"""\[Applies if backup creation is enabled for the backup policy] Specifies the health check schedule settings.
+    """\\[Applies if backup creation is enabled for the backup policy] Specifies the health check schedule settings.
 
     Attributes:
         health_check_enabled (bool | Unset): Defines whether health check is enabled for the backup policy.
@@ -25,7 +24,7 @@ class HealthCheckSchedule:
         day_number_in_month (DayNumberInMonthHealthCheck | Unset): Specifies the day of the month when the health check
             will run.
         days_of_week (list[DayOfWeek] | None | Unset): Specifies the day of the week when the health check will run.
-        day_of_month (int | None | Unset): \[Applies if the *OnDay* value is specified for the `dayNumberInMonth`
+        day_of_month (int | None | Unset): \\[Applies if the *OnDay* value is specified for the `dayNumberInMonth`
             parameter] Specifies the ordinal number of the day of the month when the health check will run.
         months (list[Month] | None | Unset): Specifies the months when the health check will run.
     """
@@ -97,7 +96,7 @@ class HealthCheckSchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         health_check_enabled = d.pop("healthCheckEnabled", UNSET)
 
@@ -106,7 +105,7 @@ class HealthCheckSchedule:
         if isinstance(_local_time, Unset):
             local_time = UNSET
         else:
-            local_time = isoparse(_local_time)
+            local_time = datetime.datetime.fromisoformat(_local_time)
 
         _day_number_in_month = d.pop("dayNumberInMonth", UNSET)
         day_number_in_month: DayNumberInMonthHealthCheck | Unset

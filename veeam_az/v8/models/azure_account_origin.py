@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AzureAccountOrigin(str, Enum):
+class AzureAccountOrigin(StrEnum):
     DEVICE_AUTHENTICATION = "Device Authentication"
     IMPORTED_CERTIFICATE = "Imported Certificate"
     IMPORTED_SECRET = "Imported Secret"

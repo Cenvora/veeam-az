@@ -51,16 +51,20 @@ as aliases for `"8"`. A `host` without a scheme gets `https://` prepended.
 
 ## How to support new API versions
 1. Download the OpenAPI schema into openapi_schemas
-2. Install the openapi-python-client package
+2. Install the openapi-python-client package (0.30, the `dev` extra pins it)
 3. Run `python fix_openapi_schema.py .\openapi_schemas\vbaz_rest_{version}.json .\openapi_schemas\vbaz_rest_{version}_fixed.json` 
-4. Run `openapi-python-client generate --path ".\openapi_schemas\vbaz_rest_{version}_fixed.json" --output-path ".\veeam_az" --overwrite`
+4. Run `openapi-python-client generate --path ".\openapi_schemas\vbaz_rest_{version}_fixed.json" --output-path ".\veeam_az" --overwrite --meta none`
 5. Fix any warnings/errors
 6. Rename the folder to match the API version (i.e., `v9`)
-7. Add the version mapping to versions.py
-8. Write pytest tests
-9. If an older API has been deprecated, delete its folder, json, and version.py entry, then update the supported versions section of the readme
+7. Run `python fix_unset_imports.py .\veeam_az\{version}`: the generator leaves `Unset` out of the imports of operations with more than one request content type, so they fail to import
+8. Add the version mapping to versions.py
+9. Write pytest tests
+10. If an older API has been deprecated, delete its folder, json, and version.py entry, then update the supported versions section of the readme
 
 ## Install
+
+Requires Python 3.11 or later.
+
 ### From PyPi
 `pip install veeam-az`
 

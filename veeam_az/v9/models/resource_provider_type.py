@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ResourceProviderType(str, Enum):
+class ResourceProviderType(StrEnum):
     COSMOSDB = "CosmosDb"
     SQLMANAGEDINSTANCE = "SqlManagedInstance"
     SQLSERVER = "SqlServer"

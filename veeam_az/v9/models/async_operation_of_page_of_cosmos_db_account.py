@@ -2,18 +2,19 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.job_status import JobStatus
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.async_operation_of_page_of_cosmos_db_account_links import AsyncOperationOfPageOfCosmosDbAccountLinks
+    from ..models.async_operation_of_page_of_cosmos_db_account_links import (
+        AsyncOperationOfPageOfCosmosDbAccountLinks,
+    )
     from ..models.page_of_cosmos_db_account import PageOfCosmosDbAccount
     from ..models.problem_details import ProblemDetails
 
@@ -23,13 +24,14 @@ T = TypeVar("T", bound="AsyncOperationOfPageOfCosmosDbAccount")
 
 @_attrs_define
 class AsyncOperationOfPageOfCosmosDbAccount:
-    r"""Information on the session.
+    """Information on the session.
 
     Attributes:
         id (UUID): System ID assigned to the session in the Veeam Backup for Microsoft Azure REST API.
         start_time (datetime.datetime): Date and time when the session started.
         status (JobStatus): Specifies the status of the performed session.
-        error (ProblemDetails | Unset): \[Applies only if the session completes with an error] Information on the error.
+        error (ProblemDetails | Unset): \\[Applies only if the session completes with an error] Information on the
+            error.
         field_links (AsyncOperationOfPageOfCosmosDbAccountLinks | Unset): URLs of operations where the properties
             obtained in the response can be used as an input.
         result (PageOfCosmosDbAccount | Unset): Information on the response.
@@ -81,7 +83,7 @@ class AsyncOperationOfPageOfCosmosDbAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.async_operation_of_page_of_cosmos_db_account_links import (
             AsyncOperationOfPageOfCosmosDbAccountLinks,
         )
@@ -91,7 +93,7 @@ class AsyncOperationOfPageOfCosmosDbAccount:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
-        start_time = isoparse(d.pop("startTime"))
+        start_time = datetime.datetime.fromisoformat(d.pop("startTime"))
 
         status = JobStatus(d.pop("status"))
 
@@ -107,7 +109,9 @@ class AsyncOperationOfPageOfCosmosDbAccount:
         if isinstance(_field_links, Unset):
             field_links = UNSET
         else:
-            field_links = AsyncOperationOfPageOfCosmosDbAccountLinks.from_dict(_field_links)
+            field_links = AsyncOperationOfPageOfCosmosDbAccountLinks.from_dict(
+                _field_links
+            )
 
         _result = d.pop("result", UNSET)
         result: PageOfCosmosDbAccount | Unset

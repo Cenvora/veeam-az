@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SessionType(str, Enum):
+class SessionType(StrEnum):
     CONFIGURATIONBACKUP = "ConfigurationBackup"
     COSMOSDBCONFIGURATION = "CosmosDbConfiguration"
     DELETION = "Deletion"

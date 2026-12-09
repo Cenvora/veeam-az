@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VirtualMachineSnapshotExpansion(str, Enum):
+class VirtualMachineSnapshotExpansion(StrEnum):
     ALL = "All"
     NONE = "None"
     RESTOREPOINT = "RestorePoint"

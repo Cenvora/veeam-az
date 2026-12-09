@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StorageAccessTier(str, Enum):
+class StorageAccessTier(StrEnum):
     ARCHIVE = "Archive"
     COLD = "Cold"
     COOL = "Cool"

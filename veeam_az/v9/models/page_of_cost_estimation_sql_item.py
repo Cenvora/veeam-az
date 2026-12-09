@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,7 +11,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.cost_estimation_sql_data import CostEstimationSqlData
     from ..models.cost_estimation_sql_item import CostEstimationSqlItem
-    from ..models.page_of_cost_estimation_sql_item_links import PageOfCostEstimationSqlItemLinks
+    from ..models.page_of_cost_estimation_sql_item_links import (
+        PageOfCostEstimationSqlItemLinks,
+    )
 
 
 T = TypeVar("T", bound="PageOfCostEstimationSqlItem")
@@ -86,10 +88,12 @@ class PageOfCostEstimationSqlItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cost_estimation_sql_data import CostEstimationSqlData
         from ..models.cost_estimation_sql_item import CostEstimationSqlItem
-        from ..models.page_of_cost_estimation_sql_item_links import PageOfCostEstimationSqlItemLinks
+        from ..models.page_of_cost_estimation_sql_item_links import (
+            PageOfCostEstimationSqlItemLinks,
+        )
 
         d = dict(src_dict)
         offset = d.pop("offset")

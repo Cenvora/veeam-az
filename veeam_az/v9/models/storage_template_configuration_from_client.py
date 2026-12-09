@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.archive_repository_configuration_from_client import ArchiveRepositoryConfigurationFromClient
-    from ..models.backup_repository_configuration_from_client import BackupRepositoryConfigurationFromClient
+    from ..models.archive_repository_configuration_from_client import (
+        ArchiveRepositoryConfigurationFromClient,
+    )
+    from ..models.backup_repository_configuration_from_client import (
+        BackupRepositoryConfigurationFromClient,
+    )
 
 
 T = TypeVar("T", bound="StorageTemplateConfigurationFromClient")
@@ -51,9 +55,13 @@ class StorageTemplateConfigurationFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.archive_repository_configuration_from_client import ArchiveRepositoryConfigurationFromClient
-        from ..models.backup_repository_configuration_from_client import BackupRepositoryConfigurationFromClient
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.archive_repository_configuration_from_client import (
+            ArchiveRepositoryConfigurationFromClient,
+        )
+        from ..models.backup_repository_configuration_from_client import (
+            BackupRepositoryConfigurationFromClient,
+        )
 
         d = dict(src_dict)
         _backup_repository = d.pop("backupRepository", UNSET)
@@ -61,14 +69,18 @@ class StorageTemplateConfigurationFromClient:
         if isinstance(_backup_repository, Unset):
             backup_repository = UNSET
         else:
-            backup_repository = BackupRepositoryConfigurationFromClient.from_dict(_backup_repository)
+            backup_repository = BackupRepositoryConfigurationFromClient.from_dict(
+                _backup_repository
+            )
 
         _archive_repository = d.pop("archiveRepository", UNSET)
         archive_repository: ArchiveRepositoryConfigurationFromClient | Unset
         if isinstance(_archive_repository, Unset):
             archive_repository = UNSET
         else:
-            archive_repository = ArchiveRepositoryConfigurationFromClient.from_dict(_archive_repository)
+            archive_repository = ArchiveRepositoryConfigurationFromClient.from_dict(
+                _archive_repository
+            )
 
         storage_template_configuration_from_client = cls(
             backup_repository=backup_repository,

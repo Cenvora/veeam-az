@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DayNumberInMonthHealthCheck(str, Enum):
+class DayNumberInMonthHealthCheck(StrEnum):
     EVERYDAY = "EveryDay"
     EVERYSELECTEDDAY = "EverySelectedDay"
     FIRST = "First"

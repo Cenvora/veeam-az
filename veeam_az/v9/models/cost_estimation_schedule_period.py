@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CostEstimationSchedulePeriod(str, Enum):
+class CostEstimationSchedulePeriod(StrEnum):
     DAILY = "Daily"
     MONTHLY = "Monthly"
     UNKNOWN = "Unknown"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -70,7 +70,7 @@ class SnapshotSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.tag_from_client import TagFromClient
         from ..models.user_scripts import UserScripts
 
@@ -87,7 +87,9 @@ class SnapshotSettings:
                 additional_tags_type_0 = []
                 _additional_tags_type_0 = data
                 for additional_tags_type_0_item_data in _additional_tags_type_0:
-                    additional_tags_type_0_item = TagFromClient.from_dict(additional_tags_type_0_item_data)
+                    additional_tags_type_0_item = TagFromClient.from_dict(
+                        additional_tags_type_0_item_data
+                    )
 
                     additional_tags_type_0.append(additional_tags_type_0_item)
 

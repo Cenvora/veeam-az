@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -13,7 +13,9 @@ from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
 from ...models.problem_details_415 import ProblemDetails415
-from ...models.sql_policy_configuration_test_result import SqlPolicyConfigurationTestResult
+from ...models.sql_policy_configuration_test_result import (
+    SqlPolicyConfigurationTestResult,
+)
 from ...types import Response
 
 
@@ -37,7 +39,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     AsyncOperationOfArrayOfSqlPolicyConfigurationTestResult
     | ProblemDetails400
@@ -51,14 +53,20 @@ def _parse_response(
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in _response_200:
-            response_200_item = SqlPolicyConfigurationTestResult.from_dict(response_200_item_data)
+            response_200_item = SqlPolicyConfigurationTestResult.from_dict(
+                response_200_item_data
+            )
 
             response_200.append(response_200_item)
 
         return response_200
 
     if response.status_code == 202:
-        response_202 = AsyncOperationOfArrayOfSqlPolicyConfigurationTestResult.from_dict(response.json())
+        response_202 = (
+            AsyncOperationOfArrayOfSqlPolicyConfigurationTestResult.from_dict(
+                response.json()
+            )
+        )
 
         return response_202
 
@@ -89,7 +97,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
     AsyncOperationOfArrayOfSqlPolicyConfigurationTestResult
     | ProblemDetails400
@@ -128,7 +136,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfArrayOfSqlPolicyConfigurationTestResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | list[SqlPolicyConfigurationTestResult]]
@@ -168,7 +176,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfArrayOfSqlPolicyConfigurationTestResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | list[SqlPolicyConfigurationTestResult]
@@ -202,7 +210,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfArrayOfSqlPolicyConfigurationTestResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | list[SqlPolicyConfigurationTestResult]]
@@ -240,7 +248,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfArrayOfSqlPolicyConfigurationTestResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | list[SqlPolicyConfigurationTestResult]

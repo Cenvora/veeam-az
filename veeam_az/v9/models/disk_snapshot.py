@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -173,7 +173,7 @@ class DiskSnapshot:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_subscription import AzureSubscription
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
         from ..models.region import Region
@@ -270,7 +270,9 @@ class DiskSnapshot:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -299,7 +301,9 @@ class DiskSnapshot:
                 snapshot_accounts_type_0 = []
                 _snapshot_accounts_type_0 = data
                 for snapshot_accounts_type_0_item_data in _snapshot_accounts_type_0:
-                    snapshot_accounts_type_0_item = UUID(snapshot_accounts_type_0_item_data)
+                    snapshot_accounts_type_0_item = UUID(
+                        snapshot_accounts_type_0_item_data
+                    )
 
                     snapshot_accounts_type_0.append(snapshot_accounts_type_0_item)
 

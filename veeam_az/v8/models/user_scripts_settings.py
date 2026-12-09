@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -97,7 +97,7 @@ class UserScriptsSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         scripts_enabled = d.pop("scriptsEnabled", UNSET)
 
@@ -117,7 +117,9 @@ class UserScriptsSettings:
                 return data
             return cast(None | str | Unset, data)
 
-        pre_script_arguments = _parse_pre_script_arguments(d.pop("preScriptArguments", UNSET))
+        pre_script_arguments = _parse_pre_script_arguments(
+            d.pop("preScriptArguments", UNSET)
+        )
 
         def _parse_post_script_path(data: object) -> None | str | Unset:
             if data is None:
@@ -135,7 +137,9 @@ class UserScriptsSettings:
                 return data
             return cast(None | str | Unset, data)
 
-        post_script_arguments = _parse_post_script_arguments(d.pop("postScriptArguments", UNSET))
+        post_script_arguments = _parse_post_script_arguments(
+            d.pop("postScriptArguments", UNSET)
+        )
 
         repository_snapshots_only = d.pop("repositorySnapshotsOnly", UNSET)
 

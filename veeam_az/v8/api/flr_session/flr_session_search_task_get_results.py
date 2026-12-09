@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -32,8 +32,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> FlrSessionSearchTaskResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    FlrSessionSearchTaskResult
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     if response.status_code == 200:
         response_200 = FlrSessionSearchTaskResult.from_dict(response.json())
 
@@ -66,9 +73,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    FlrSessionSearchTaskResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    FlrSessionSearchTaskResult
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -84,7 +95,11 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[
-    FlrSessionSearchTaskResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    FlrSessionSearchTaskResult
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     """Get Search Results
 
@@ -97,7 +112,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[FlrSessionSearchTaskResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -120,7 +135,14 @@ def sync(
     search_task_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> FlrSessionSearchTaskResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    FlrSessionSearchTaskResult
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Get Search Results
 
      The HTTP GET request to the `/api/v8/flr/{flrSessionId}/search/{searchTaskId}/results` endpoint
@@ -132,7 +154,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         FlrSessionSearchTaskResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -151,7 +173,11 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[
-    FlrSessionSearchTaskResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
+    FlrSessionSearchTaskResult
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
 ]:
     """Get Search Results
 
@@ -164,7 +190,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[FlrSessionSearchTaskResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -185,7 +211,14 @@ async def asyncio(
     search_task_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> FlrSessionSearchTaskResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    FlrSessionSearchTaskResult
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Get Search Results
 
      The HTTP GET request to the `/api/v8/flr/{flrSessionId}/search/{searchTaskId}/results` endpoint
@@ -197,7 +230,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         FlrSessionSearchTaskResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

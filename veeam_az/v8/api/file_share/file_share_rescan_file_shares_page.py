@@ -2,12 +2,16 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.async_operation_of_page_of_file_share import AsyncOperationOfPageOfFileShare
-from ...models.file_share_backup_destination_filter_options import FileShareBackupDestinationFilterOptions
+from ...models.async_operation_of_page_of_file_share import (
+    AsyncOperationOfPageOfFileShare,
+)
+from ...models.file_share_backup_destination_filter_options import (
+    FileShareBackupDestinationFilterOptions,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -26,7 +30,9 @@ def _get_kwargs(
     service_account_id: str | Unset = UNSET,
     file_share_from_protected_regions: bool | Unset = UNSET,
     protection_status: list[ProtectionStatus] | None | Unset = UNSET,
-    backup_destination: list[FileShareBackupDestinationFilterOptions] | None | Unset = UNSET,
+    backup_destination: list[FileShareBackupDestinationFilterOptions]
+    | None
+    | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -112,8 +118,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AsyncOperationOfPageOfFileShare | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    AsyncOperationOfPageOfFileShare
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 202:
         response_202 = AsyncOperationOfPageOfFileShare.from_dict(response.json())
 
@@ -141,8 +153,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AsyncOperationOfPageOfFileShare | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    AsyncOperationOfPageOfFileShare
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -163,8 +180,15 @@ def sync_detailed(
     service_account_id: str | Unset = UNSET,
     file_share_from_protected_regions: bool | Unset = UNSET,
     protection_status: list[ProtectionStatus] | None | Unset = UNSET,
-    backup_destination: list[FileShareBackupDestinationFilterOptions] | None | Unset = UNSET,
-) -> Response[AsyncOperationOfPageOfFileShare | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    backup_destination: list[FileShareBackupDestinationFilterOptions]
+    | None
+    | Unset = UNSET,
+) -> Response[
+    AsyncOperationOfPageOfFileShare
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Azure Files Rescan
 
      The HTTP POST request to the `/fileShares/rescan` endpoint launches a rescan operation for Azure
@@ -184,7 +208,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfFileShare | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -222,8 +246,16 @@ def sync(
     service_account_id: str | Unset = UNSET,
     file_share_from_protected_regions: bool | Unset = UNSET,
     protection_status: list[ProtectionStatus] | None | Unset = UNSET,
-    backup_destination: list[FileShareBackupDestinationFilterOptions] | None | Unset = UNSET,
-) -> AsyncOperationOfPageOfFileShare | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    backup_destination: list[FileShareBackupDestinationFilterOptions]
+    | None
+    | Unset = UNSET,
+) -> (
+    AsyncOperationOfPageOfFileShare
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Azure Files Rescan
 
      The HTTP POST request to the `/fileShares/rescan` endpoint launches a rescan operation for Azure
@@ -243,7 +275,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfFileShare | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -276,8 +308,15 @@ async def asyncio_detailed(
     service_account_id: str | Unset = UNSET,
     file_share_from_protected_regions: bool | Unset = UNSET,
     protection_status: list[ProtectionStatus] | None | Unset = UNSET,
-    backup_destination: list[FileShareBackupDestinationFilterOptions] | None | Unset = UNSET,
-) -> Response[AsyncOperationOfPageOfFileShare | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    backup_destination: list[FileShareBackupDestinationFilterOptions]
+    | None
+    | Unset = UNSET,
+) -> Response[
+    AsyncOperationOfPageOfFileShare
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+]:
     """Azure Files Rescan
 
      The HTTP POST request to the `/fileShares/rescan` endpoint launches a rescan operation for Azure
@@ -297,7 +336,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfPageOfFileShare | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -333,8 +372,16 @@ async def asyncio(
     service_account_id: str | Unset = UNSET,
     file_share_from_protected_regions: bool | Unset = UNSET,
     protection_status: list[ProtectionStatus] | None | Unset = UNSET,
-    backup_destination: list[FileShareBackupDestinationFilterOptions] | None | Unset = UNSET,
-) -> AsyncOperationOfPageOfFileShare | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    backup_destination: list[FileShareBackupDestinationFilterOptions]
+    | None
+    | Unset = UNSET,
+) -> (
+    AsyncOperationOfPageOfFileShare
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Azure Files Rescan
 
      The HTTP POST request to the `/fileShares/rescan` endpoint launches a rescan operation for Azure
@@ -354,7 +401,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfPageOfFileShare | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

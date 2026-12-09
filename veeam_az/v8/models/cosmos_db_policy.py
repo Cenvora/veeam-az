@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.backup_type_nullable import BackupTypeNullable
 from ..models.job_status import JobStatus
@@ -15,7 +14,9 @@ from ..models.policy_cosmos_db_backup_workload import PolicyCosmosDbBackupWorklo
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cosmos_db_processing_credentials_type_0 import CosmosDbProcessingCredentialsType0
+    from ..models.cosmos_db_processing_credentials_type_0 import (
+        CosmosDbProcessingCredentialsType0,
+    )
     from ..models.daily_cosmos_db_schedule import DailyCosmosDbSchedule
     from ..models.health_check_schedule import HealthCheckSchedule
     from ..models.links_dictionary_type_0 import LinksDictionaryType0
@@ -31,7 +32,7 @@ T = TypeVar("T", bound="CosmosDbPolicy")
 
 @_attrs_define
 class CosmosDbPolicy:
-    r"""
+    """
     Attributes:
         id (UUID | Unset): System ID assigned to a backup policy in the Veeam Backup for Microsoft Azure REST API.
         priority (int | Unset): Priority number of the backup policy.
@@ -70,7 +71,7 @@ class CosmosDbPolicy:
         monthly_schedule (MonthlyCosmosDbSchedule | Unset): /[Applies only to backup policies that have the *Backup to
             repository* option enabled] Specifies monthly schedule settings for the backup policy.
         yearly_schedule (YearlySchedule | Unset): Specifies the yearly schedule settings for the backup policy.
-        health_check_schedule (HealthCheckSchedule | Unset): \[Applies if backup creation is enabled for the backup
+        health_check_schedule (HealthCheckSchedule | Unset): \\[Applies if backup creation is enabled for the backup
             policy] Specifies the health check schedule settings.
         default_backup_account_id (None | str | Unset): /[Applies only to backup policies that have the *Backup to
             repository* option enabled] System ID assigned in the Veeam Backup for Microsoft Azure REST API to a default
@@ -109,7 +110,9 @@ class CosmosDbPolicy:
     credentials_list: CosmosDbProcessingCredentialsType0 | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.cosmos_db_processing_credentials_type_0 import CosmosDbProcessingCredentialsType0
+        from ..models.cosmos_db_processing_credentials_type_0 import (
+            CosmosDbProcessingCredentialsType0,
+        )
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
         id: str | Unset = UNSET
@@ -172,7 +175,9 @@ class CosmosDbPolicy:
 
         is_archive_backup_configured = self.is_archive_backup_configured
 
-        create_private_endpoint_to_workload_automatically = self.create_private_endpoint_to_workload_automatically
+        create_private_endpoint_to_workload_automatically = (
+            self.create_private_endpoint_to_workload_automatically
+        )
 
         field_links: dict[str, Any] | None | Unset
         if isinstance(self.field_links, Unset):
@@ -311,8 +316,10 @@ class CosmosDbPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cosmos_db_processing_credentials_type_0 import CosmosDbProcessingCredentialsType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cosmos_db_processing_credentials_type_0 import (
+            CosmosDbProcessingCredentialsType0,
+        )
         from ..models.daily_cosmos_db_schedule import DailyCosmosDbSchedule
         from ..models.health_check_schedule import HealthCheckSchedule
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
@@ -350,7 +357,9 @@ class CosmosDbPolicy:
         else:
             service_account_id = UUID(_service_account_id)
 
-        def _parse_backup_workloads(data: object) -> list[PolicyCosmosDbBackupWorkload] | None | Unset:
+        def _parse_backup_workloads(
+            data: object,
+        ) -> list[PolicyCosmosDbBackupWorkload] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -361,7 +370,9 @@ class CosmosDbPolicy:
                 backup_workloads_type_0 = []
                 _backup_workloads_type_0 = data
                 for backup_workloads_type_0_item_data in _backup_workloads_type_0:
-                    backup_workloads_type_0_item = PolicyCosmosDbBackupWorkload(backup_workloads_type_0_item_data)
+                    backup_workloads_type_0_item = PolicyCosmosDbBackupWorkload(
+                        backup_workloads_type_0_item_data
+                    )
 
                     backup_workloads_type_0.append(backup_workloads_type_0_item)
 
@@ -407,7 +418,9 @@ class CosmosDbPolicy:
         else:
             continuous_backup_type = PolicyCosmosDbBackupTier(_continuous_backup_type)
 
-        def _parse_next_execution_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_next_execution_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -415,18 +428,22 @@ class CosmosDbPolicy:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_execution_time_type_0 = isoparse(data)
+                next_execution_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_execution_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        next_execution_time = _parse_next_execution_time(d.pop("nextExecutionTime", UNSET))
+        next_execution_time = _parse_next_execution_time(
+            d.pop("nextExecutionTime", UNSET)
+        )
 
         is_archive_backup_configured = d.pop("isArchiveBackupConfigured", UNSET)
 
-        create_private_endpoint_to_workload_automatically = d.pop("createPrivateEndpointToWorkloadAutomatically", UNSET)
+        create_private_endpoint_to_workload_automatically = d.pop(
+            "createPrivateEndpointToWorkloadAutomatically", UNSET
+        )
 
         def _parse_field_links(data: object) -> LinksDictionaryType0 | None | Unset:
             if data is None:
@@ -436,7 +453,9 @@ class CosmosDbPolicy:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -475,7 +494,9 @@ class CosmosDbPolicy:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
         def _parse_is_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -526,7 +547,9 @@ class CosmosDbPolicy:
         if isinstance(_health_check_schedule, Unset):
             health_check_schedule = UNSET
         else:
-            health_check_schedule = HealthCheckSchedule.from_dict(_health_check_schedule)
+            health_check_schedule = HealthCheckSchedule.from_dict(
+                _health_check_schedule
+            )
 
         def _parse_default_backup_account_id(data: object) -> None | str | Unset:
             if data is None:
@@ -535,9 +558,13 @@ class CosmosDbPolicy:
                 return data
             return cast(None | str | Unset, data)
 
-        default_backup_account_id = _parse_default_backup_account_id(d.pop("defaultBackupAccountId", UNSET))
+        default_backup_account_id = _parse_default_backup_account_id(
+            d.pop("defaultBackupAccountId", UNSET)
+        )
 
-        def _parse_credentials_list(data: object) -> CosmosDbProcessingCredentialsType0 | None | Unset:
+        def _parse_credentials_list(
+            data: object,
+        ) -> CosmosDbProcessingCredentialsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

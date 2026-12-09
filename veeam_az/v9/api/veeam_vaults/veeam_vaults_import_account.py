@@ -1,11 +1,13 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.async_operation_of_veeam_vault_account_import_result import AsyncOperationOfVeeamVaultAccountImportResult
+from ...models.async_operation_of_veeam_vault_account_import_result import (
+    AsyncOperationOfVeeamVaultAccountImportResult,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_404 import ProblemDetails404
@@ -36,7 +38,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     AsyncOperationOfVeeamVaultAccountImportResult
     | ProblemDetails400
@@ -53,7 +55,9 @@ def _parse_response(
         return response_200
 
     if response.status_code == 202:
-        response_202 = AsyncOperationOfVeeamVaultAccountImportResult.from_dict(response.json())
+        response_202 = AsyncOperationOfVeeamVaultAccountImportResult.from_dict(
+            response.json()
+        )
 
         return response_202
 
@@ -89,7 +93,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
     AsyncOperationOfVeeamVaultAccountImportResult
     | ProblemDetails400
@@ -132,7 +136,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfVeeamVaultAccountImportResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | VeeamVaultAccountImportResult]
@@ -175,7 +179,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfVeeamVaultAccountImportResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | VeeamVaultAccountImportResult
@@ -212,7 +216,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AsyncOperationOfVeeamVaultAccountImportResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | VeeamVaultAccountImportResult]
@@ -253,7 +257,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AsyncOperationOfVeeamVaultAccountImportResult | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | ProblemDetails409 | ProblemDetails415 | VeeamVaultAccountImportResult

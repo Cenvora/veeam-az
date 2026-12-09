@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -49,8 +49,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfFlrSessionItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfFlrSessionItem.from_dict(response.json())
 
@@ -78,8 +84,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -95,7 +103,9 @@ def sync_detailed(
     body: FlrSessionBrowseRequest,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404]:
+) -> Response[
+    PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404
+]:
     """Browse Files and Folders of Azure VM
 
      The HTTP POST request to the `/api/v9/flr/{flrSessionId}/browse` endpoint allows you to browse files
@@ -109,7 +119,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404]
@@ -136,7 +146,13 @@ def sync(
     body: FlrSessionBrowseRequest,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | None:
+) -> (
+    PageOfFlrSessionItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | None
+):
     """Browse Files and Folders of Azure VM
 
      The HTTP POST request to the `/api/v9/flr/{flrSessionId}/browse` endpoint allows you to browse files
@@ -150,7 +166,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404
@@ -172,7 +188,9 @@ async def asyncio_detailed(
     body: FlrSessionBrowseRequest,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404]:
+) -> Response[
+    PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404
+]:
     """Browse Files and Folders of Azure VM
 
      The HTTP POST request to the `/api/v9/flr/{flrSessionId}/browse` endpoint allows you to browse files
@@ -186,7 +204,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404]
@@ -211,7 +229,13 @@ async def asyncio(
     body: FlrSessionBrowseRequest,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404 | None:
+) -> (
+    PageOfFlrSessionItem
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails404
+    | None
+):
     """Browse Files and Folders of Azure VM
 
      The HTTP POST request to the `/api/v9/flr/{flrSessionId}/browse` endpoint allows you to browse files
@@ -225,7 +249,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfFlrSessionItem | ProblemDetails400 | ProblemDetails401 | ProblemDetails404

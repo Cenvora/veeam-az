@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -56,7 +56,7 @@ class ProtectedVnetExportOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_restore_point_ids(data: object) -> list[UUID] | None | Unset:
@@ -70,7 +70,9 @@ class ProtectedVnetExportOptions:
                 restore_point_ids_type_0 = []
                 _restore_point_ids_type_0 = data
                 for restore_point_ids_type_0_item_data in _restore_point_ids_type_0:
-                    restore_point_ids_type_0_item = UUID(restore_point_ids_type_0_item_data)
+                    restore_point_ids_type_0_item = UUID(
+                        restore_point_ids_type_0_item_data
+                    )
 
                     restore_point_ids_type_0.append(restore_point_ids_type_0_item)
 

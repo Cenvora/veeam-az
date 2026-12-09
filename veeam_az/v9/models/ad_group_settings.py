@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -12,14 +12,14 @@ T = TypeVar("T", bound="AdGroupSettings")
 
 @_attrs_define
 class AdGroupSettings:
-    r"""Specifies the settings of a Microsoft Entra group.
+    """Specifies the settings of a Microsoft Entra group.
 
     Attributes:
         group_id_to_add (None | str | Unset): Specifies the system ID assigned in the Veeam Backup for Microsoft Azure
             REST API to a Microsoft Entra group to which the account will be added.
         group_name_to_add (None | str | Unset): Specifies the name of the Microsoft Entra group to which the account
             will be added.
-        group_id_to_remove (None | str | Unset): \[Applies if an existing service account is being added] Specifies the
+        group_id_to_remove (None | str | Unset): \\[Applies if an existing service account is being added] Specifies the
             system ID assigned in the Veeam Backup for Microsoft Azure REST API to a Microsoft Entra group from which the
             account will be moved to *groupIdToAdd*.
     """
@@ -60,7 +60,7 @@ class AdGroupSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_group_id_to_add(data: object) -> None | str | Unset:

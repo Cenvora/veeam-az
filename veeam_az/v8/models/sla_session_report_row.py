@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.sla_session_status import SlaSessionStatus
 from ..types import UNSET, Unset
@@ -70,7 +69,7 @@ class SlaSessionReportRow:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _session_id = d.pop("sessionId", UNSET)
         session_id: UUID | Unset
@@ -93,14 +92,14 @@ class SlaSessionReportRow:
         if isinstance(_local_start_time, Unset):
             local_start_time = UNSET
         else:
-            local_start_time = isoparse(_local_start_time)
+            local_start_time = datetime.datetime.fromisoformat(_local_start_time)
 
         _start_time = d.pop("startTime", UNSET)
         start_time: datetime.datetime | Unset
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         sla_session_report_row = cls(
             session_id=session_id,

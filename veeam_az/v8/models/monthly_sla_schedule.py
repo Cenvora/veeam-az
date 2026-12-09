@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,14 +17,14 @@ T = TypeVar("T", bound="MonthlySlaSchedule")
 
 @_attrs_define
 class MonthlySlaSchedule:
-    r"""Specifies the monthly schedule settings.
+    """Specifies the monthly schedule settings.
 
     Attributes:
         schedule_enabled (bool | Unset): Defines whether the monthly schedule is enabled in the template.
         monthly_type (MonthlyType | Unset): Specifies the day of the month when the sessions will run.
         exact_day (int | None | Unset): Specifies the ordinal number of the day of the month when the restore points
             will be created.
-        day_of_week (DayOfWeek | Unset): \[Applies if the *SelectedDays* value is specified for the `DailyType`
+        day_of_week (DayOfWeek | Unset): \\[Applies if the *SelectedDays* value is specified for the `DailyType`
             parameter] Specifies the days of the week when the backup policy will run.
         selected_months (list[Month] | None | Unset): Specifies months when the restore points will be created.
         store_for (int | Unset): Specifies the time period (in number of time units) during which Veeam Backup for
@@ -98,7 +98,7 @@ class MonthlySlaSchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         schedule_enabled = d.pop("scheduleEnabled", UNSET)
 
@@ -136,7 +136,9 @@ class MonthlySlaSchedule:
                 selected_months_type_0 = []
                 _selected_months_type_0 = data
                 for selected_months_type_0_item_data in _selected_months_type_0:
-                    selected_months_type_0_item = Month(selected_months_type_0_item_data)
+                    selected_months_type_0_item = Month(
+                        selected_months_type_0_item_data
+                    )
 
                     selected_months_type_0.append(selected_months_type_0_item)
 

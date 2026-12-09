@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkerStatus(str, Enum):
+class WorkerStatus(StrEnum):
     BUSY = "Busy"
     CREATING = "Creating"
     DEALLOCATED = "Deallocated"

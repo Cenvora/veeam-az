@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -75,7 +75,7 @@ class DatabaseRestoreConfigParameters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_source_database_name(data: object) -> None | str | Unset:
@@ -85,7 +85,9 @@ class DatabaseRestoreConfigParameters:
                 return data
             return cast(None | str | Unset, data)
 
-        source_database_name = _parse_source_database_name(d.pop("sourceDatabaseName", UNSET))
+        source_database_name = _parse_source_database_name(
+            d.pop("sourceDatabaseName", UNSET)
+        )
 
         def _parse_database_name(data: object) -> None | str | Unset:
             if data is None:

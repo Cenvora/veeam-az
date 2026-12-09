@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ImmutabilityFilter(str, Enum):
+class ImmutabilityFilter(StrEnum):
     DISABLED = "Disabled"
     ENABLED = "Enabled"
 

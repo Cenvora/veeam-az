@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RepositoryValidateDeleteErrorCode(str, Enum):
+class RepositoryValidateDeleteErrorCode(StrEnum):
     HASACTIVEDATARETRIEVALTASK = "HasActiveDataRetrievalTask"
     UNKNOWN = "Unknown"
     USEDINCONFIGURATIONBACKUPSETTING = "UsedInConfigurationBackupSetting"

@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -98,7 +97,7 @@ class JobDeletedRestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_resource import AzureResource
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
@@ -121,7 +120,7 @@ class JobDeletedRestorePoint:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                snapshot_time_type_0 = isoparse(data)
+                snapshot_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return snapshot_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -163,7 +162,9 @@ class JobDeletedRestorePoint:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

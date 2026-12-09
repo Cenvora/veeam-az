@@ -2,11 +2,13 @@ from http import HTTPStatus
 from io import BytesIO
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.azure_service_account_export_options import AzureServiceAccountExportOptions
+from ...models.azure_service_account_export_options import (
+    AzureServiceAccountExportOptions,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -38,8 +40,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -72,8 +81,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -87,7 +98,9 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: AzureServiceAccountExportOptions | Unset = UNSET,
     accept: None | str | Unset = UNSET,
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+]:
     """Export Collection of Service Accounts
 
      The HTTP POST request to the `/accounts/azure/service/export` endpoint exports a list of service
@@ -101,7 +114,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -124,7 +137,14 @@ def sync(
     client: AuthenticatedClient | Client,
     body: AzureServiceAccountExportOptions | Unset = UNSET,
     accept: None | str | Unset = UNSET,
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     """Export Collection of Service Accounts
 
      The HTTP POST request to the `/accounts/azure/service/export` endpoint exports a list of service
@@ -138,7 +158,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
@@ -156,7 +176,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: AzureServiceAccountExportOptions | Unset = UNSET,
     accept: None | str | Unset = UNSET,
-) -> Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]:
+) -> Response[
+    File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415
+]:
     """Export Collection of Service Accounts
 
      The HTTP POST request to the `/accounts/azure/service/export` endpoint exports a list of service
@@ -170,7 +192,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415]
@@ -191,7 +213,14 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: AzureServiceAccountExportOptions | Unset = UNSET,
     accept: None | str | Unset = UNSET,
-) -> File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | None:
+) -> (
+    File
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | None
+):
     """Export Collection of Service Accounts
 
      The HTTP POST request to the `/accounts/azure/service/export` endpoint exports a list of service
@@ -205,7 +234,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415

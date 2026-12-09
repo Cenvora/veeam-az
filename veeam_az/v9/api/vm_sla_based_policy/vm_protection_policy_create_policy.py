@@ -1,11 +1,13 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.new_vm_protection_policy_from_client import NewVmProtectionPolicyFromClient
+from ...models.new_vm_protection_policy_from_client import (
+    NewVmProtectionPolicyFromClient,
+)
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
@@ -34,8 +36,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | VmProtectionPolicy | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | VmProtectionPolicy
+    | None
+):
     if response.status_code == 201:
         response_201 = VmProtectionPolicy.from_dict(response.json())
 
@@ -68,8 +77,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | VmProtectionPolicy]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | VmProtectionPolicy
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,7 +97,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: NewVmProtectionPolicyFromClient,
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | VmProtectionPolicy]:
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | VmProtectionPolicy
+]:
     """Create SLA-Based Backup Policy
 
      The HTTP POST request to the `/policy/slaBased/virtualMachines` endpoint creates a new SLA-based
@@ -93,7 +114,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | VmProtectionPolicy]
@@ -114,7 +135,14 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: NewVmProtectionPolicyFromClient,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | VmProtectionPolicy | None:
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | VmProtectionPolicy
+    | None
+):
     """Create SLA-Based Backup Policy
 
      The HTTP POST request to the `/policy/slaBased/virtualMachines` endpoint creates a new SLA-based
@@ -125,7 +153,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | VmProtectionPolicy
@@ -141,7 +169,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: NewVmProtectionPolicyFromClient,
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | VmProtectionPolicy]:
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | VmProtectionPolicy
+]:
     """Create SLA-Based Backup Policy
 
      The HTTP POST request to the `/policy/slaBased/virtualMachines` endpoint creates a new SLA-based
@@ -152,7 +186,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | VmProtectionPolicy]
@@ -171,7 +205,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: NewVmProtectionPolicyFromClient,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | VmProtectionPolicy | None:
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails415
+    | VmProtectionPolicy
+    | None
+):
     """Create SLA-Based Backup Policy
 
      The HTTP POST request to the `/policy/slaBased/virtualMachines` endpoint creates a new SLA-based
@@ -182,7 +223,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails415 | VmProtectionPolicy

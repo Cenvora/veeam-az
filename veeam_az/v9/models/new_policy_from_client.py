@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -28,7 +28,7 @@ T = TypeVar("T", bound="NewPolicyFromClient")
 
 @_attrs_define
 class NewPolicyFromClient:
-    r"""
+    """
     Attributes:
         tenant_id (str): Specifies a Microsoft Azure ID assigned to a tenant with which the service account used to
             protect Azure resources is associated.
@@ -39,7 +39,7 @@ class NewPolicyFromClient:
         name (str): Specifies a name for the backup policy.
         is_enabled (bool | None): Defines whether the policy is enabled.
         snapshot_settings (SnapshotSettings): Specifies cloud-native snapshot settings for the backup policy.
-        selected_items (PolicyBackupItemsFromClient | Unset): \[Applies if the *SelectedItems* value is specified for
+        selected_items (PolicyBackupItemsFromClient | Unset): \\[Applies if the *SelectedItems* value is specified for
             the `backupType` parameter] Specifies Azure resources to protect by the backup policy.
         excluded_items (PolicyExcludedItemsFromClient | Unset): Specifies Azure tags to identify the resources that
             should be excluded from the backup scope.
@@ -53,7 +53,7 @@ class NewPolicyFromClient:
         weekly_schedule (WeeklySchedule | Unset): Specifies the weekly schedule settings for the backup policy.
         monthly_schedule (MonthlySchedule | Unset): Specifies the monthly schedule settings for the backup policy.
         yearly_schedule (YearlySchedule | Unset): Specifies the yearly schedule settings for the backup policy.
-        health_check_schedule (HealthCheckSchedule | Unset): \[Applies if backup creation is enabled for the backup
+        health_check_schedule (HealthCheckSchedule | Unset): \\[Applies if backup creation is enabled for the backup
             policy] Specifies the health check schedule settings.
     """
 
@@ -176,12 +176,14 @@ class NewPolicyFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.daily_schedule import DailySchedule
         from ..models.health_check_schedule import HealthCheckSchedule
         from ..models.monthly_schedule import MonthlySchedule
         from ..models.policy_backup_items_from_client import PolicyBackupItemsFromClient
-        from ..models.policy_excluded_items_from_client import PolicyExcludedItemsFromClient
+        from ..models.policy_excluded_items_from_client import (
+            PolicyExcludedItemsFromClient,
+        )
         from ..models.policy_notification_settings import PolicyNotificationSettings
         from ..models.policy_region_from_client import PolicyRegionFromClient
         from ..models.retry_settings import RetrySettings
@@ -247,7 +249,9 @@ class NewPolicyFromClient:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
         _backup_type = d.pop("backupType", UNSET)
         backup_type: BackupTypeNullable | Unset
@@ -289,7 +293,9 @@ class NewPolicyFromClient:
         if isinstance(_health_check_schedule, Unset):
             health_check_schedule = UNSET
         else:
-            health_check_schedule = HealthCheckSchedule.from_dict(_health_check_schedule)
+            health_check_schedule = HealthCheckSchedule.from_dict(
+                _health_check_schedule
+            )
 
         new_policy_from_client = cls(
             tenant_id=tenant_id,

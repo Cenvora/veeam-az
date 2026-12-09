@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -78,7 +78,7 @@ class CostEstimationTotals:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cost_estimation_total_value import CostEstimationTotalValue
 
         d = dict(src_dict)
@@ -94,7 +94,9 @@ class CostEstimationTotals:
         if isinstance(_total_snapshot_costs, Unset):
             total_snapshot_costs = UNSET
         else:
-            total_snapshot_costs = CostEstimationTotalValue.from_dict(_total_snapshot_costs)
+            total_snapshot_costs = CostEstimationTotalValue.from_dict(
+                _total_snapshot_costs
+            )
 
         _total_backup_costs = d.pop("totalBackupCosts", UNSET)
         total_backup_costs: CostEstimationTotalValue | Unset
@@ -108,21 +110,27 @@ class CostEstimationTotals:
         if isinstance(_total_archive_costs, Unset):
             total_archive_costs = UNSET
         else:
-            total_archive_costs = CostEstimationTotalValue.from_dict(_total_archive_costs)
+            total_archive_costs = CostEstimationTotalValue.from_dict(
+                _total_archive_costs
+            )
 
         _total_traffic_costs = d.pop("totalTrafficCosts", UNSET)
         total_traffic_costs: CostEstimationTotalValue | Unset
         if isinstance(_total_traffic_costs, Unset):
             total_traffic_costs = UNSET
         else:
-            total_traffic_costs = CostEstimationTotalValue.from_dict(_total_traffic_costs)
+            total_traffic_costs = CostEstimationTotalValue.from_dict(
+                _total_traffic_costs
+            )
 
         _total_transaction_costs = d.pop("totalTransactionCosts", UNSET)
         total_transaction_costs: CostEstimationTotalValue | Unset
         if isinstance(_total_transaction_costs, Unset):
             total_transaction_costs = UNSET
         else:
-            total_transaction_costs = CostEstimationTotalValue.from_dict(_total_transaction_costs)
+            total_transaction_costs = CostEstimationTotalValue.from_dict(
+                _total_transaction_costs
+            )
 
         cost_estimation_totals = cls(
             total_costs=total_costs,

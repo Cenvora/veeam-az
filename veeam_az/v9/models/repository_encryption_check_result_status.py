@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RepositoryEncryptionCheckResultStatus(str, Enum):
+class RepositoryEncryptionCheckResultStatus(StrEnum):
     ENCRYPTIONWASDISABLED = "EncryptionWasDisabled"
     INCORRECTPASSWORD = "IncorrectPassword"
     INVALIDENCRYPTIONSETTINGS = "InvalidEncryptionSettings"

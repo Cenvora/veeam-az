@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -177,7 +177,7 @@ class RepositoryCreateFromClientWithKeyVault:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.storage_consumption_limit import StorageConsumptionLimit
 
         d = dict(src_dict)
@@ -230,7 +230,9 @@ class RepositoryCreateFromClientWithKeyVault:
                 return data
             return cast(bool | None | Unset, data)
 
-        import_if_folder_has_backup = _parse_import_if_folder_has_backup(d.pop("importIfFolderHasBackup", UNSET))
+        import_if_folder_has_backup = _parse_import_if_folder_has_backup(
+            d.pop("importIfFolderHasBackup", UNSET)
+        )
 
         def _parse_auto_create_tiers(data: object) -> bool | None | Unset:
             if data is None:
@@ -284,7 +286,9 @@ class RepositoryCreateFromClientWithKeyVault:
         if isinstance(_storage_consumption_limit, Unset):
             storage_consumption_limit = UNSET
         else:
-            storage_consumption_limit = StorageConsumptionLimit.from_dict(_storage_consumption_limit)
+            storage_consumption_limit = StorageConsumptionLimit.from_dict(
+                _storage_consumption_limit
+            )
 
         repository_create_from_client_with_key_vault = cls(
             azure_storage_account_id=azure_storage_account_id,

@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.repository_restore_point_state import RepositoryRestorePointState
 from ..models.restore_point_type import RestorePointType
@@ -220,7 +219,7 @@ class VnetRestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
         d = dict(src_dict)
@@ -297,7 +296,7 @@ class VnetRestorePoint:
         if isinstance(_point_in_time, Unset):
             point_in_time = UNSET
         else:
-            point_in_time = isoparse(_point_in_time)
+            point_in_time = datetime.datetime.fromisoformat(_point_in_time)
 
         gfs_flags = d.pop("gfsFlags", UNSET)
 
@@ -342,7 +341,9 @@ class VnetRestorePoint:
                 return data
             return cast(int | None | Unset, data)
 
-        latest_chain_size_bytes = _parse_latest_chain_size_bytes(d.pop("latestChainSizeBytes", UNSET))
+        latest_chain_size_bytes = _parse_latest_chain_size_bytes(
+            d.pop("latestChainSizeBytes", UNSET)
+        )
 
         def _parse_changes(data: object) -> None | str | Unset:
             if data is None:
@@ -361,7 +362,7 @@ class VnetRestorePoint:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                immutable_till_type_0 = isoparse(data)
+                immutable_till_type_0 = datetime.datetime.fromisoformat(data)
 
                 return immutable_till_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -378,7 +379,9 @@ class VnetRestorePoint:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

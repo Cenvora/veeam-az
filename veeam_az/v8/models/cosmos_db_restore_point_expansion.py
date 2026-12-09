@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbRestorePointExpansion(str, Enum):
+class CosmosDbRestorePointExpansion(StrEnum):
     NONE = "None"
     REPOSITORYNAME = "RepositoryName"
     RESTORABLERESOURCES = "RestorableResources"

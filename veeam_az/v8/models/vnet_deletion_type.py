@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VnetDeletionType(str, Enum):
+class VnetDeletionType(StrEnum):
     ALL = "All"
     BACKUP = "Backup"
     BACKUPCOPY = "BackupCopy"

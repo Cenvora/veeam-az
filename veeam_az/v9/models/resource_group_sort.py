@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ResourceGroupSort(str, Enum):
+class ResourceGroupSort(StrEnum):
     IDASC = "IdAsc"
     IDDESC = "IdDesc"
     LOCATIONASC = "LocationAsc"

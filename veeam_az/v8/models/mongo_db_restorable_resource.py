@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -61,14 +61,18 @@ class MongoDbRestorableResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.mongo_db_restorable_subresource import MongoDbRestorableSubresource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.mongo_db_restorable_subresource import (
+            MongoDbRestorableSubresource,
+        )
         from ..models.mongo_db_throughput_settings import MongoDbThroughputSettings
 
         d = dict(src_dict)
         name = d.pop("name", UNSET)
 
-        def _parse_collections(data: object) -> list[MongoDbRestorableSubresource] | None | Unset:
+        def _parse_collections(
+            data: object,
+        ) -> list[MongoDbRestorableSubresource] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -79,7 +83,9 @@ class MongoDbRestorableResource:
                 collections_type_0 = []
                 _collections_type_0 = data
                 for collections_type_0_item_data in _collections_type_0:
-                    collections_type_0_item = MongoDbRestorableSubresource.from_dict(collections_type_0_item_data)
+                    collections_type_0_item = MongoDbRestorableSubresource.from_dict(
+                        collections_type_0_item_data
+                    )
 
                     collections_type_0.append(collections_type_0_item)
 
@@ -95,7 +101,9 @@ class MongoDbRestorableResource:
         if isinstance(_throughput_settings, Unset):
             throughput_settings = UNSET
         else:
-            throughput_settings = MongoDbThroughputSettings.from_dict(_throughput_settings)
+            throughput_settings = MongoDbThroughputSettings.from_dict(
+                _throughput_settings
+            )
 
         mongo_db_restorable_resource = cls(
             name=name,

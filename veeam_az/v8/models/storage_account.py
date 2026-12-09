@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -186,7 +186,9 @@ class StorageAccount:
         if is_immutable_storage is not UNSET:
             field_dict["isImmutableStorage"] = is_immutable_storage
         if is_immutable_storage_policy_locked is not UNSET:
-            field_dict["isImmutableStoragePolicyLocked"] = is_immutable_storage_policy_locked
+            field_dict["isImmutableStoragePolicyLocked"] = (
+                is_immutable_storage_policy_locked
+            )
         if subscription_id is not UNSET:
             field_dict["subscriptionId"] = subscription_id
         if tenant_id is not UNSET:
@@ -197,7 +199,7 @@ class StorageAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
 
         d = dict(src_dict)
@@ -286,7 +288,9 @@ class StorageAccount:
                 return data
             return cast(None | str | Unset, data)
 
-        resource_group_name = _parse_resource_group_name(d.pop("resourceGroupName", UNSET))
+        resource_group_name = _parse_resource_group_name(
+            d.pop("resourceGroupName", UNSET)
+        )
 
         removed_from_azure = d.pop("removedFromAzure", UNSET)
 
@@ -294,7 +298,9 @@ class StorageAccount:
 
         is_immutable_storage = d.pop("isImmutableStorage", UNSET)
 
-        is_immutable_storage_policy_locked = d.pop("isImmutableStoragePolicyLocked", UNSET)
+        is_immutable_storage_policy_locked = d.pop(
+            "isImmutableStoragePolicyLocked", UNSET
+        )
 
         def _parse_subscription_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -330,7 +336,9 @@ class StorageAccount:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

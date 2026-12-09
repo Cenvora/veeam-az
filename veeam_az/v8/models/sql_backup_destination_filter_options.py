@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SqlBackupDestinationFilterOptions(str, Enum):
+class SqlBackupDestinationFilterOptions(StrEnum):
     ARCHIVE = "Archive"
     AZUREBLOB = "AzureBlob"
     MANUALBACKUP = "ManualBackup"

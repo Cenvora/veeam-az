@@ -3,11 +3,13 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.cosmos_db_estimate_throughput_cost_request import CosmosDbEstimateThroughputCostRequest
+from ...models.cosmos_db_estimate_throughput_cost_request import (
+    CosmosDbEstimateThroughputCostRequest,
+)
 from ...models.cosmos_db_throughput_cost import CosmosDbThroughputCost
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
@@ -48,8 +50,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> CosmosDbThroughputCost | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    CosmosDbThroughputCost
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     if response.status_code == 200:
         response_200 = CosmosDbThroughputCost.from_dict(response.json())
 
@@ -82,8 +91,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[CosmosDbThroughputCost | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    CosmosDbThroughputCost
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -98,7 +113,13 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: CosmosDbEstimateThroughputCostRequest,
     service_account_id: UUID,
-) -> Response[CosmosDbThroughputCost | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+) -> Response[
+    CosmosDbThroughputCost
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     """Calculate Cost of Cosmos DB Account Throughput
 
      The HTTP POST request to the
@@ -112,7 +133,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CosmosDbThroughputCost | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -137,7 +158,14 @@ def sync(
     client: AuthenticatedClient | Client,
     body: CosmosDbEstimateThroughputCostRequest,
     service_account_id: UUID,
-) -> CosmosDbThroughputCost | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    CosmosDbThroughputCost
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Calculate Cost of Cosmos DB Account Throughput
 
      The HTTP POST request to the
@@ -151,7 +179,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CosmosDbThroughputCost | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404
@@ -171,7 +199,13 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: CosmosDbEstimateThroughputCostRequest,
     service_account_id: UUID,
-) -> Response[CosmosDbThroughputCost | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]:
+) -> Response[
+    CosmosDbThroughputCost
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+]:
     """Calculate Cost of Cosmos DB Account Throughput
 
      The HTTP POST request to the
@@ -185,7 +219,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CosmosDbThroughputCost | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404]
@@ -208,7 +242,14 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: CosmosDbEstimateThroughputCostRequest,
     service_account_id: UUID,
-) -> CosmosDbThroughputCost | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404 | None:
+) -> (
+    CosmosDbThroughputCost
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails404
+    | None
+):
     """Calculate Cost of Cosmos DB Account Throughput
 
      The HTTP POST request to the
@@ -222,7 +263,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CosmosDbThroughputCost | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails404

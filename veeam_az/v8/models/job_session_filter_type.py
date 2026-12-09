@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class JobSessionFilterType(str, Enum):
+class JobSessionFilterType(StrEnum):
     BACKUPDELETION = "BackupDeletion"
     BACKUPRETENTION = "BackupRetention"
     CONFIGURATIONBACKUPDELETION = "ConfigurationBackupDeletion"

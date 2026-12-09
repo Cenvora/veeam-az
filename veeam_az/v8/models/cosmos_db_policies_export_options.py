@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -89,7 +89,7 @@ class CosmosDbPoliciesExportOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_policy_ids(data: object) -> list[UUID] | None | Unset:
@@ -134,7 +134,9 @@ class CosmosDbPoliciesExportOptions:
                 last_job_status_type_0 = []
                 _last_job_status_type_0 = data
                 for last_job_status_type_0_item_data in _last_job_status_type_0:
-                    last_job_status_type_0_item = JobStatus(last_job_status_type_0_item_data)
+                    last_job_status_type_0_item = JobStatus(
+                        last_job_status_type_0_item_data
+                    )
 
                     last_job_status_type_0.append(last_job_status_type_0_item)
 
@@ -156,7 +158,9 @@ class CosmosDbPoliciesExportOptions:
                 policy_status_type_0 = []
                 _policy_status_type_0 = data
                 for policy_status_type_0_item_data in _policy_status_type_0:
-                    policy_status_type_0_item = PolicyStatus(policy_status_type_0_item_data)
+                    policy_status_type_0_item = PolicyStatus(
+                        policy_status_type_0_item_data
+                    )
 
                     policy_status_type_0.append(policy_status_type_0_item)
 

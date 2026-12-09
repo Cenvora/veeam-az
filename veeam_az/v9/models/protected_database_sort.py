@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedDatabaseSort(str, Enum):
+class ProtectedDatabaseSort(StrEnum):
     DATARETRIEVALSTATUSASC = "DataRetrievalStatusAsc"
     DATARETRIEVALSTATUSDESC = "DataRetrievalStatusDesc"
     IDASC = "IdAsc"

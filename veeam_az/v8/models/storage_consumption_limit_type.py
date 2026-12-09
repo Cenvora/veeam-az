@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StorageConsumptionLimitType(str, Enum):
+class StorageConsumptionLimitType(StrEnum):
     GB = "GB"
     MB = "MB"
     TB = "TB"

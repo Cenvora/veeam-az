@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PolicySort(str, Enum):
+class PolicySort(StrEnum):
     NAMEASC = "NameAsc"
     NAMEDESC = "NameDesc"
     PRIORITYASC = "PriorityAsc"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkloadType(str, Enum):
+class WorkloadType(StrEnum):
     COSMOSDB = "CosmosDb"
     FILESHARES = "FileShares"
     SQL = "SQL"

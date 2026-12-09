@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -69,7 +69,7 @@ class TenantForServiceAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_subscription import AzureSubscription
         from ..models.tenant import Tenant
 
@@ -86,7 +86,9 @@ class TenantForServiceAccount:
         if _subscriptions is not UNSET:
             subscriptions = []
             for subscriptions_item_data in _subscriptions:
-                subscriptions_item = AzureSubscription.from_dict(subscriptions_item_data)
+                subscriptions_item = AzureSubscription.from_dict(
+                    subscriptions_item_data
+                )
 
                 subscriptions.append(subscriptions_item)
 
@@ -95,7 +97,9 @@ class TenantForServiceAccount:
         if isinstance(_user_app_registration_status, Unset):
             user_app_registration_status = UNSET
         else:
-            user_app_registration_status = UserAppRegistrationStatus(_user_app_registration_status)
+            user_app_registration_status = UserAppRegistrationStatus(
+                _user_app_registration_status
+            )
 
         _access_status = d.pop("accessStatus", UNSET)
         access_status: TenantAccessStatus | Unset

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -57,8 +57,12 @@ class ProtectedVirtualMachineExportOptions:
             data_retrieval_statuses = UNSET
         elif isinstance(self.data_retrieval_statuses, list):
             data_retrieval_statuses = []
-            for data_retrieval_statuses_type_0_item_data in self.data_retrieval_statuses:
-                data_retrieval_statuses_type_0_item = data_retrieval_statuses_type_0_item_data.value
+            for (
+                data_retrieval_statuses_type_0_item_data
+            ) in self.data_retrieval_statuses:
+                data_retrieval_statuses_type_0_item = (
+                    data_retrieval_statuses_type_0_item_data.value
+                )
                 data_retrieval_statuses.append(data_retrieval_statuses_type_0_item)
 
         else:
@@ -79,7 +83,7 @@ class ProtectedVirtualMachineExportOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_virtual_machine_ids(data: object) -> list[str] | None | Unset:
@@ -97,7 +101,9 @@ class ProtectedVirtualMachineExportOptions:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        virtual_machine_ids = _parse_virtual_machine_ids(d.pop("virtualMachineIds", UNSET))
+        virtual_machine_ids = _parse_virtual_machine_ids(
+            d.pop("virtualMachineIds", UNSET)
+        )
 
         def _parse_search_pattern(data: object) -> None | str | Unset:
             if data is None:
@@ -117,7 +123,9 @@ class ProtectedVirtualMachineExportOptions:
 
         flr_session = _parse_flr_session(d.pop("flrSession", UNSET))
 
-        def _parse_data_retrieval_statuses(data: object) -> list[DataRetrievalStatus] | None | Unset:
+        def _parse_data_retrieval_statuses(
+            data: object,
+        ) -> list[DataRetrievalStatus] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -127,17 +135,25 @@ class ProtectedVirtualMachineExportOptions:
                     raise TypeError()
                 data_retrieval_statuses_type_0 = []
                 _data_retrieval_statuses_type_0 = data
-                for data_retrieval_statuses_type_0_item_data in _data_retrieval_statuses_type_0:
-                    data_retrieval_statuses_type_0_item = DataRetrievalStatus(data_retrieval_statuses_type_0_item_data)
+                for (
+                    data_retrieval_statuses_type_0_item_data
+                ) in _data_retrieval_statuses_type_0:
+                    data_retrieval_statuses_type_0_item = DataRetrievalStatus(
+                        data_retrieval_statuses_type_0_item_data
+                    )
 
-                    data_retrieval_statuses_type_0.append(data_retrieval_statuses_type_0_item)
+                    data_retrieval_statuses_type_0.append(
+                        data_retrieval_statuses_type_0_item
+                    )
 
                 return data_retrieval_statuses_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[DataRetrievalStatus] | None | Unset, data)
 
-        data_retrieval_statuses = _parse_data_retrieval_statuses(d.pop("dataRetrievalStatuses", UNSET))
+        data_retrieval_statuses = _parse_data_retrieval_statuses(
+            d.pop("dataRetrievalStatuses", UNSET)
+        )
 
         protected_virtual_machine_export_options = cls(
             virtual_machine_ids=virtual_machine_ids,

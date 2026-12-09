@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -84,7 +84,9 @@ class ClientLoginParameters:
         elif isinstance(self.azure_account_purposes, list):
             azure_account_purposes = []
             for azure_account_purposes_type_0_item_data in self.azure_account_purposes:
-                azure_account_purposes_type_0_item = azure_account_purposes_type_0_item_data.value
+                azure_account_purposes_type_0_item = (
+                    azure_account_purposes_type_0_item_data.value
+                )
                 azure_account_purposes.append(azure_account_purposes_type_0_item)
 
         else:
@@ -127,7 +129,7 @@ class ClientLoginParameters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         azure_environment = AzureEnvironmentNullable(d.pop("azureEnvironment"))
 
@@ -151,7 +153,9 @@ class ClientLoginParameters:
                 return data
             return cast(None | str | Unset, data)
 
-        application_certificate = _parse_application_certificate(d.pop("applicationCertificate", UNSET))
+        application_certificate = _parse_application_certificate(
+            d.pop("applicationCertificate", UNSET)
+        )
 
         def _parse_application_certificate_name(data: object) -> None | str | Unset:
             if data is None:
@@ -160,7 +164,9 @@ class ClientLoginParameters:
                 return data
             return cast(None | str | Unset, data)
 
-        application_certificate_name = _parse_application_certificate_name(d.pop("applicationCertificateName", UNSET))
+        application_certificate_name = _parse_application_certificate_name(
+            d.pop("applicationCertificateName", UNSET)
+        )
 
         def _parse_certificate_password(data: object) -> None | str | Unset:
             if data is None:
@@ -169,9 +175,13 @@ class ClientLoginParameters:
                 return data
             return cast(None | str | Unset, data)
 
-        certificate_password = _parse_certificate_password(d.pop("certificatePassword", UNSET))
+        certificate_password = _parse_certificate_password(
+            d.pop("certificatePassword", UNSET)
+        )
 
-        def _parse_azure_account_purposes(data: object) -> list[AzureAccountPurpose] | None | Unset:
+        def _parse_azure_account_purposes(
+            data: object,
+        ) -> list[AzureAccountPurpose] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -181,17 +191,25 @@ class ClientLoginParameters:
                     raise TypeError()
                 azure_account_purposes_type_0 = []
                 _azure_account_purposes_type_0 = data
-                for azure_account_purposes_type_0_item_data in _azure_account_purposes_type_0:
-                    azure_account_purposes_type_0_item = AzureAccountPurpose(azure_account_purposes_type_0_item_data)
+                for (
+                    azure_account_purposes_type_0_item_data
+                ) in _azure_account_purposes_type_0:
+                    azure_account_purposes_type_0_item = AzureAccountPurpose(
+                        azure_account_purposes_type_0_item_data
+                    )
 
-                    azure_account_purposes_type_0.append(azure_account_purposes_type_0_item)
+                    azure_account_purposes_type_0.append(
+                        azure_account_purposes_type_0_item
+                    )
 
                 return azure_account_purposes_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[AzureAccountPurpose] | None | Unset, data)
 
-        azure_account_purposes = _parse_azure_account_purposes(d.pop("azureAccountPurposes", UNSET))
+        azure_account_purposes = _parse_azure_account_purposes(
+            d.pop("azureAccountPurposes", UNSET)
+        )
 
         def _parse_subscriptions(data: object) -> list[UUID] | None | Unset:
             if data is None:

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -63,13 +63,17 @@ class BottlenecksOverviewReport:
 
         storage_account_bottleneck_state: str | Unset = UNSET
         if not isinstance(self.storage_account_bottleneck_state, Unset):
-            storage_account_bottleneck_state = self.storage_account_bottleneck_state.value
+            storage_account_bottleneck_state = (
+                self.storage_account_bottleneck_state.value
+            )
 
         storage_account_bottleneck_region = self.storage_account_bottleneck_region
 
         storage_account_bottleneck_name = self.storage_account_bottleneck_name
 
-        storage_account_bottleneck_resource_id = self.storage_account_bottleneck_resource_id
+        storage_account_bottleneck_resource_id = (
+            self.storage_account_bottleneck_resource_id
+        )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -87,18 +91,24 @@ class BottlenecksOverviewReport:
         if cpu_quota_bottleneck_region is not UNSET:
             field_dict["cpuQuotaBottleneckRegion"] = cpu_quota_bottleneck_region
         if storage_account_bottleneck_state is not UNSET:
-            field_dict["storageAccountBottleneckState"] = storage_account_bottleneck_state
+            field_dict["storageAccountBottleneckState"] = (
+                storage_account_bottleneck_state
+            )
         if storage_account_bottleneck_region is not UNSET:
-            field_dict["storageAccountBottleneckRegion"] = storage_account_bottleneck_region
+            field_dict["storageAccountBottleneckRegion"] = (
+                storage_account_bottleneck_region
+            )
         if storage_account_bottleneck_name is not UNSET:
             field_dict["storageAccountBottleneckName"] = storage_account_bottleneck_name
         if storage_account_bottleneck_resource_id is not UNSET:
-            field_dict["storageAccountBottleneckResourceId"] = storage_account_bottleneck_resource_id
+            field_dict["storageAccountBottleneckResourceId"] = (
+                storage_account_bottleneck_resource_id
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _worker_wait_time_state = d.pop("workerWaitTimeState", UNSET)
         worker_wait_time_state: WorkerWaitTimeState | Unset
@@ -122,18 +132,26 @@ class BottlenecksOverviewReport:
 
         cpu_quota_bottleneck_region = d.pop("cpuQuotaBottleneckRegion", UNSET)
 
-        _storage_account_bottleneck_state = d.pop("storageAccountBottleneckState", UNSET)
+        _storage_account_bottleneck_state = d.pop(
+            "storageAccountBottleneckState", UNSET
+        )
         storage_account_bottleneck_state: StorageAccountBottleneckState | Unset
         if isinstance(_storage_account_bottleneck_state, Unset):
             storage_account_bottleneck_state = UNSET
         else:
-            storage_account_bottleneck_state = StorageAccountBottleneckState(_storage_account_bottleneck_state)
+            storage_account_bottleneck_state = StorageAccountBottleneckState(
+                _storage_account_bottleneck_state
+            )
 
-        storage_account_bottleneck_region = d.pop("storageAccountBottleneckRegion", UNSET)
+        storage_account_bottleneck_region = d.pop(
+            "storageAccountBottleneckRegion", UNSET
+        )
 
         storage_account_bottleneck_name = d.pop("storageAccountBottleneckName", UNSET)
 
-        storage_account_bottleneck_resource_id = d.pop("storageAccountBottleneckResourceId", UNSET)
+        storage_account_bottleneck_resource_id = d.pop(
+            "storageAccountBottleneckResourceId", UNSET
+        )
 
         bottlenecks_overview_report = cls(
             worker_wait_time_state=worker_wait_time_state,

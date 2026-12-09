@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -58,8 +58,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfVirtualNetwork
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfVirtualNetwork.from_dict(response.json())
 
@@ -87,8 +93,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -105,7 +113,9 @@ def sync_detailed(
     region_id: None | str | Unset = UNSET,
     subscription_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
-) -> Response[PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Collection of Virtual Networks
 
      The HTTP GET request to the `/cloudInfrastructure/virtualNetworks` endpoint retrieves a list of all
@@ -120,7 +130,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -149,7 +159,13 @@ def sync(
     region_id: None | str | Unset = UNSET,
     subscription_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
-) -> PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfVirtualNetwork
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Virtual Networks
 
      The HTTP GET request to the `/cloudInfrastructure/virtualNetworks` endpoint retrieves a list of all
@@ -164,7 +180,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -188,7 +204,9 @@ async def asyncio_detailed(
     region_id: None | str | Unset = UNSET,
     subscription_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
-) -> Response[PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Collection of Virtual Networks
 
      The HTTP GET request to the `/cloudInfrastructure/virtualNetworks` endpoint retrieves a list of all
@@ -203,7 +221,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -230,7 +248,13 @@ async def asyncio(
     region_id: None | str | Unset = UNSET,
     subscription_id: None | Unset | UUID = UNSET,
     service_account_id: str | Unset = UNSET,
-) -> PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfVirtualNetwork
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Collection of Virtual Networks
 
      The HTTP GET request to the `/cloudInfrastructure/virtualNetworks` endpoint retrieves a list of all
@@ -245,7 +269,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfVirtualNetwork | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

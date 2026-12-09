@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,8 +16,12 @@ if TYPE_CHECKING:
     from ..models.policy_notification_settings import PolicyNotificationSettings
     from ..models.policy_region_from_client import PolicyRegionFromClient
     from ..models.retry_settings import RetrySettings
-    from ..models.sql_policy_backup_items_from_client import SqlPolicyBackupItemsFromClient
-    from ..models.sql_policy_excluded_items_from_client import SqlPolicyExcludedItemsFromClient
+    from ..models.sql_policy_backup_items_from_client import (
+        SqlPolicyBackupItemsFromClient,
+    )
+    from ..models.sql_policy_excluded_items_from_client import (
+        SqlPolicyExcludedItemsFromClient,
+    )
     from ..models.weekly_sql_schedule import WeeklySqlSchedule
     from ..models.yearly_schedule import YearlySchedule
 
@@ -27,7 +31,7 @@ T = TypeVar("T", bound="CostEstimationSqlPolicyFromClient")
 
 @_attrs_define
 class CostEstimationSqlPolicyFromClient:
-    r"""
+    """
     Attributes:
         priority (int | Unset): Specifies the priority ordinal number of the backup policy.
         tenant_id (None | str | Unset): Specifies the Microsoft Azure ID assigned to a tenant for which the backup
@@ -36,8 +40,8 @@ class CostEstimationSqlPolicyFromClient:
             API to a service account whose permissions are used to perform backup of Azure SQL databases.
         regions (list[PolicyRegionFromClient] | None | Unset): Specifies Azure regions where the protected resources
             reside.
-        selected_items (SqlPolicyBackupItemsFromClient | Unset): \[Applies if the *SelectedItems* value is specified for
-            the `backupType` parameter] Specifies information on Azure resources to protect by the backup policy.
+        selected_items (SqlPolicyBackupItemsFromClient | Unset): \\[Applies if the *SelectedItems* value is specified
+            for the `backupType` parameter] Specifies information on Azure resources to protect by the backup policy.
         excluded_items (SqlPolicyExcludedItemsFromClient | Unset): Specifies Azure resources to exclude from the backup
             scope.
         staging_server_id (None | str | Unset): Specifies the Microsoft Azure ID assigned to a staging server configured
@@ -58,7 +62,7 @@ class CostEstimationSqlPolicyFromClient:
         weekly_schedule (WeeklySqlSchedule | Unset): Specifies weekly schedule settings for the backup policy.
         monthly_schedule (MonthlySqlSchedule | Unset): Specifies monthly schedule settings for the backup policy.
         yearly_schedule (YearlySchedule | Unset): Specifies the yearly schedule settings for the backup policy.
-        health_check_schedule (HealthCheckSchedule | Unset): \[Applies if backup creation is enabled for the backup
+        health_check_schedule (HealthCheckSchedule | Unset): \\[Applies if backup creation is enabled for the backup
             policy] Specifies the health check schedule settings.
     """
 
@@ -158,7 +162,9 @@ class CostEstimationSqlPolicyFromClient:
         if isinstance(self.create_private_endpoint_to_workload_automatically, Unset):
             create_private_endpoint_to_workload_automatically = UNSET
         else:
-            create_private_endpoint_to_workload_automatically = self.create_private_endpoint_to_workload_automatically
+            create_private_endpoint_to_workload_automatically = (
+                self.create_private_endpoint_to_workload_automatically
+            )
 
         backup_type: str | Unset = UNSET
         if not isinstance(self.backup_type, Unset):
@@ -233,15 +239,19 @@ class CostEstimationSqlPolicyFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.daily_sql_schedule import DailySqlSchedule
         from ..models.health_check_schedule import HealthCheckSchedule
         from ..models.monthly_sql_schedule import MonthlySqlSchedule
         from ..models.policy_notification_settings import PolicyNotificationSettings
         from ..models.policy_region_from_client import PolicyRegionFromClient
         from ..models.retry_settings import RetrySettings
-        from ..models.sql_policy_backup_items_from_client import SqlPolicyBackupItemsFromClient
-        from ..models.sql_policy_excluded_items_from_client import SqlPolicyExcludedItemsFromClient
+        from ..models.sql_policy_backup_items_from_client import (
+            SqlPolicyBackupItemsFromClient,
+        )
+        from ..models.sql_policy_excluded_items_from_client import (
+            SqlPolicyExcludedItemsFromClient,
+        )
         from ..models.weekly_sql_schedule import WeeklySqlSchedule
         from ..models.yearly_schedule import YearlySchedule
 
@@ -275,7 +285,9 @@ class CostEstimationSqlPolicyFromClient:
                 regions_type_0 = []
                 _regions_type_0 = data
                 for regions_type_0_item_data in _regions_type_0:
-                    regions_type_0_item = PolicyRegionFromClient.from_dict(regions_type_0_item_data)
+                    regions_type_0_item = PolicyRegionFromClient.from_dict(
+                        regions_type_0_item_data
+                    )
 
                     regions_type_0.append(regions_type_0_item)
 
@@ -316,7 +328,9 @@ class CostEstimationSqlPolicyFromClient:
                 return data
             return cast(None | str | Unset, data)
 
-        managed_staging_server_id = _parse_managed_staging_server_id(d.pop("managedStagingServerId", UNSET))
+        managed_staging_server_id = _parse_managed_staging_server_id(
+            d.pop("managedStagingServerId", UNSET)
+        )
 
         def _parse_name(data: object) -> None | str | Unset:
             if data is None:
@@ -348,7 +362,9 @@ class CostEstimationSqlPolicyFromClient:
         if isinstance(_policy_notification_settings, Unset):
             policy_notification_settings = UNSET
         else:
-            policy_notification_settings = PolicyNotificationSettings.from_dict(_policy_notification_settings)
+            policy_notification_settings = PolicyNotificationSettings.from_dict(
+                _policy_notification_settings
+            )
 
         def _parse_is_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -359,15 +375,19 @@ class CostEstimationSqlPolicyFromClient:
 
         is_enabled = _parse_is_enabled(d.pop("isEnabled", UNSET))
 
-        def _parse_create_private_endpoint_to_workload_automatically(data: object) -> bool | None | Unset:
+        def _parse_create_private_endpoint_to_workload_automatically(
+            data: object,
+        ) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(bool | None | Unset, data)
 
-        create_private_endpoint_to_workload_automatically = _parse_create_private_endpoint_to_workload_automatically(
-            d.pop("createPrivateEndpointToWorkloadAutomatically", UNSET)
+        create_private_endpoint_to_workload_automatically = (
+            _parse_create_private_endpoint_to_workload_automatically(
+                d.pop("createPrivateEndpointToWorkloadAutomatically", UNSET)
+            )
         )
 
         _backup_type = d.pop("backupType", UNSET)
@@ -410,7 +430,9 @@ class CostEstimationSqlPolicyFromClient:
         if isinstance(_health_check_schedule, Unset):
             health_check_schedule = UNSET
         else:
-            health_check_schedule = HealthCheckSchedule.from_dict(_health_check_schedule)
+            health_check_schedule = HealthCheckSchedule.from_dict(
+                _health_check_schedule
+            )
 
         cost_estimation_sql_policy_from_client = cls(
             priority=priority,

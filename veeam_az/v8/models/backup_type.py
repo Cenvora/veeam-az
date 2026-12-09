@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupType(str, Enum):
+class BackupType(StrEnum):
     ALLSUBSCRIPTIONS = "AllSubscriptions"
     SELECTEDITEMS = "SelectedItems"
     UNKNOWN = "Unknown"

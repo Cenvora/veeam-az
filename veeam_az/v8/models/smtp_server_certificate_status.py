@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SmtpServerCertificateStatus(str, Enum):
+class SmtpServerCertificateStatus(StrEnum):
     ERROR = "Error"
     INSECUREUNVERIFIED = "InsecureUnverified"
     INSECUREVERIFIED = "InsecureVerified"

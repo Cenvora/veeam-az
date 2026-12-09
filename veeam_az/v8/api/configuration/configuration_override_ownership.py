@@ -1,11 +1,13 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.configuration_override_ownership_request import ConfigurationOverrideOwnershipRequest
+from ...models.configuration_override_ownership_request import (
+    ConfigurationOverrideOwnershipRequest,
+)
 from ...models.job_session import JobSession
 from ...models.problem_details_400 import ProblemDetails400
 from ...models.problem_details_401 import ProblemDetails401
@@ -33,7 +35,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> ProblemDetails400 | ProblemDetails401 | list[JobSession] | None:
     if response.status_code == 202:
         response_202 = []
@@ -62,7 +64,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[ProblemDetails400 | ProblemDetails401 | list[JobSession]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -77,14 +79,14 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: ConfigurationOverrideOwnershipRequest | Unset = UNSET,
 ) -> Response[ProblemDetails400 | ProblemDetails401 | list[JobSession]]:
-    r"""Override Repository Owner
+    """Override Repository Owner
 
      The HTTP POST request to the `/configuration/overrideOwnership` endpoint allows you to override the
     owner for the backup repositories with the specified IDs to the current backup appliance. To be able
     to override the owner for a backup repository, you must first add this repository to the current
     backup appliance by sending the HTTP POST request to the [Add Backup
     Repository](#tag/Repository/operation/Repository_CreateRepository) endpoint.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>As soon as you override a repository owner, backup policies
+    class="note"><strong>NOTE</strong> <br>As soon as you override a repository owner, backup policies
     configured on the backup appliance to which the repository previously belonged will start
     failing.</div>
 
@@ -93,7 +95,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | list[JobSession]]
@@ -115,14 +117,14 @@ def sync(
     client: AuthenticatedClient | Client,
     body: ConfigurationOverrideOwnershipRequest | Unset = UNSET,
 ) -> ProblemDetails400 | ProblemDetails401 | list[JobSession] | None:
-    r"""Override Repository Owner
+    """Override Repository Owner
 
      The HTTP POST request to the `/configuration/overrideOwnership` endpoint allows you to override the
     owner for the backup repositories with the specified IDs to the current backup appliance. To be able
     to override the owner for a backup repository, you must first add this repository to the current
     backup appliance by sending the HTTP POST request to the [Add Backup
     Repository](#tag/Repository/operation/Repository_CreateRepository) endpoint.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>As soon as you override a repository owner, backup policies
+    class="note"><strong>NOTE</strong> <br>As soon as you override a repository owner, backup policies
     configured on the backup appliance to which the repository previously belonged will start
     failing.</div>
 
@@ -131,7 +133,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | list[JobSession]
@@ -148,14 +150,14 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: ConfigurationOverrideOwnershipRequest | Unset = UNSET,
 ) -> Response[ProblemDetails400 | ProblemDetails401 | list[JobSession]]:
-    r"""Override Repository Owner
+    """Override Repository Owner
 
      The HTTP POST request to the `/configuration/overrideOwnership` endpoint allows you to override the
     owner for the backup repositories with the specified IDs to the current backup appliance. To be able
     to override the owner for a backup repository, you must first add this repository to the current
     backup appliance by sending the HTTP POST request to the [Add Backup
     Repository](#tag/Repository/operation/Repository_CreateRepository) endpoint.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>As soon as you override a repository owner, backup policies
+    class="note"><strong>NOTE</strong> <br>As soon as you override a repository owner, backup policies
     configured on the backup appliance to which the repository previously belonged will start
     failing.</div>
 
@@ -164,7 +166,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | list[JobSession]]
@@ -184,14 +186,14 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: ConfigurationOverrideOwnershipRequest | Unset = UNSET,
 ) -> ProblemDetails400 | ProblemDetails401 | list[JobSession] | None:
-    r"""Override Repository Owner
+    """Override Repository Owner
 
      The HTTP POST request to the `/configuration/overrideOwnership` endpoint allows you to override the
     owner for the backup repositories with the specified IDs to the current backup appliance. To be able
     to override the owner for a backup repository, you must first add this repository to the current
     backup appliance by sending the HTTP POST request to the [Add Backup
     Repository](#tag/Repository/operation/Repository_CreateRepository) endpoint.<br> <div
-    class=\"note\"><strong>NOTE</strong> <br>As soon as you override a repository owner, backup policies
+    class="note"><strong>NOTE</strong> <br>As soon as you override a repository owner, backup policies
     configured on the backup appliance to which the repository previously belonged will start
     failing.</div>
 
@@ -200,7 +202,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | list[JobSession]

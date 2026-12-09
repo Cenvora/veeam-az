@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RbacRole(str, Enum):
+class RbacRole(StrEnum):
     INTEGRATIONOPERATOR = "IntegrationOperator"
     PORTALADMIN = "PortalAdmin"
     PORTALOPERATOR = "PortalOperator"

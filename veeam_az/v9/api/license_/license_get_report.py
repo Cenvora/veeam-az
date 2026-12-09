@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -44,8 +44,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfLicensedResource
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfLicensedResource.from_dict(response.json())
 
@@ -73,8 +79,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -89,7 +97,9 @@ def sync_detailed(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
     search_pattern: None | str | Unset = UNSET,
-) -> Response[PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Azure Resources Consuming License Units
 
      The HTTP GET request to the `/license/resources` endpoint retrieves information on Azure resources
@@ -102,7 +112,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -127,7 +137,13 @@ def sync(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
     search_pattern: None | str | Unset = UNSET,
-) -> PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfLicensedResource
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Azure Resources Consuming License Units
 
      The HTTP GET request to the `/license/resources` endpoint retrieves information on Azure resources
@@ -140,7 +156,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -160,7 +176,9 @@ async def asyncio_detailed(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
     search_pattern: None | str | Unset = UNSET,
-) -> Response[PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Azure Resources Consuming License Units
 
      The HTTP GET request to the `/license/resources` endpoint retrieves information on Azure resources
@@ -173,7 +191,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -196,7 +214,13 @@ async def asyncio(
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
     search_pattern: None | str | Unset = UNSET,
-) -> PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    PageOfLicensedResource
+    | ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | None
+):
     """Get Azure Resources Consuming License Units
 
      The HTTP GET request to the `/license/resources` endpoint retrieves information on Azure resources
@@ -209,7 +233,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfLicensedResource | ProblemDetails400 | ProblemDetails401 | ProblemDetails403

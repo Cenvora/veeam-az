@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class RepositoryType(str, Enum):
+class RepositoryType(StrEnum):
     BACKUP = "Backup"
     UNKNOWN = "Unknown"
     VEEAMVAULT = "VeeamVault"

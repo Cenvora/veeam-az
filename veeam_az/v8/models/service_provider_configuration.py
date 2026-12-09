@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -62,7 +62,7 @@ class ServiceProviderConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_entity_id(data: object) -> None | str | Unset:
@@ -81,7 +81,9 @@ class ServiceProviderConfiguration:
                 return data
             return cast(None | str | Unset, data)
 
-        assertion_consumer_url = _parse_assertion_consumer_url(d.pop("assertionConsumerUrl", UNSET))
+        assertion_consumer_url = _parse_assertion_consumer_url(
+            d.pop("assertionConsumerUrl", UNSET)
+        )
 
         has_certificate = d.pop("hasCertificate", UNSET)
 
@@ -92,7 +94,9 @@ class ServiceProviderConfiguration:
                 return data
             return cast(None | str | Unset, data)
 
-        certificate_thumbprint = _parse_certificate_thumbprint(d.pop("certificateThumbprint", UNSET))
+        certificate_thumbprint = _parse_certificate_thumbprint(
+            d.pop("certificateThumbprint", UNSET)
+        )
 
         service_provider_configuration = cls(
             entity_id=entity_id,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class OAuth2Status(str, Enum):
+class OAuth2Status(StrEnum):
     FAILURE = "Failure"
     PENDING = "Pending"
     SUCCESS = "Success"

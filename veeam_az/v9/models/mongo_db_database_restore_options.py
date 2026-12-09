@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.mongo_db_collection_restore_options import MongoDbCollectionRestoreOptions
+    from ..models.mongo_db_collection_restore_options import (
+        MongoDbCollectionRestoreOptions,
+    )
     from ..models.mongo_db_throughput_settings import MongoDbThroughputSettings
 
 
@@ -72,8 +74,10 @@ class MongoDbDatabaseRestoreOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.mongo_db_collection_restore_options import MongoDbCollectionRestoreOptions
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.mongo_db_collection_restore_options import (
+            MongoDbCollectionRestoreOptions,
+        )
         from ..models.mongo_db_throughput_settings import MongoDbThroughputSettings
 
         d = dict(src_dict)
@@ -88,7 +92,9 @@ class MongoDbDatabaseRestoreOptions:
 
         new_name = _parse_new_name(d.pop("NewName", UNSET))
 
-        def _parse_collections(data: object) -> list[MongoDbCollectionRestoreOptions] | None | Unset:
+        def _parse_collections(
+            data: object,
+        ) -> list[MongoDbCollectionRestoreOptions] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -99,7 +105,9 @@ class MongoDbDatabaseRestoreOptions:
                 collections_type_0 = []
                 _collections_type_0 = data
                 for collections_type_0_item_data in _collections_type_0:
-                    collections_type_0_item = MongoDbCollectionRestoreOptions.from_dict(collections_type_0_item_data)
+                    collections_type_0_item = MongoDbCollectionRestoreOptions.from_dict(
+                        collections_type_0_item_data
+                    )
 
                     collections_type_0.append(collections_type_0_item)
 
@@ -115,7 +123,9 @@ class MongoDbDatabaseRestoreOptions:
         if isinstance(_throughput_settings, Unset):
             throughput_settings = UNSET
         else:
-            throughput_settings = MongoDbThroughputSettings.from_dict(_throughput_settings)
+            throughput_settings = MongoDbThroughputSettings.from_dict(
+                _throughput_settings
+            )
 
         mongo_db_database_restore_options = cls(
             name=name,

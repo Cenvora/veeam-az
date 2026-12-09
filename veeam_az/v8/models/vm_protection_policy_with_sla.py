@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -120,7 +120,7 @@ class VmProtectionPolicyWithSla:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
         from ..models.protection_policy_sla_report import ProtectionPolicySlaReport
 
@@ -139,7 +139,9 @@ class VmProtectionPolicyWithSla:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -180,7 +182,9 @@ class VmProtectionPolicyWithSla:
         if isinstance(_snapshot_sla_report, Unset):
             snapshot_sla_report = UNSET
         else:
-            snapshot_sla_report = ProtectionPolicySlaReport.from_dict(_snapshot_sla_report)
+            snapshot_sla_report = ProtectionPolicySlaReport.from_dict(
+                _snapshot_sla_report
+            )
 
         _backup_sla_report = d.pop("backupSlaReport", UNSET)
         backup_sla_report: ProtectionPolicySlaReport | Unset
@@ -194,7 +198,9 @@ class VmProtectionPolicyWithSla:
         if isinstance(_archive_sla_report, Unset):
             archive_sla_report = UNSET
         else:
-            archive_sla_report = ProtectionPolicySlaReport.from_dict(_archive_sla_report)
+            archive_sla_report = ProtectionPolicySlaReport.from_dict(
+                _archive_sla_report
+            )
 
         vm_protection_policy_with_sla = cls(
             id=id,

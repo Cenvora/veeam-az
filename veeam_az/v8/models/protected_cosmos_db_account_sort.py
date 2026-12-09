@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedCosmosDbAccountSort(str, Enum):
+class ProtectedCosmosDbAccountSort(StrEnum):
     ACCOUNTTYPEASC = "AccountTypeAsc"
     ACCOUNTTYPEDESC = "AccountTypeDesc"
     ARCHIVESIZEBYTESASC = "ArchiveSizeBytesAsc"

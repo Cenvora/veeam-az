@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 
-from ..models.cosmos_backup_destination_filter_options import CosmosBackupDestinationFilterOptions
+from ..models.cosmos_backup_destination_filter_options import (
+    CosmosBackupDestinationFilterOptions,
+)
 from ..models.cosmos_db_account_type_from_client import CosmosDbAccountTypeFromClient
 from ..models.protection_status import ProtectionStatus
 from ..types import UNSET, Unset
@@ -47,7 +49,9 @@ class CosmosDbOptions:
     soft_deleted: bool | None | Unset = UNSET
     cosmos_db_accounts_from_protected_regions: bool | Unset = UNSET
     protection_status: list[ProtectionStatus] | None | Unset = UNSET
-    backup_destination: list[CosmosBackupDestinationFilterOptions] | None | Unset = UNSET
+    backup_destination: list[CosmosBackupDestinationFilterOptions] | None | Unset = (
+        UNSET
+    )
 
     def to_dict(self) -> dict[str, Any]:
         subscription_id: None | str | Unset
@@ -101,7 +105,9 @@ class CosmosDbOptions:
         else:
             soft_deleted = self.soft_deleted
 
-        cosmos_db_accounts_from_protected_regions = self.cosmos_db_accounts_from_protected_regions
+        cosmos_db_accounts_from_protected_regions = (
+            self.cosmos_db_accounts_from_protected_regions
+        )
 
         protection_status: list[str] | None | Unset
         if isinstance(self.protection_status, Unset):
@@ -121,7 +127,9 @@ class CosmosDbOptions:
         elif isinstance(self.backup_destination, list):
             backup_destination = []
             for backup_destination_type_0_item_data in self.backup_destination:
-                backup_destination_type_0_item = backup_destination_type_0_item_data.value
+                backup_destination_type_0_item = (
+                    backup_destination_type_0_item_data.value
+                )
                 backup_destination.append(backup_destination_type_0_item)
 
         else:
@@ -145,7 +153,9 @@ class CosmosDbOptions:
         if soft_deleted is not UNSET:
             field_dict["softDeleted"] = soft_deleted
         if cosmos_db_accounts_from_protected_regions is not UNSET:
-            field_dict["cosmosDbAccountsFromProtectedRegions"] = cosmos_db_accounts_from_protected_regions
+            field_dict["cosmosDbAccountsFromProtectedRegions"] = (
+                cosmos_db_accounts_from_protected_regions
+            )
         if protection_status is not UNSET:
             field_dict["protectionStatus"] = protection_status
         if backup_destination is not UNSET:
@@ -154,7 +164,7 @@ class CosmosDbOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_subscription_id(data: object) -> None | Unset | UUID:
@@ -219,7 +229,9 @@ class CosmosDbOptions:
 
         region_ids = _parse_region_ids(d.pop("regionIds", UNSET))
 
-        def _parse_account_types(data: object) -> list[CosmosDbAccountTypeFromClient] | None | Unset:
+        def _parse_account_types(
+            data: object,
+        ) -> list[CosmosDbAccountTypeFromClient] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -230,7 +242,9 @@ class CosmosDbOptions:
                 account_types_type_0 = []
                 _account_types_type_0 = data
                 for account_types_type_0_item_data in _account_types_type_0:
-                    account_types_type_0_item = CosmosDbAccountTypeFromClient(account_types_type_0_item_data)
+                    account_types_type_0_item = CosmosDbAccountTypeFromClient(
+                        account_types_type_0_item_data
+                    )
 
                     account_types_type_0.append(account_types_type_0_item)
 
@@ -250,9 +264,13 @@ class CosmosDbOptions:
 
         soft_deleted = _parse_soft_deleted(d.pop("softDeleted", UNSET))
 
-        cosmos_db_accounts_from_protected_regions = d.pop("cosmosDbAccountsFromProtectedRegions", UNSET)
+        cosmos_db_accounts_from_protected_regions = d.pop(
+            "cosmosDbAccountsFromProtectedRegions", UNSET
+        )
 
-        def _parse_protection_status(data: object) -> list[ProtectionStatus] | None | Unset:
+        def _parse_protection_status(
+            data: object,
+        ) -> list[ProtectionStatus] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -263,7 +281,9 @@ class CosmosDbOptions:
                 protection_status_type_0 = []
                 _protection_status_type_0 = data
                 for protection_status_type_0_item_data in _protection_status_type_0:
-                    protection_status_type_0_item = ProtectionStatus(protection_status_type_0_item_data)
+                    protection_status_type_0_item = ProtectionStatus(
+                        protection_status_type_0_item_data
+                    )
 
                     protection_status_type_0.append(protection_status_type_0_item)
 
@@ -274,7 +294,9 @@ class CosmosDbOptions:
 
         protection_status = _parse_protection_status(d.pop("protectionStatus", UNSET))
 
-        def _parse_backup_destination(data: object) -> list[CosmosBackupDestinationFilterOptions] | None | Unset:
+        def _parse_backup_destination(
+            data: object,
+        ) -> list[CosmosBackupDestinationFilterOptions] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -285,8 +307,10 @@ class CosmosDbOptions:
                 backup_destination_type_0 = []
                 _backup_destination_type_0 = data
                 for backup_destination_type_0_item_data in _backup_destination_type_0:
-                    backup_destination_type_0_item = CosmosBackupDestinationFilterOptions(
-                        backup_destination_type_0_item_data
+                    backup_destination_type_0_item = (
+                        CosmosBackupDestinationFilterOptions(
+                            backup_destination_type_0_item_data
+                        )
                     )
 
                     backup_destination_type_0.append(backup_destination_type_0_item)
@@ -296,7 +320,9 @@ class CosmosDbOptions:
                 pass
             return cast(list[CosmosBackupDestinationFilterOptions] | None | Unset, data)
 
-        backup_destination = _parse_backup_destination(d.pop("backupDestination", UNSET))
+        backup_destination = _parse_backup_destination(
+            d.pop("backupDestination", UNSET)
+        )
 
         cosmos_db_options = cls(
             subscription_id=subscription_id,

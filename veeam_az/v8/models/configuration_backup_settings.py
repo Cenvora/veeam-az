@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.job_status_nullable import JobStatusNullable
 from ..types import UNSET, Unset
@@ -21,7 +20,7 @@ T = TypeVar("T", bound="ConfigurationBackupSettings")
 
 @_attrs_define
 class ConfigurationBackupSettings:
-    r"""
+    """
     Attributes:
         is_enabled (bool): Defines whether the configuration backup is enabled.
         schedule_options (ConfigurationBackupSchedule): Schedule for the backup policy.
@@ -39,11 +38,11 @@ class ConfigurationBackupSettings:
             REST API to the restore point to which the last configuration backup was made.
         last_backup_session_status (JobStatusNullable | Unset): Specifies the status of the last configuration backup
             session.
-        vbr_server_name (None | str | Unset): \[Applies if the backup appliance is managed by a Veeam Backup &
+        vbr_server_name (None | str | Unset): \\[Applies if the backup appliance is managed by a Veeam Backup &
             Replication server] Name of the Veeam Backup & Replication server to which the backup appliance is connected.
-        vbr_repository_name (None | str | Unset): \[Applies if the backup appliance is managed by a Veeam Backup &
+        vbr_repository_name (None | str | Unset): \\[Applies if the backup appliance is managed by a Veeam Backup &
             Replication server] Name of the repository where configuration backups must be stored.
-        vbr_restore_point_count (int | None | Unset): \[Applies if the backup appliance is managed by a Veeam Backup &
+        vbr_restore_point_count (int | None | Unset): \\[Applies if the backup appliance is managed by a Veeam Backup &
             Replication server] Number of restore points created for the backup appliance.
     """
 
@@ -102,7 +101,9 @@ class ConfigurationBackupSettings:
         if isinstance(self.last_backup_session_start_time_utc, Unset):
             last_backup_session_start_time_utc = UNSET
         elif isinstance(self.last_backup_session_start_time_utc, datetime.datetime):
-            last_backup_session_start_time_utc = self.last_backup_session_start_time_utc.isoformat()
+            last_backup_session_start_time_utc = (
+                self.last_backup_session_start_time_utc.isoformat()
+            )
         else:
             last_backup_session_start_time_utc = self.last_backup_session_start_time_utc
 
@@ -155,7 +156,9 @@ class ConfigurationBackupSettings:
         if modification_time_utc is not UNSET:
             field_dict["modificationTimeUtc"] = modification_time_utc
         if last_backup_session_start_time_utc is not UNSET:
-            field_dict["lastBackupSessionStartTimeUtc"] = last_backup_session_start_time_utc
+            field_dict["lastBackupSessionStartTimeUtc"] = (
+                last_backup_session_start_time_utc
+            )
         if last_backup_restore_point_id is not UNSET:
             field_dict["lastBackupRestorePointId"] = last_backup_restore_point_id
         if last_backup_session_status is not UNSET:
@@ -170,14 +173,16 @@ class ConfigurationBackupSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.configuration_backup_schedule import ConfigurationBackupSchedule
         from ..models.repository_retention_settings import RepositoryRetentionSettings
 
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
-        schedule_options = ConfigurationBackupSchedule.from_dict(d.pop("scheduleOptions"))
+        schedule_options = ConfigurationBackupSchedule.from_dict(
+            d.pop("scheduleOptions")
+        )
 
         def _parse_repository_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -221,7 +226,9 @@ class ConfigurationBackupSettings:
 
         modified_by = _parse_modified_by(d.pop("modifiedBy", UNSET))
 
-        def _parse_modification_time_utc(data: object) -> datetime.datetime | None | Unset:
+        def _parse_modification_time_utc(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -229,16 +236,20 @@ class ConfigurationBackupSettings:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                modification_time_utc_type_0 = isoparse(data)
+                modification_time_utc_type_0 = datetime.datetime.fromisoformat(data)
 
                 return modification_time_utc_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        modification_time_utc = _parse_modification_time_utc(d.pop("modificationTimeUtc", UNSET))
+        modification_time_utc = _parse_modification_time_utc(
+            d.pop("modificationTimeUtc", UNSET)
+        )
 
-        def _parse_last_backup_session_start_time_utc(data: object) -> datetime.datetime | None | Unset:
+        def _parse_last_backup_session_start_time_utc(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -246,7 +257,9 @@ class ConfigurationBackupSettings:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_backup_session_start_time_utc_type_0 = isoparse(data)
+                last_backup_session_start_time_utc_type_0 = (
+                    datetime.datetime.fromisoformat(data)
+                )
 
                 return last_backup_session_start_time_utc_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -272,7 +285,9 @@ class ConfigurationBackupSettings:
                 pass
             return cast(None | Unset | UUID, data)
 
-        last_backup_restore_point_id = _parse_last_backup_restore_point_id(d.pop("lastBackupRestorePointId", UNSET))
+        last_backup_restore_point_id = _parse_last_backup_restore_point_id(
+            d.pop("lastBackupRestorePointId", UNSET)
+        )
 
         _last_backup_session_status = d.pop("lastBackupSessionStatus", UNSET)
         last_backup_session_status: JobStatusNullable | Unset
@@ -297,7 +312,9 @@ class ConfigurationBackupSettings:
                 return data
             return cast(None | str | Unset, data)
 
-        vbr_repository_name = _parse_vbr_repository_name(d.pop("vbrRepositoryName", UNSET))
+        vbr_repository_name = _parse_vbr_repository_name(
+            d.pop("vbrRepositoryName", UNSET)
+        )
 
         def _parse_vbr_restore_point_count(data: object) -> int | None | Unset:
             if data is None:
@@ -306,7 +323,9 @@ class ConfigurationBackupSettings:
                 return data
             return cast(int | None | Unset, data)
 
-        vbr_restore_point_count = _parse_vbr_restore_point_count(d.pop("vbrRestorePointCount", UNSET))
+        vbr_restore_point_count = _parse_vbr_restore_point_count(
+            d.pop("vbrRestorePointCount", UNSET)
+        )
 
         configuration_backup_settings = cls(
             is_enabled=is_enabled,

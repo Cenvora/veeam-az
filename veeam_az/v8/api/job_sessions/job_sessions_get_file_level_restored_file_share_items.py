@@ -2,11 +2,13 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.page_of_file_level_restored_file_share import PageOfFileLevelRestoredFileShare
+from ...models.page_of_file_level_restored_file_share import (
+    PageOfFileLevelRestoredFileShare,
+)
 from ...models.problem_details_401 import ProblemDetails401
 from ...models.problem_details_403 import ProblemDetails403
 from ...models.problem_details_trace_id import ProblemDetailsTraceId
@@ -48,8 +50,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfFileLevelRestoredFileShare | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfFileLevelRestoredFileShare
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfFileLevelRestoredFileShare.from_dict(response.json())
 
@@ -77,8 +85,13 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfFileLevelRestoredFileShare | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfFileLevelRestoredFileShare
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -94,7 +107,12 @@ def sync_detailed(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfFileLevelRestoredFileShare | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]:
+) -> Response[
+    PageOfFileLevelRestoredFileShare
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+]:
     """Get File Share File-Level Restore Session Data
 
      The HTTP GET request to the `/jobSessions/{restoreJobSessionId}/fileLevelRestoredFileShareItems`
@@ -109,7 +127,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfFileLevelRestoredFileShare | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]
@@ -136,7 +154,13 @@ def sync(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfFileLevelRestoredFileShare | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId | None:
+) -> (
+    PageOfFileLevelRestoredFileShare
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+    | None
+):
     """Get File Share File-Level Restore Session Data
 
      The HTTP GET request to the `/jobSessions/{restoreJobSessionId}/fileLevelRestoredFileShareItems`
@@ -151,7 +175,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfFileLevelRestoredFileShare | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId
@@ -173,7 +197,12 @@ async def asyncio_detailed(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfFileLevelRestoredFileShare | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]:
+) -> Response[
+    PageOfFileLevelRestoredFileShare
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+]:
     """Get File Share File-Level Restore Session Data
 
      The HTTP GET request to the `/jobSessions/{restoreJobSessionId}/fileLevelRestoredFileShareItems`
@@ -188,7 +217,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfFileLevelRestoredFileShare | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]
@@ -213,7 +242,13 @@ async def asyncio(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfFileLevelRestoredFileShare | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId | None:
+) -> (
+    PageOfFileLevelRestoredFileShare
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+    | None
+):
     """Get File Share File-Level Restore Session Data
 
      The HTTP GET request to the `/jobSessions/{restoreJobSessionId}/fileLevelRestoredFileShareItems`
@@ -228,7 +263,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfFileLevelRestoredFileShare | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId

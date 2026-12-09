@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -49,7 +49,7 @@ class UserNameFromClient:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         user_type = UserTypeNullable(d.pop("userType"))
 
@@ -62,7 +62,9 @@ class UserNameFromClient:
                 return data
             return cast(None | str | Unset, data)
 
-        identity_provider_entity_id = _parse_identity_provider_entity_id(d.pop("identityProviderEntityId", UNSET))
+        identity_provider_entity_id = _parse_identity_provider_entity_id(
+            d.pop("identityProviderEntityId", UNSET)
+        )
 
         user_name_from_client = cls(
             user_type=user_type,

@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..models.azure_environment import AzureEnvironment
 from ..models.os_type_nullable import OSTypeNullable
@@ -174,7 +173,7 @@ class ProtectedVirtualMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.azure_subscription import AzureSubscription
         from ..models.links_dictionary_type_0 import LinksDictionaryType0
         from ..models.region import Region
@@ -259,7 +258,7 @@ class ProtectedVirtualMachine:
         if isinstance(_last_backup, Unset):
             last_backup = UNSET
         else:
-            last_backup = isoparse(_last_backup)
+            last_backup = datetime.datetime.fromisoformat(_last_backup)
 
         _subscription = d.pop("subscription", UNSET)
         subscription: AzureSubscription | Unset
@@ -290,7 +289,9 @@ class ProtectedVirtualMachine:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_links_dictionary_type_0 = LinksDictionaryType0.from_dict(data)
+                componentsschemas_links_dictionary_type_0 = (
+                    LinksDictionaryType0.from_dict(data)
+                )
 
                 return componentsschemas_links_dictionary_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

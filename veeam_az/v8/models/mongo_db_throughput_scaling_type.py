@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MongoDbThroughputScalingType(str, Enum):
+class MongoDbThroughputScalingType(StrEnum):
     AUTOSCALE = "Autoscale"
     MANUAL = "Manual"
 

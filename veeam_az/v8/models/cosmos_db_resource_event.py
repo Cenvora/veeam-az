@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -42,7 +41,7 @@ class CosmosDbResourceEvent:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         event_description = d.pop("EventDescription", UNSET)
 
@@ -51,7 +50,7 @@ class CosmosDbResourceEvent:
         if isinstance(_event_time, Unset):
             event_time = UNSET
         else:
-            event_time = isoparse(_event_time)
+            event_time = datetime.datetime.fromisoformat(_event_time)
 
         cosmos_db_resource_event = cls(
             event_description=event_description,

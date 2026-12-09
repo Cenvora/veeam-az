@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cosmos_db_continuous_restore_point import CosmosDbContinuousRestorePoint
-    from ..models.page_of_cosmos_db_continuous_restore_point_links import PageOfCosmosDbContinuousRestorePointLinks
+    from ..models.cosmos_db_continuous_restore_point import (
+        CosmosDbContinuousRestorePoint,
+    )
+    from ..models.page_of_cosmos_db_continuous_restore_point_links import (
+        PageOfCosmosDbContinuousRestorePointLinks,
+    )
 
 
 T = TypeVar("T", bound="PageOfCosmosDbContinuousRestorePoint")
@@ -76,9 +80,13 @@ class PageOfCosmosDbContinuousRestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cosmos_db_continuous_restore_point import CosmosDbContinuousRestorePoint
-        from ..models.page_of_cosmos_db_continuous_restore_point_links import PageOfCosmosDbContinuousRestorePointLinks
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cosmos_db_continuous_restore_point import (
+            CosmosDbContinuousRestorePoint,
+        )
+        from ..models.page_of_cosmos_db_continuous_restore_point_links import (
+            PageOfCosmosDbContinuousRestorePointLinks,
+        )
 
         d = dict(src_dict)
         offset = d.pop("offset")
@@ -99,14 +107,18 @@ class PageOfCosmosDbContinuousRestorePoint:
         if isinstance(_field_links, Unset):
             field_links = UNSET
         else:
-            field_links = PageOfCosmosDbContinuousRestorePointLinks.from_dict(_field_links)
+            field_links = PageOfCosmosDbContinuousRestorePointLinks.from_dict(
+                _field_links
+            )
 
         _results = d.pop("results", UNSET)
         results: list[CosmosDbContinuousRestorePoint] | Unset = UNSET
         if _results is not UNSET:
             results = []
             for results_item_data in _results:
-                results_item = CosmosDbContinuousRestorePoint.from_dict(results_item_data)
+                results_item = CosmosDbContinuousRestorePoint.from_dict(
+                    results_item_data
+                )
 
                 results.append(results_item)
 

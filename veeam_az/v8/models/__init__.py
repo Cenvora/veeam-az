@@ -8,12 +8,20 @@ from .ad_group_listing_result import AdGroupListingResult
 from .ad_group_query_options import AdGroupQueryOptions
 from .ad_group_settings import AdGroupSettings
 from .archive_repository_configuration import ArchiveRepositoryConfiguration
-from .archive_repository_configuration_from_client import ArchiveRepositoryConfigurationFromClient
+from .archive_repository_configuration_from_client import (
+    ArchiveRepositoryConfigurationFromClient,
+)
 from .archive_sla_schedule import ArchiveSlaSchedule
 from .async_operation import AsyncOperation
-from .async_operation_of_ad_group_listing_result import AsyncOperationOfAdGroupListingResult
-from .async_operation_of_ad_group_listing_result_links import AsyncOperationOfAdGroupListingResultLinks
-from .async_operation_of_array_of_sql_connection_test_message import AsyncOperationOfArrayOfSqlConnectionTestMessage
+from .async_operation_of_ad_group_listing_result import (
+    AsyncOperationOfAdGroupListingResult,
+)
+from .async_operation_of_ad_group_listing_result_links import (
+    AsyncOperationOfAdGroupListingResultLinks,
+)
+from .async_operation_of_array_of_sql_connection_test_message import (
+    AsyncOperationOfArrayOfSqlConnectionTestMessage,
+)
 from .async_operation_of_array_of_sql_connection_test_message_links import (
     AsyncOperationOfArrayOfSqlConnectionTestMessageLinks,
 )
@@ -23,76 +31,140 @@ from .async_operation_of_array_of_sql_policy_configuration_test_result import (
 from .async_operation_of_array_of_sql_policy_configuration_test_result_links import (
     AsyncOperationOfArrayOfSqlPolicyConfigurationTestResultLinks,
 )
-from .async_operation_of_array_of_validation_message import AsyncOperationOfArrayOfValidationMessage
-from .async_operation_of_array_of_validation_message_links import AsyncOperationOfArrayOfValidationMessageLinks
+from .async_operation_of_array_of_validation_message import (
+    AsyncOperationOfArrayOfValidationMessage,
+)
+from .async_operation_of_array_of_validation_message_links import (
+    AsyncOperationOfArrayOfValidationMessageLinks,
+)
 from .async_operation_of_azure_account import AsyncOperationOfAzureAccount
-from .async_operation_of_azure_account_by_token import AsyncOperationOfAzureAccountByToken
-from .async_operation_of_azure_account_by_token_links import AsyncOperationOfAzureAccountByTokenLinks
+from .async_operation_of_azure_account_by_token import (
+    AsyncOperationOfAzureAccountByToken,
+)
+from .async_operation_of_azure_account_by_token_links import (
+    AsyncOperationOfAzureAccountByTokenLinks,
+)
 from .async_operation_of_azure_account_links import AsyncOperationOfAzureAccountLinks
 from .async_operation_of_boolean import AsyncOperationOfBoolean
 from .async_operation_of_boolean_links import AsyncOperationOfBooleanLinks
-from .async_operation_of_container_immutability_check_result import AsyncOperationOfContainerImmutabilityCheckResult
+from .async_operation_of_container_immutability_check_result import (
+    AsyncOperationOfContainerImmutabilityCheckResult,
+)
 from .async_operation_of_container_immutability_check_result_links import (
     AsyncOperationOfContainerImmutabilityCheckResultLinks,
 )
 from .async_operation_of_cosmos_db_account import AsyncOperationOfCosmosDbAccount
-from .async_operation_of_cosmos_db_account_links import AsyncOperationOfCosmosDbAccountLinks
+from .async_operation_of_cosmos_db_account_links import (
+    AsyncOperationOfCosmosDbAccountLinks,
+)
 from .async_operation_of_database import AsyncOperationOfDatabase
 from .async_operation_of_database_links import AsyncOperationOfDatabaseLinks
-from .async_operation_of_deployment_consumption_response import AsyncOperationOfDeploymentConsumptionResponse
-from .async_operation_of_deployment_consumption_response_links import AsyncOperationOfDeploymentConsumptionResponseLinks
-from .async_operation_of_email_notification_settings_object import AsyncOperationOfEmailNotificationSettingsObject
+from .async_operation_of_deployment_consumption_response import (
+    AsyncOperationOfDeploymentConsumptionResponse,
+)
+from .async_operation_of_deployment_consumption_response_links import (
+    AsyncOperationOfDeploymentConsumptionResponseLinks,
+)
+from .async_operation_of_email_notification_settings_object import (
+    AsyncOperationOfEmailNotificationSettingsObject,
+)
 from .async_operation_of_email_notification_settings_object_links import (
     AsyncOperationOfEmailNotificationSettingsObjectLinks,
 )
 from .async_operation_of_file_share import AsyncOperationOfFileShare
 from .async_operation_of_file_share_links import AsyncOperationOfFileShareLinks
-from .async_operation_of_grant_permissions_result import AsyncOperationOfGrantPermissionsResult
-from .async_operation_of_grant_permissions_result_links import AsyncOperationOfGrantPermissionsResultLinks
+from .async_operation_of_grant_permissions_result import (
+    AsyncOperationOfGrantPermissionsResult,
+)
+from .async_operation_of_grant_permissions_result_links import (
+    AsyncOperationOfGrantPermissionsResultLinks,
+)
 from .async_operation_of_key_vault import AsyncOperationOfKeyVault
 from .async_operation_of_key_vault_links import AsyncOperationOfKeyVaultLinks
 from .async_operation_of_nullable_boolean import AsyncOperationOfNullableBoolean
-from .async_operation_of_nullable_boolean_links import AsyncOperationOfNullableBooleanLinks
-from .async_operation_of_nullable_resource_group import AsyncOperationOfNullableResourceGroup
-from .async_operation_of_nullable_resource_group_links import AsyncOperationOfNullableResourceGroupLinks
-from .async_operation_of_nullable_storage_account import AsyncOperationOfNullableStorageAccount
-from .async_operation_of_nullable_storage_account_capabilities import AsyncOperationOfNullableStorageAccountCapabilities
+from .async_operation_of_nullable_boolean_links import (
+    AsyncOperationOfNullableBooleanLinks,
+)
+from .async_operation_of_nullable_resource_group import (
+    AsyncOperationOfNullableResourceGroup,
+)
+from .async_operation_of_nullable_resource_group_links import (
+    AsyncOperationOfNullableResourceGroupLinks,
+)
+from .async_operation_of_nullable_storage_account import (
+    AsyncOperationOfNullableStorageAccount,
+)
+from .async_operation_of_nullable_storage_account_capabilities import (
+    AsyncOperationOfNullableStorageAccountCapabilities,
+)
 from .async_operation_of_nullable_storage_account_capabilities_links import (
     AsyncOperationOfNullableStorageAccountCapabilitiesLinks,
 )
-from .async_operation_of_nullable_storage_account_links import AsyncOperationOfNullableStorageAccountLinks
+from .async_operation_of_nullable_storage_account_links import (
+    AsyncOperationOfNullableStorageAccountLinks,
+)
 from .async_operation_of_object import AsyncOperationOfObject
 from .async_operation_of_object_links import AsyncOperationOfObjectLinks
 from .async_operation_of_object_result import AsyncOperationOfObjectResult
 from .async_operation_of_page_of_azure_account import AsyncOperationOfPageOfAzureAccount
-from .async_operation_of_page_of_azure_account_links import AsyncOperationOfPageOfAzureAccountLinks
-from .async_operation_of_page_of_cosmos_db_account import AsyncOperationOfPageOfCosmosDbAccount
-from .async_operation_of_page_of_cosmos_db_account_links import AsyncOperationOfPageOfCosmosDbAccountLinks
+from .async_operation_of_page_of_azure_account_links import (
+    AsyncOperationOfPageOfAzureAccountLinks,
+)
+from .async_operation_of_page_of_cosmos_db_account import (
+    AsyncOperationOfPageOfCosmosDbAccount,
+)
+from .async_operation_of_page_of_cosmos_db_account_links import (
+    AsyncOperationOfPageOfCosmosDbAccountLinks,
+)
 from .async_operation_of_page_of_database import AsyncOperationOfPageOfDatabase
-from .async_operation_of_page_of_database_links import AsyncOperationOfPageOfDatabaseLinks
+from .async_operation_of_page_of_database_links import (
+    AsyncOperationOfPageOfDatabaseLinks,
+)
 from .async_operation_of_page_of_file_share import AsyncOperationOfPageOfFileShare
-from .async_operation_of_page_of_file_share_links import AsyncOperationOfPageOfFileShareLinks
+from .async_operation_of_page_of_file_share_links import (
+    AsyncOperationOfPageOfFileShareLinks,
+)
 from .async_operation_of_page_of_key_vault import AsyncOperationOfPageOfKeyVault
 from .async_operation_of_page_of_key_vault_key import AsyncOperationOfPageOfKeyVaultKey
-from .async_operation_of_page_of_key_vault_key_links import AsyncOperationOfPageOfKeyVaultKeyLinks
-from .async_operation_of_page_of_key_vault_links import AsyncOperationOfPageOfKeyVaultLinks
-from .async_operation_of_page_of_protected_cosmos_db_account import AsyncOperationOfPageOfProtectedCosmosDbAccount
+from .async_operation_of_page_of_key_vault_key_links import (
+    AsyncOperationOfPageOfKeyVaultKeyLinks,
+)
+from .async_operation_of_page_of_key_vault_links import (
+    AsyncOperationOfPageOfKeyVaultLinks,
+)
+from .async_operation_of_page_of_protected_cosmos_db_account import (
+    AsyncOperationOfPageOfProtectedCosmosDbAccount,
+)
 from .async_operation_of_page_of_protected_cosmos_db_account_links import (
     AsyncOperationOfPageOfProtectedCosmosDbAccountLinks,
 )
-from .async_operation_of_page_of_protected_database import AsyncOperationOfPageOfProtectedDatabase
-from .async_operation_of_page_of_protected_database_extended import AsyncOperationOfPageOfProtectedDatabaseExtended
+from .async_operation_of_page_of_protected_database import (
+    AsyncOperationOfPageOfProtectedDatabase,
+)
+from .async_operation_of_page_of_protected_database_extended import (
+    AsyncOperationOfPageOfProtectedDatabaseExtended,
+)
 from .async_operation_of_page_of_protected_database_extended_links import (
     AsyncOperationOfPageOfProtectedDatabaseExtendedLinks,
 )
-from .async_operation_of_page_of_protected_database_links import AsyncOperationOfPageOfProtectedDatabaseLinks
-from .async_operation_of_page_of_protected_file_share import AsyncOperationOfPageOfProtectedFileShare
-from .async_operation_of_page_of_protected_file_share_extended import AsyncOperationOfPageOfProtectedFileShareExtended
+from .async_operation_of_page_of_protected_database_links import (
+    AsyncOperationOfPageOfProtectedDatabaseLinks,
+)
+from .async_operation_of_page_of_protected_file_share import (
+    AsyncOperationOfPageOfProtectedFileShare,
+)
+from .async_operation_of_page_of_protected_file_share_extended import (
+    AsyncOperationOfPageOfProtectedFileShareExtended,
+)
 from .async_operation_of_page_of_protected_file_share_extended_links import (
     AsyncOperationOfPageOfProtectedFileShareExtendedLinks,
 )
-from .async_operation_of_page_of_protected_file_share_links import AsyncOperationOfPageOfProtectedFileShareLinks
-from .async_operation_of_page_of_protected_virtual_machine import AsyncOperationOfPageOfProtectedVirtualMachine
+from .async_operation_of_page_of_protected_file_share_links import (
+    AsyncOperationOfPageOfProtectedFileShareLinks,
+)
+from .async_operation_of_page_of_protected_virtual_machine import (
+    AsyncOperationOfPageOfProtectedVirtualMachine,
+)
 from .async_operation_of_page_of_protected_virtual_machine_extended import (
     AsyncOperationOfPageOfProtectedVirtualMachineExtended,
 )
@@ -104,68 +176,134 @@ from .async_operation_of_page_of_protected_virtual_machine_links import (
 )
 from .async_operation_of_page_of_region import AsyncOperationOfPageOfRegion
 from .async_operation_of_page_of_region_links import AsyncOperationOfPageOfRegionLinks
-from .async_operation_of_page_of_resource_group import AsyncOperationOfPageOfResourceGroup
-from .async_operation_of_page_of_resource_group_links import AsyncOperationOfPageOfResourceGroupLinks
-from .async_operation_of_page_of_sql_elastic_pool import AsyncOperationOfPageOfSqlElasticPool
-from .async_operation_of_page_of_sql_elastic_pool_links import AsyncOperationOfPageOfSqlElasticPoolLinks
+from .async_operation_of_page_of_resource_group import (
+    AsyncOperationOfPageOfResourceGroup,
+)
+from .async_operation_of_page_of_resource_group_links import (
+    AsyncOperationOfPageOfResourceGroupLinks,
+)
+from .async_operation_of_page_of_sql_elastic_pool import (
+    AsyncOperationOfPageOfSqlElasticPool,
+)
+from .async_operation_of_page_of_sql_elastic_pool_links import (
+    AsyncOperationOfPageOfSqlElasticPoolLinks,
+)
 from .async_operation_of_page_of_sql_server import AsyncOperationOfPageOfSqlServer
-from .async_operation_of_page_of_sql_server_links import AsyncOperationOfPageOfSqlServerLinks
-from .async_operation_of_page_of_storage_account import AsyncOperationOfPageOfStorageAccount
-from .async_operation_of_page_of_storage_account_links import AsyncOperationOfPageOfStorageAccountLinks
+from .async_operation_of_page_of_sql_server_links import (
+    AsyncOperationOfPageOfSqlServerLinks,
+)
+from .async_operation_of_page_of_storage_account import (
+    AsyncOperationOfPageOfStorageAccount,
+)
+from .async_operation_of_page_of_storage_account_links import (
+    AsyncOperationOfPageOfStorageAccountLinks,
+)
 from .async_operation_of_page_of_tag import AsyncOperationOfPageOfTag
 from .async_operation_of_page_of_tag_links import AsyncOperationOfPageOfTagLinks
 from .async_operation_of_page_of_tenant import AsyncOperationOfPageOfTenant
 from .async_operation_of_page_of_tenant_links import AsyncOperationOfPageOfTenantLinks
-from .async_operation_of_page_of_tenant_with_account import AsyncOperationOfPageOfTenantWithAccount
-from .async_operation_of_page_of_tenant_with_account_links import AsyncOperationOfPageOfTenantWithAccountLinks
-from .async_operation_of_page_of_virtual_machine import AsyncOperationOfPageOfVirtualMachine
-from .async_operation_of_page_of_virtual_machine_links import AsyncOperationOfPageOfVirtualMachineLinks
-from .async_operation_of_page_of_virtual_machine_report import AsyncOperationOfPageOfVirtualMachineReport
-from .async_operation_of_page_of_virtual_machine_report_links import AsyncOperationOfPageOfVirtualMachineReportLinks
-from .async_operation_of_protected_cosmos_db_account import AsyncOperationOfProtectedCosmosDbAccount
-from .async_operation_of_protected_cosmos_db_account_links import AsyncOperationOfProtectedCosmosDbAccountLinks
-from .async_operation_of_protected_virtual_machine import AsyncOperationOfProtectedVirtualMachine
-from .async_operation_of_protected_virtual_machine_extended import AsyncOperationOfProtectedVirtualMachineExtended
+from .async_operation_of_page_of_tenant_with_account import (
+    AsyncOperationOfPageOfTenantWithAccount,
+)
+from .async_operation_of_page_of_tenant_with_account_links import (
+    AsyncOperationOfPageOfTenantWithAccountLinks,
+)
+from .async_operation_of_page_of_virtual_machine import (
+    AsyncOperationOfPageOfVirtualMachine,
+)
+from .async_operation_of_page_of_virtual_machine_links import (
+    AsyncOperationOfPageOfVirtualMachineLinks,
+)
+from .async_operation_of_page_of_virtual_machine_report import (
+    AsyncOperationOfPageOfVirtualMachineReport,
+)
+from .async_operation_of_page_of_virtual_machine_report_links import (
+    AsyncOperationOfPageOfVirtualMachineReportLinks,
+)
+from .async_operation_of_protected_cosmos_db_account import (
+    AsyncOperationOfProtectedCosmosDbAccount,
+)
+from .async_operation_of_protected_cosmos_db_account_links import (
+    AsyncOperationOfProtectedCosmosDbAccountLinks,
+)
+from .async_operation_of_protected_virtual_machine import (
+    AsyncOperationOfProtectedVirtualMachine,
+)
+from .async_operation_of_protected_virtual_machine_extended import (
+    AsyncOperationOfProtectedVirtualMachineExtended,
+)
 from .async_operation_of_protected_virtual_machine_extended_links import (
     AsyncOperationOfProtectedVirtualMachineExtendedLinks,
 )
-from .async_operation_of_protected_virtual_machine_links import AsyncOperationOfProtectedVirtualMachineLinks
-from .async_operation_of_renew_client_secret_result import AsyncOperationOfRenewClientSecretResult
-from .async_operation_of_renew_client_secret_result_links import AsyncOperationOfRenewClientSecretResultLinks
-from .async_operation_of_repository_security_settings_data import AsyncOperationOfRepositorySecuritySettingsData
+from .async_operation_of_protected_virtual_machine_links import (
+    AsyncOperationOfProtectedVirtualMachineLinks,
+)
+from .async_operation_of_renew_client_secret_result import (
+    AsyncOperationOfRenewClientSecretResult,
+)
+from .async_operation_of_renew_client_secret_result_links import (
+    AsyncOperationOfRenewClientSecretResultLinks,
+)
+from .async_operation_of_repository_security_settings_data import (
+    AsyncOperationOfRepositorySecuritySettingsData,
+)
 from .async_operation_of_repository_security_settings_data_links import (
     AsyncOperationOfRepositorySecuritySettingsDataLinks,
 )
 from .async_operation_of_sql_elastic_pool import AsyncOperationOfSqlElasticPool
-from .async_operation_of_sql_elastic_pool_links import AsyncOperationOfSqlElasticPoolLinks
+from .async_operation_of_sql_elastic_pool_links import (
+    AsyncOperationOfSqlElasticPoolLinks,
+)
 from .async_operation_of_sql_server import AsyncOperationOfSqlServer
 from .async_operation_of_sql_server_links import AsyncOperationOfSqlServerLinks
 from .async_operation_of_string import AsyncOperationOfString
 from .async_operation_of_string_1 import AsyncOperationOfString1
 from .async_operation_of_string_1_links import AsyncOperationOfString1Links
 from .async_operation_of_string_links import AsyncOperationOfStringLinks
-from .async_operation_of_subscriptions_listing_result import AsyncOperationOfSubscriptionsListingResult
-from .async_operation_of_subscriptions_listing_result_links import AsyncOperationOfSubscriptionsListingResultLinks
-from .async_operation_of_tenant_load_calculator_response import AsyncOperationOfTenantLoadCalculatorResponse
-from .async_operation_of_tenant_load_calculator_response_links import AsyncOperationOfTenantLoadCalculatorResponseLinks
-from .async_operation_of_tenants_listing_result import AsyncOperationOfTenantsListingResult
-from .async_operation_of_tenants_listing_result_links import AsyncOperationOfTenantsListingResultLinks
-from .async_operation_of_veeam_vault_account_import_result import AsyncOperationOfVeeamVaultAccountImportResult
+from .async_operation_of_subscriptions_listing_result import (
+    AsyncOperationOfSubscriptionsListingResult,
+)
+from .async_operation_of_subscriptions_listing_result_links import (
+    AsyncOperationOfSubscriptionsListingResultLinks,
+)
+from .async_operation_of_tenant_load_calculator_response import (
+    AsyncOperationOfTenantLoadCalculatorResponse,
+)
+from .async_operation_of_tenant_load_calculator_response_links import (
+    AsyncOperationOfTenantLoadCalculatorResponseLinks,
+)
+from .async_operation_of_tenants_listing_result import (
+    AsyncOperationOfTenantsListingResult,
+)
+from .async_operation_of_tenants_listing_result_links import (
+    AsyncOperationOfTenantsListingResultLinks,
+)
+from .async_operation_of_veeam_vault_account_import_result import (
+    AsyncOperationOfVeeamVaultAccountImportResult,
+)
 from .async_operation_of_veeam_vault_account_import_result_links import (
     AsyncOperationOfVeeamVaultAccountImportResultLinks,
 )
 from .async_operation_of_virtual_machine import AsyncOperationOfVirtualMachine
-from .async_operation_of_virtual_machine_links import AsyncOperationOfVirtualMachineLinks
+from .async_operation_of_virtual_machine_links import (
+    AsyncOperationOfVirtualMachineLinks,
+)
 from .async_operation_of_virtual_network import AsyncOperationOfVirtualNetwork
-from .async_operation_of_virtual_network_links import AsyncOperationOfVirtualNetworkLinks
+from .async_operation_of_virtual_network_links import (
+    AsyncOperationOfVirtualNetworkLinks,
+)
 from .async_operation_of_worker_network_configuration_deletion_result import (
     AsyncOperationOfWorkerNetworkConfigurationDeletionResult,
 )
 from .async_operation_of_worker_network_configuration_deletion_result_links import (
     AsyncOperationOfWorkerNetworkConfigurationDeletionResultLinks,
 )
-from .async_operation_of_worker_profile_deletion_result import AsyncOperationOfWorkerProfileDeletionResult
-from .async_operation_of_worker_profile_deletion_result_links import AsyncOperationOfWorkerProfileDeletionResultLinks
+from .async_operation_of_worker_profile_deletion_result import (
+    AsyncOperationOfWorkerProfileDeletionResult,
+)
+from .async_operation_of_worker_profile_deletion_result_links import (
+    AsyncOperationOfWorkerProfileDeletionResultLinks,
+)
 from .authentication_code import AuthenticationCode
 from .availability_set import AvailabilitySet
 from .availability_set_expansion import AvailabilitySetExpansion
@@ -208,7 +346,9 @@ from .backup_items import BackupItems
 from .backup_job_info import BackupJobInfo
 from .backup_job_protected_items_sort import BackupJobProtectedItemsSort
 from .backup_repository_configuration import BackupRepositoryConfiguration
-from .backup_repository_configuration_from_client import BackupRepositoryConfigurationFromClient
+from .backup_repository_configuration_from_client import (
+    BackupRepositoryConfigurationFromClient,
+)
 from .backup_type import BackupType
 from .backup_type_nullable import BackupTypeNullable
 from .backup_window_settings import BackupWindowSettings
@@ -216,14 +356,20 @@ from .backup_window_settings_window import BackupWindowSettingsWindow
 from .bottleneck_severity import BottleneckSeverity
 from .bottleneck_type import BottleneckType
 from .bottlenecks_overview_report import BottlenecksOverviewReport
-from .bulk_vm_restore_options_validation_config import BulkVmRestoreOptionsValidationConfig
+from .bulk_vm_restore_options_validation_config import (
+    BulkVmRestoreOptionsValidationConfig,
+)
 from .certificate_info import CertificateInfo
 from .certificate_model import CertificateModel
 from .certificate_type import CertificateType
 from .change_password_of_current_user_data import ChangePasswordOfCurrentUserData
 from .change_password_of_current_user_mfa_data import ChangePasswordOfCurrentUserMfaData
-from .change_password_of_current_user_mfa_result import ChangePasswordOfCurrentUserMfaResult
-from .change_password_of_current_user_mfa_validation_data import ChangePasswordOfCurrentUserMfaValidationData
+from .change_password_of_current_user_mfa_result import (
+    ChangePasswordOfCurrentUserMfaResult,
+)
+from .change_password_of_current_user_mfa_validation_data import (
+    ChangePasswordOfCurrentUserMfaValidationData,
+)
 from .change_users_password_data import ChangeUsersPasswordData
 from .check_log import CheckLog
 from .check_response import CheckResponse
@@ -242,20 +388,30 @@ from .configuration_backup_request import ConfigurationBackupRequest
 from .configuration_backup_schedule import ConfigurationBackupSchedule
 from .configuration_backup_server_parameters import ConfigurationBackupServerParameters
 from .configuration_backup_settings import ConfigurationBackupSettings
-from .configuration_backup_settings_from_client import ConfigurationBackupSettingsFromClient
+from .configuration_backup_settings_from_client import (
+    ConfigurationBackupSettingsFromClient,
+)
 from .configuration_backup_stats import ConfigurationBackupStats
 from .configuration_check_request import ConfigurationCheckRequest
 from .configuration_check_status import ConfigurationCheckStatus
 from .configuration_check_type import ConfigurationCheckType
 from .configuration_external_backup_request import ConfigurationExternalBackupRequest
-from .configuration_override_ownership_request import ConfigurationOverrideOwnershipRequest
-from .configuration_override_ownership_response import ConfigurationOverrideOwnershipResponse
+from .configuration_override_ownership_request import (
+    ConfigurationOverrideOwnershipRequest,
+)
+from .configuration_override_ownership_response import (
+    ConfigurationOverrideOwnershipResponse,
+)
 from .configuration_restore_point import ConfigurationRestorePoint
 from .configuration_restore_point_metadata import ConfigurationRestorePointMetadata
 from .configuration_restore_point_sort import ConfigurationRestorePointSort
 from .configuration_restore_point_type import ConfigurationRestorePointType
-from .configuration_restore_product_information import ConfigurationRestoreProductInformation
-from .configuration_restore_session_status_parameters import ConfigurationRestoreSessionStatusParameters
+from .configuration_restore_product_information import (
+    ConfigurationRestoreProductInformation,
+)
+from .configuration_restore_session_status_parameters import (
+    ConfigurationRestoreSessionStatusParameters,
+)
 from .configuration_restore_status import ConfigurationRestoreStatus
 from .configuration_restore_status_response import ConfigurationRestoreStatusResponse
 from .connection_test_message_severity import ConnectionTestMessageSeverity
@@ -263,14 +419,18 @@ from .container_immutability_check_result import ContainerImmutabilityCheckResul
 from .container_immutability_issue import ContainerImmutabilityIssue
 from .container_immutability_issue_reason import ContainerImmutabilityIssueReason
 from .container_immutability_policy_state import ContainerImmutabilityPolicyState
-from .cosmos_backup_destination_filter_options import CosmosBackupDestinationFilterOptions
+from .cosmos_backup_destination_filter_options import (
+    CosmosBackupDestinationFilterOptions,
+)
 from .cosmos_db_account import CosmosDbAccount
 from .cosmos_db_account_database import CosmosDbAccountDatabase
 from .cosmos_db_account_expansion import CosmosDbAccountExpansion
 from .cosmos_db_account_from_client import CosmosDbAccountFromClient
 from .cosmos_db_account_protection_state import CosmosDbAccountProtectionState
 from .cosmos_db_account_restorable_resource import CosmosDbAccountRestorableResource
-from .cosmos_db_account_restorable_subresource import CosmosDbAccountRestorableSubresource
+from .cosmos_db_account_restorable_subresource import (
+    CosmosDbAccountRestorableSubresource,
+)
 from .cosmos_db_account_restore_options import CosmosDbAccountRestoreOptions
 from .cosmos_db_account_restore_time_range import CosmosDbAccountRestoreTimeRange
 from .cosmos_db_account_sort import CosmosDbAccountSort
@@ -278,11 +438,17 @@ from .cosmos_db_account_status import CosmosDbAccountStatus
 from .cosmos_db_account_type import CosmosDbAccountType
 from .cosmos_db_account_type_from_client import CosmosDbAccountTypeFromClient
 from .cosmos_db_backup_destination import CosmosDbBackupDestination
-from .cosmos_db_backup_destination_filter_options import CosmosDbBackupDestinationFilterOptions
+from .cosmos_db_backup_destination_filter_options import (
+    CosmosDbBackupDestinationFilterOptions,
+)
 from .cosmos_db_capacity_mode import CosmosDbCapacityMode
 from .cosmos_db_continuous_restore_point import CosmosDbContinuousRestorePoint
-from .cosmos_db_continuous_restore_point_expansion import CosmosDbContinuousRestorePointExpansion
-from .cosmos_db_estimate_throughput_cost_request import CosmosDbEstimateThroughputCostRequest
+from .cosmos_db_continuous_restore_point_expansion import (
+    CosmosDbContinuousRestorePointExpansion,
+)
+from .cosmos_db_estimate_throughput_cost_request import (
+    CosmosDbEstimateThroughputCostRequest,
+)
 from .cosmos_db_events_sort import CosmosDbEventsSort
 from .cosmos_db_export_options import CosmosDbExportOptions
 from .cosmos_db_manual_backup_settings import CosmosDbManualBackupSettings
@@ -291,9 +457,13 @@ from .cosmos_db_policies_export_options import CosmosDbPoliciesExportOptions
 from .cosmos_db_policy import CosmosDbPolicy
 from .cosmos_db_policy_backup_item import CosmosDbPolicyBackupItem
 from .cosmos_db_policy_backup_item_type import CosmosDbPolicyBackupItemType
-from .cosmos_db_policy_backup_items_from_client import CosmosDbPolicyBackupItemsFromClient
+from .cosmos_db_policy_backup_items_from_client import (
+    CosmosDbPolicyBackupItemsFromClient,
+)
 from .cosmos_db_policy_excluded_item import CosmosDbPolicyExcludedItem
-from .cosmos_db_policy_excluded_items_from_client import CosmosDbPolicyExcludedItemsFromClient
+from .cosmos_db_policy_excluded_items_from_client import (
+    CosmosDbPolicyExcludedItemsFromClient,
+)
 from .cosmos_db_policy_expansion import CosmosDbPolicyExpansion
 from .cosmos_db_policy_item_deleted_from_azure import CosmosDbPolicyItemDeletedFromAzure
 from .cosmos_db_processing_credentials_type_0 import CosmosDbProcessingCredentialsType0
@@ -309,14 +479,18 @@ from .cost_estimation_assumptions import CostEstimationAssumptions
 from .cost_estimation_cosmos_db_assumptions import CostEstimationCosmosDbAssumptions
 from .cost_estimation_cosmos_db_data import CostEstimationCosmosDbData
 from .cost_estimation_cosmos_db_item import CostEstimationCosmosDbItem
-from .cost_estimation_cosmos_db_policy_from_client import CostEstimationCosmosDbPolicyFromClient
+from .cost_estimation_cosmos_db_policy_from_client import (
+    CostEstimationCosmosDbPolicyFromClient,
+)
 from .cost_estimation_cosmos_db_sort import CostEstimationCosmosDbSort
 from .cost_estimation_cosmos_db_totals import CostEstimationCosmosDbTotals
 from .cost_estimation_data import CostEstimationData
 from .cost_estimation_file_share_assumptions import CostEstimationFileShareAssumptions
 from .cost_estimation_file_share_data import CostEstimationFileShareData
 from .cost_estimation_file_share_item import CostEstimationFileShareItem
-from .cost_estimation_file_share_policy_from_client import CostEstimationFileSharePolicyFromClient
+from .cost_estimation_file_share_policy_from_client import (
+    CostEstimationFileSharePolicyFromClient,
+)
 from .cost_estimation_file_share_sort import CostEstimationFileShareSort
 from .cost_estimation_file_share_totals import CostEstimationFileShareTotals
 from .cost_estimation_item import CostEstimationItem
@@ -334,7 +508,9 @@ from .cost_estimation_sql_sort import CostEstimationSqlSort
 from .cost_estimation_sql_totals import CostEstimationSqlTotals
 from .cost_estimation_total_value import CostEstimationTotalValue
 from .cost_estimation_totals import CostEstimationTotals
-from .cost_estimation_vm_protection_policy_from_client import CostEstimationVmProtectionPolicyFromClient
+from .cost_estimation_vm_protection_policy_from_client import (
+    CostEstimationVmProtectionPolicyFromClient,
+)
 from .cost_estimation_warning import CostEstimationWarning
 from .cost_estimation_warning_group import CostEstimationWarningGroup
 from .cost_estimation_warning_type import CostEstimationWarningType
@@ -390,8 +566,12 @@ from .disk_snapshot import DiskSnapshot
 from .disk_type import DiskType
 from .disk_validation_steps import DiskValidationSteps
 from .document_checksum import DocumentChecksum
-from .download_configuration_backup_file_request import DownloadConfigurationBackupFileRequest
-from .download_exported_configuration_backup_request import DownloadExportedConfigurationBackupRequest
+from .download_configuration_backup_file_request import (
+    DownloadConfigurationBackupFileRequest,
+)
+from .download_exported_configuration_backup_request import (
+    DownloadExportedConfigurationBackupRequest,
+)
 from .email_notification_settings_from_client import EmailNotificationSettingsFromClient
 from .email_notification_settings_object import EmailNotificationSettingsObject
 from .entra_id_resource import EntraIdResource
@@ -400,13 +580,19 @@ from .event_email_notification_settings import EventEmailNotificationSettings
 from .expand_to_cosmos_db_account_options import ExpandToCosmosDbAccountOptions
 from .export_logs_type import ExportLogsType
 from .file_level_restore_job_info import FileLevelRestoreJobInfo
-from .file_level_restore_job_restored_file_shares_sort import FileLevelRestoreJobRestoredFileSharesSort
-from .file_level_restore_job_restored_items_sort import FileLevelRestoreJobRestoredItemsSort
+from .file_level_restore_job_restored_file_shares_sort import (
+    FileLevelRestoreJobRestoredFileSharesSort,
+)
+from .file_level_restore_job_restored_items_sort import (
+    FileLevelRestoreJobRestoredItemsSort,
+)
 from .file_level_restored_file_share import FileLevelRestoredFileShare
 from .file_level_restored_item import FileLevelRestoredItem
 from .file_share import FileShare
 from .file_share_backup_destination import FileShareBackupDestination
-from .file_share_backup_destination_filter_options import FileShareBackupDestinationFilterOptions
+from .file_share_backup_destination_filter_options import (
+    FileShareBackupDestinationFilterOptions,
+)
 from .file_share_expansion import FileShareExpansion
 from .file_share_export_options import FileShareExportOptions
 from .file_share_file_level_restore_job_info import FileShareFileLevelRestoreJobInfo
@@ -417,19 +603,31 @@ from .file_share_policies_export_options import FileSharePoliciesExportOptions
 from .file_share_policy import FileSharePolicy
 from .file_share_policy_backup_item import FileSharePolicyBackupItem
 from .file_share_policy_backup_item_type import FileSharePolicyBackupItemType
-from .file_share_policy_backup_items_from_client import FileSharePolicyBackupItemsFromClient
+from .file_share_policy_backup_items_from_client import (
+    FileSharePolicyBackupItemsFromClient,
+)
 from .file_share_policy_excluded_item import FileSharePolicyExcludedItem
-from .file_share_policy_excluded_items_from_client import FileSharePolicyExcludedItemsFromClient
+from .file_share_policy_excluded_items_from_client import (
+    FileSharePolicyExcludedItemsFromClient,
+)
 from .file_share_policy_expansion import FileSharePolicyExpansion
 from .file_share_policy_file_share_from_client import FileSharePolicyFileShareFromClient
-from .file_share_policy_item_deleted_from_azure import FileSharePolicyItemDeletedFromAzure
+from .file_share_policy_item_deleted_from_azure import (
+    FileSharePolicyItemDeletedFromAzure,
+)
 from .file_share_policy_link import FileSharePolicyLink
-from .file_share_policy_resource_group_from_client import FileSharePolicyResourceGroupFromClient
-from .file_share_policy_storage_account_from_client import FileSharePolicyStorageAccountFromClient
+from .file_share_policy_resource_group_from_client import (
+    FileSharePolicyResourceGroupFromClient,
+)
+from .file_share_policy_storage_account_from_client import (
+    FileSharePolicyStorageAccountFromClient,
+)
 from .file_share_protection_state import FileShareProtectionState
 from .file_share_restore_point import FileShareRestorePoint
 from .file_share_restore_point_expansion import FileShareRestorePointExpansion
-from .file_share_restore_point_indexing_config import FileShareRestorePointIndexingConfig
+from .file_share_restore_point_indexing_config import (
+    FileShareRestorePointIndexingConfig,
+)
 from .file_share_restore_point_link import FileShareRestorePointLink
 from .file_share_sort import FileShareSort
 from .flr_link import FlrLink
@@ -443,13 +641,17 @@ from .flr_session_pagination import FlrSessionPagination
 from .flr_session_restore_item import FlrSessionRestoreItem
 from .flr_session_restore_task_log_item import FlrSessionRestoreTaskLogItem
 from .flr_session_restore_task_log_item_status import FlrSessionRestoreTaskLogItemStatus
-from .flr_session_restore_task_log_item_status_nullable import FlrSessionRestoreTaskLogItemStatusNullable
+from .flr_session_restore_task_log_item_status_nullable import (
+    FlrSessionRestoreTaskLogItemStatusNullable,
+)
 from .flr_session_restore_task_logs_request import FlrSessionRestoreTaskLogsRequest
 from .flr_session_restore_task_logs_response import FlrSessionRestoreTaskLogsResponse
 from .flr_session_restore_task_start_request import FlrSessionRestoreTaskStartRequest
 from .flr_session_restore_task_start_response import FlrSessionRestoreTaskStartResponse
 from .flr_session_restore_task_status import FlrSessionRestoreTaskStatus
-from .flr_session_restore_task_status_response import FlrSessionRestoreTaskStatusResponse
+from .flr_session_restore_task_status_response import (
+    FlrSessionRestoreTaskStatusResponse,
+)
 from .flr_session_restore_type import FlrSessionRestoreType
 from .flr_session_search_task_result import FlrSessionSearchTaskResult
 from .flr_session_search_task_start_request import FlrSessionSearchTaskStartRequest
@@ -515,7 +717,9 @@ from .message_service import MessageService
 from .missing_subscription_purpose import MissingSubscriptionPurpose
 from .mongo_db_collection_restore_options import MongoDbCollectionRestoreOptions
 from .mongo_db_database_restore_options import MongoDbDatabaseRestoreOptions
-from .mongo_db_estimate_throughput_cost_settings import MongoDbEstimateThroughputCostSettings
+from .mongo_db_estimate_throughput_cost_settings import (
+    MongoDbEstimateThroughputCostSettings,
+)
 from .mongo_db_restorable_resource import MongoDbRestorableResource
 from .mongo_db_restorable_subresource import MongoDbRestorableSubresource
 from .mongo_db_restore_options import MongoDbRestoreOptions
@@ -568,29 +772,47 @@ from .page_of_azure_subscription_links import PageOfAzureSubscriptionLinks
 from .page_of_checked_item import PageOfCheckedItem
 from .page_of_checked_item_links import PageOfCheckedItemLinks
 from .page_of_configuration_restore_point import PageOfConfigurationRestorePoint
-from .page_of_configuration_restore_point_links import PageOfConfigurationRestorePointLinks
+from .page_of_configuration_restore_point_links import (
+    PageOfConfigurationRestorePointLinks,
+)
 from .page_of_cosmos_db_account import PageOfCosmosDbAccount
 from .page_of_cosmos_db_account_database import PageOfCosmosDbAccountDatabase
 from .page_of_cosmos_db_account_database_links import PageOfCosmosDbAccountDatabaseLinks
 from .page_of_cosmos_db_account_links import PageOfCosmosDbAccountLinks
-from .page_of_cosmos_db_account_restorable_resource import PageOfCosmosDbAccountRestorableResource
-from .page_of_cosmos_db_account_restorable_resource_links import PageOfCosmosDbAccountRestorableResourceLinks
-from .page_of_cosmos_db_continuous_restore_point import PageOfCosmosDbContinuousRestorePoint
-from .page_of_cosmos_db_continuous_restore_point_links import PageOfCosmosDbContinuousRestorePointLinks
+from .page_of_cosmos_db_account_restorable_resource import (
+    PageOfCosmosDbAccountRestorableResource,
+)
+from .page_of_cosmos_db_account_restorable_resource_links import (
+    PageOfCosmosDbAccountRestorableResourceLinks,
+)
+from .page_of_cosmos_db_continuous_restore_point import (
+    PageOfCosmosDbContinuousRestorePoint,
+)
+from .page_of_cosmos_db_continuous_restore_point_links import (
+    PageOfCosmosDbContinuousRestorePointLinks,
+)
 from .page_of_cosmos_db_policy import PageOfCosmosDbPolicy
 from .page_of_cosmos_db_policy_backup_item import PageOfCosmosDbPolicyBackupItem
-from .page_of_cosmos_db_policy_backup_item_links import PageOfCosmosDbPolicyBackupItemLinks
+from .page_of_cosmos_db_policy_backup_item_links import (
+    PageOfCosmosDbPolicyBackupItemLinks,
+)
 from .page_of_cosmos_db_policy_excluded_item import PageOfCosmosDbPolicyExcludedItem
-from .page_of_cosmos_db_policy_excluded_item_links import PageOfCosmosDbPolicyExcludedItemLinks
+from .page_of_cosmos_db_policy_excluded_item_links import (
+    PageOfCosmosDbPolicyExcludedItemLinks,
+)
 from .page_of_cosmos_db_policy_links import PageOfCosmosDbPolicyLinks
 from .page_of_cosmos_db_resource_event import PageOfCosmosDbResourceEvent
 from .page_of_cosmos_db_resource_event_links import PageOfCosmosDbResourceEventLinks
 from .page_of_cosmos_db_restore_point import PageOfCosmosDbRestorePoint
 from .page_of_cosmos_db_restore_point_links import PageOfCosmosDbRestorePointLinks
 from .page_of_cost_estimation_cosmos_db_item import PageOfCostEstimationCosmosDbItem
-from .page_of_cost_estimation_cosmos_db_item_links import PageOfCostEstimationCosmosDbItemLinks
+from .page_of_cost_estimation_cosmos_db_item_links import (
+    PageOfCostEstimationCosmosDbItemLinks,
+)
 from .page_of_cost_estimation_file_share_item import PageOfCostEstimationFileShareItem
-from .page_of_cost_estimation_file_share_item_links import PageOfCostEstimationFileShareItemLinks
+from .page_of_cost_estimation_file_share_item_links import (
+    PageOfCostEstimationFileShareItemLinks,
+)
 from .page_of_cost_estimation_item import PageOfCostEstimationItem
 from .page_of_cost_estimation_item_links import PageOfCostEstimationItemLinks
 from .page_of_cost_estimation_sql_item import PageOfCostEstimationSqlItem
@@ -600,16 +822,22 @@ from .page_of_database_links import PageOfDatabaseLinks
 from .page_of_disk_snapshot import PageOfDiskSnapshot
 from .page_of_disk_snapshot_links import PageOfDiskSnapshotLinks
 from .page_of_file_level_restored_file_share import PageOfFileLevelRestoredFileShare
-from .page_of_file_level_restored_file_share_links import PageOfFileLevelRestoredFileShareLinks
+from .page_of_file_level_restored_file_share_links import (
+    PageOfFileLevelRestoredFileShareLinks,
+)
 from .page_of_file_level_restored_item import PageOfFileLevelRestoredItem
 from .page_of_file_level_restored_item_links import PageOfFileLevelRestoredItemLinks
 from .page_of_file_share import PageOfFileShare
 from .page_of_file_share_links import PageOfFileShareLinks
 from .page_of_file_share_policy import PageOfFileSharePolicy
 from .page_of_file_share_policy_backup_item import PageOfFileSharePolicyBackupItem
-from .page_of_file_share_policy_backup_item_links import PageOfFileSharePolicyBackupItemLinks
+from .page_of_file_share_policy_backup_item_links import (
+    PageOfFileSharePolicyBackupItemLinks,
+)
 from .page_of_file_share_policy_excluded_item import PageOfFileSharePolicyExcludedItem
-from .page_of_file_share_policy_excluded_item_links import PageOfFileSharePolicyExcludedItemLinks
+from .page_of_file_share_policy_excluded_item_links import (
+    PageOfFileSharePolicyExcludedItemLinks,
+)
 from .page_of_file_share_policy_links import PageOfFileSharePolicyLinks
 from .page_of_file_share_restore_point import PageOfFileShareRestorePoint
 from .page_of_file_share_restore_point_links import PageOfFileShareRestorePointLinks
@@ -644,20 +872,30 @@ from .page_of_policy_protected_item_links import PageOfPolicyProtectedItemLinks
 from .page_of_policy_sessions_report import PageOfPolicySessionsReport
 from .page_of_policy_sessions_report_links import PageOfPolicySessionsReportLinks
 from .page_of_protected_cosmos_db_account import PageOfProtectedCosmosDbAccount
-from .page_of_protected_cosmos_db_account_links import PageOfProtectedCosmosDbAccountLinks
+from .page_of_protected_cosmos_db_account_links import (
+    PageOfProtectedCosmosDbAccountLinks,
+)
 from .page_of_protected_database import PageOfProtectedDatabase
 from .page_of_protected_database_extended import PageOfProtectedDatabaseExtended
-from .page_of_protected_database_extended_links import PageOfProtectedDatabaseExtendedLinks
+from .page_of_protected_database_extended_links import (
+    PageOfProtectedDatabaseExtendedLinks,
+)
 from .page_of_protected_database_links import PageOfProtectedDatabaseLinks
 from .page_of_protected_file_share import PageOfProtectedFileShare
 from .page_of_protected_file_share_extended import PageOfProtectedFileShareExtended
-from .page_of_protected_file_share_extended_links import PageOfProtectedFileShareExtendedLinks
+from .page_of_protected_file_share_extended_links import (
+    PageOfProtectedFileShareExtendedLinks,
+)
 from .page_of_protected_file_share_links import PageOfProtectedFileShareLinks
 from .page_of_protected_item import PageOfProtectedItem
 from .page_of_protected_item_links import PageOfProtectedItemLinks
 from .page_of_protected_virtual_machine import PageOfProtectedVirtualMachine
-from .page_of_protected_virtual_machine_extended import PageOfProtectedVirtualMachineExtended
-from .page_of_protected_virtual_machine_extended_links import PageOfProtectedVirtualMachineExtendedLinks
+from .page_of_protected_virtual_machine_extended import (
+    PageOfProtectedVirtualMachineExtended,
+)
+from .page_of_protected_virtual_machine_extended_links import (
+    PageOfProtectedVirtualMachineExtendedLinks,
+)
 from .page_of_protected_virtual_machine_links import PageOfProtectedVirtualMachineLinks
 from .page_of_protected_vnet import PageOfProtectedVnet
 from .page_of_protected_vnet_extended import PageOfProtectedVnetExtended
@@ -668,7 +906,9 @@ from .page_of_region_links import PageOfRegionLinks
 from .page_of_repository import PageOfRepository
 from .page_of_repository_links import PageOfRepositoryLinks
 from .page_of_repository_validate_delete import PageOfRepositoryValidateDelete
-from .page_of_repository_validate_delete_links import PageOfRepositoryValidateDeleteLinks
+from .page_of_repository_validate_delete_links import (
+    PageOfRepositoryValidateDeleteLinks,
+)
 from .page_of_resource_group import PageOfResourceGroup
 from .page_of_resource_group_links import PageOfResourceGroupLinks
 from .page_of_resource_id_name_pair import PageOfResourceIdNamePair
@@ -705,7 +945,9 @@ from .page_of_storage_account import PageOfStorageAccount
 from .page_of_storage_account_links import PageOfStorageAccountLinks
 from .page_of_storage_template import PageOfStorageTemplate
 from .page_of_storage_template_assignment import PageOfStorageTemplateAssignment
-from .page_of_storage_template_assignment_links import PageOfStorageTemplateAssignmentLinks
+from .page_of_storage_template_assignment_links import (
+    PageOfStorageTemplateAssignmentLinks,
+)
 from .page_of_storage_template_links import PageOfStorageTemplateLinks
 from .page_of_tag import PageOfTag
 from .page_of_tag_links import PageOfTagLinks
@@ -720,29 +962,43 @@ from .page_of_virtual_machine_links import PageOfVirtualMachineLinks
 from .page_of_virtual_machine_report import PageOfVirtualMachineReport
 from .page_of_virtual_machine_report_links import PageOfVirtualMachineReportLinks
 from .page_of_virtual_machine_restore_point import PageOfVirtualMachineRestorePoint
-from .page_of_virtual_machine_restore_point_links import PageOfVirtualMachineRestorePointLinks
+from .page_of_virtual_machine_restore_point_links import (
+    PageOfVirtualMachineRestorePointLinks,
+)
 from .page_of_virtual_network import PageOfVirtualNetwork
 from .page_of_virtual_network_links import PageOfVirtualNetworkLinks
 from .page_of_vm_protection_policy import PageOfVmProtectionPolicy
 from .page_of_vm_protection_policy_links import PageOfVmProtectionPolicyLinks
 from .page_of_vm_protection_policy_with_sla import PageOfVmProtectionPolicyWithSla
-from .page_of_vm_protection_policy_with_sla_links import PageOfVmProtectionPolicyWithSlaLinks
+from .page_of_vm_protection_policy_with_sla_links import (
+    PageOfVmProtectionPolicyWithSlaLinks,
+)
 from .page_of_vm_snapshot import PageOfVmSnapshot
 from .page_of_vm_snapshot_links import PageOfVmSnapshotLinks
 from .page_of_vnet_policy_sessions_report import PageOfVnetPolicySessionsReport
-from .page_of_vnet_policy_sessions_report_links import PageOfVnetPolicySessionsReportLinks
+from .page_of_vnet_policy_sessions_report_links import (
+    PageOfVnetPolicySessionsReportLinks,
+)
 from .page_of_vnet_restore_point import PageOfVnetRestorePoint
 from .page_of_vnet_restore_point_links import PageOfVnetRestorePointLinks
 from .page_of_vnet_restore_point_resource import PageOfVnetRestorePointResource
-from .page_of_vnet_restore_point_resource_links import PageOfVnetRestorePointResourceLinks
+from .page_of_vnet_restore_point_resource_links import (
+    PageOfVnetRestorePointResourceLinks,
+)
 from .page_of_vnet_restored_item import PageOfVnetRestoredItem
 from .page_of_vnet_restored_item_links import PageOfVnetRestoredItemLinks
 from .page_of_worker import PageOfWorker
 from .page_of_worker_links import PageOfWorkerLinks
-from .page_of_worker_management_suitable_account import PageOfWorkerManagementSuitableAccount
-from .page_of_worker_management_suitable_account_links import PageOfWorkerManagementSuitableAccountLinks
+from .page_of_worker_management_suitable_account import (
+    PageOfWorkerManagementSuitableAccount,
+)
+from .page_of_worker_management_suitable_account_links import (
+    PageOfWorkerManagementSuitableAccountLinks,
+)
 from .page_of_worker_network_configuration import PageOfWorkerNetworkConfiguration
-from .page_of_worker_network_configuration_links import PageOfWorkerNetworkConfigurationLinks
+from .page_of_worker_network_configuration_links import (
+    PageOfWorkerNetworkConfigurationLinks,
+)
 from .page_of_worker_profile import PageOfWorkerProfile
 from .page_of_worker_profile_links import PageOfWorkerProfileLinks
 from .periodically_type import PeriodicallyType
@@ -797,16 +1053,26 @@ from .problem_details_423 import ProblemDetails423
 from .problem_details_424 import ProblemDetails424
 from .problem_details_429 import ProblemDetails429
 from .problem_details_extensions_type_0 import ProblemDetailsExtensionsType0
-from .problem_details_extensions_type_0_additional_property import ProblemDetailsExtensionsType0AdditionalProperty
+from .problem_details_extensions_type_0_additional_property import (
+    ProblemDetailsExtensionsType0AdditionalProperty,
+)
 from .problem_details_trace_id import ProblemDetailsTraceId
 from .protected_cosmos_db_account import ProtectedCosmosDbAccount
-from .protected_cosmos_db_account_export_options import ProtectedCosmosDbAccountExportOptions
+from .protected_cosmos_db_account_export_options import (
+    ProtectedCosmosDbAccountExportOptions,
+)
 from .protected_cosmos_db_account_sort import ProtectedCosmosDbAccountSort
 from .protected_data_backup_tier import ProtectedDataBackupTier
 from .protected_data_backup_tier_nullable import ProtectedDataBackupTierNullable
-from .protected_data_batch_delete_backup_config import ProtectedDataBatchDeleteBackupConfig
-from .protected_data_batch_delete_snapshots_config import ProtectedDataBatchDeleteSnapshotsConfig
-from .protected_data_file_share_batch_delete_snapshots_config import ProtectedDataFileShareBatchDeleteSnapshotsConfig
+from .protected_data_batch_delete_backup_config import (
+    ProtectedDataBatchDeleteBackupConfig,
+)
+from .protected_data_batch_delete_snapshots_config import (
+    ProtectedDataBatchDeleteSnapshotsConfig,
+)
+from .protected_data_file_share_batch_delete_snapshots_config import (
+    ProtectedDataFileShareBatchDeleteSnapshotsConfig,
+)
 from .protected_database import ProtectedDatabase
 from .protected_database_extended import ProtectedDatabaseExtended
 from .protected_database_extended_sort import ProtectedDatabaseExtendedSort
@@ -824,7 +1090,9 @@ from .protected_item_sort import ProtectedItemSort
 from .protected_progress import ProtectedProgress
 from .protected_sql_database_export_options import ProtectedSqlDatabaseExportOptions
 from .protected_virtual_machine import ProtectedVirtualMachine
-from .protected_virtual_machine_export_options import ProtectedVirtualMachineExportOptions
+from .protected_virtual_machine_export_options import (
+    ProtectedVirtualMachineExportOptions,
+)
 from .protected_virtual_machine_extended import ProtectedVirtualMachineExtended
 from .protected_vnet import ProtectedVnet
 from .protected_vnet_export_options import ProtectedVnetExportOptions
@@ -854,18 +1122,26 @@ from .renew_client_secret_result import RenewClientSecretResult
 from .report_period import ReportPeriod
 from .repository import Repository
 from .repository_configuration_item import RepositoryConfigurationItem
-from .repository_configuration_item_from_client import RepositoryConfigurationItemFromClient
+from .repository_configuration_item_from_client import (
+    RepositoryConfigurationItemFromClient,
+)
 from .repository_create_from_client import RepositoryCreateFromClient
-from .repository_create_from_client_with_key_vault import RepositoryCreateFromClientWithKeyVault
+from .repository_create_from_client_with_key_vault import (
+    RepositoryCreateFromClientWithKeyVault,
+)
 from .repository_encryption_check_result import RepositoryEncryptionCheckResult
-from .repository_encryption_check_result_status import RepositoryEncryptionCheckResultStatus
+from .repository_encryption_check_result_status import (
+    RepositoryEncryptionCheckResultStatus,
+)
 from .repository_encryption_method import RepositoryEncryptionMethod
 from .repository_expansion import RepositoryExpansion
 from .repository_job_info import RepositoryJobInfo
 from .repository_options import RepositoryOptions
 from .repository_ownership import RepositoryOwnership
 from .repository_ownership_check_result import RepositoryOwnershipCheckResult
-from .repository_ownership_check_result_status import RepositoryOwnershipCheckResultStatus
+from .repository_ownership_check_result_status import (
+    RepositoryOwnershipCheckResultStatus,
+)
 from .repository_restore_point_state import RepositoryRestorePointState
 from .repository_retention_settings import RepositoryRetentionSettings
 from .repository_security_settings_data import RepositorySecuritySettingsData
@@ -874,7 +1150,9 @@ from .repository_settings_check_result_status import RepositorySettingsCheckResu
 from .repository_status import RepositoryStatus
 from .repository_storage_account import RepositoryStorageAccount
 from .repository_type import RepositoryType
-from .repository_update_from_client_with_key_vault import RepositoryUpdateFromClientWithKeyVault
+from .repository_update_from_client_with_key_vault import (
+    RepositoryUpdateFromClientWithKeyVault,
+)
 from .repository_update_validation_config import RepositoryUpdateValidationConfig
 from .repository_validate_delete import RepositoryValidateDelete
 from .repository_validate_delete_error import RepositoryValidateDeleteError
@@ -903,7 +1181,9 @@ from .restored_database import RestoredDatabase
 from .restored_item import RestoredItem
 from .retention_duration_type import RetentionDurationType
 from .retention_duration_type_nullable import RetentionDurationTypeNullable
-from .retention_job_deleted_restore_point_sort import RetentionJobDeletedRestorePointSort
+from .retention_job_deleted_restore_point_sort import (
+    RetentionJobDeletedRestorePointSort,
+)
 from .retention_job_info import RetentionJobInfo
 from .retention_setting import RetentionSetting
 from .retention_settings import RetentionSettings
@@ -987,7 +1267,9 @@ from .standard_account_kind import StandardAccountKind
 from .standard_account_name import StandardAccountName
 from .standard_account_name_item import StandardAccountNameItem
 from .standard_account_sort import StandardAccountSort
-from .standard_account_sql_options_from_client import StandardAccountSqlOptionsFromClient
+from .standard_account_sql_options_from_client import (
+    StandardAccountSqlOptionsFromClient,
+)
 from .standard_account_sql_server_from_client import StandardAccountSqlServerFromClient
 from .storage_access_tier import StorageAccessTier
 from .storage_account import StorageAccount
@@ -1005,7 +1287,9 @@ from .storage_folder_v2 import StorageFolderV2
 from .storage_template import StorageTemplate
 from .storage_template_assignment import StorageTemplateAssignment
 from .storage_template_configuration import StorageTemplateConfiguration
-from .storage_template_configuration_from_client import StorageTemplateConfigurationFromClient
+from .storage_template_configuration_from_client import (
+    StorageTemplateConfigurationFromClient,
+)
 from .storage_template_sort import StorageTemplateSort
 from .storage_tier import StorageTier
 from .storage_tier_nullable import StorageTierNullable
@@ -1054,7 +1338,9 @@ from .updated_sla_template_from_client import UpdatedSlaTemplateFromClient
 from .updated_sql_policy_from_client import UpdatedSqlPolicyFromClient
 from .updated_standard_account_from_client import UpdatedStandardAccountFromClient
 from .updated_storage_template_from_client import UpdatedStorageTemplateFromClient
-from .updated_vm_protection_policy_from_client import UpdatedVmProtectionPolicyFromClient
+from .updated_vm_protection_policy_from_client import (
+    UpdatedVmProtectionPolicyFromClient,
+)
 from .updated_vnet_policy_from_client import UpdatedVnetPolicyFromClient
 from .uploaded_web_server_certificate import UploadedWebServerCertificate
 from .user import User
@@ -1075,13 +1361,21 @@ from .user_type_nullable import UserTypeNullable
 from .user_update_from_client import UserUpdateFromClient
 from .uuid_name_pair import UuidNamePair
 from .validate_backup_removal_result import ValidateBackupRemovalResult
-from .validate_data_retrieval_cancellation_result import ValidateDataRetrievalCancellationResult
+from .validate_data_retrieval_cancellation_result import (
+    ValidateDataRetrievalCancellationResult,
+)
 from .validate_delete_backup_response import ValidateDeleteBackupResponse
-from .validate_delete_backup_response_resource import ValidateDeleteBackupResponseResource
-from .validate_delete_backup_response_restore_point import ValidateDeleteBackupResponseRestorePoint
+from .validate_delete_backup_response_resource import (
+    ValidateDeleteBackupResponseResource,
+)
+from .validate_delete_backup_response_restore_point import (
+    ValidateDeleteBackupResponseRestorePoint,
+)
 from .validate_delete_backups_response import ValidateDeleteBackupsResponse
 from .validate_sync_databases_result import ValidateSyncDatabasesResult
-from .validate_sync_databases_sql_policy_from_client import ValidateSyncDatabasesSqlPolicyFromClient
+from .validate_sync_databases_sql_policy_from_client import (
+    ValidateSyncDatabasesSqlPolicyFromClient,
+)
 from .validation_message import ValidationMessage
 from .validation_message_severity import ValidationMessageSeverity
 from .vbr_backup import VbrBackup
@@ -1102,26 +1396,38 @@ from .virtual_machine_ids import VirtualMachineIds
 from .virtual_machine_options import VirtualMachineOptions
 from .virtual_machine_policies_export_options import VirtualMachinePoliciesExportOptions
 from .virtual_machine_report import VirtualMachineReport
-from .virtual_machine_restore_config_parameters import VirtualMachineRestoreConfigParameters
+from .virtual_machine_restore_config_parameters import (
+    VirtualMachineRestoreConfigParameters,
+)
 from .virtual_machine_restore_options import VirtualMachineRestoreOptions
-from .virtual_machine_restore_options_validation_config import VirtualMachineRestoreOptionsValidationConfig
-from .virtual_machine_restore_options_with_restore_point import VirtualMachineRestoreOptionsWithRestorePoint
+from .virtual_machine_restore_options_validation_config import (
+    VirtualMachineRestoreOptionsValidationConfig,
+)
+from .virtual_machine_restore_options_with_restore_point import (
+    VirtualMachineRestoreOptionsWithRestorePoint,
+)
 from .virtual_machine_restore_point import VirtualMachineRestorePoint
 from .virtual_machine_snapshot_expansion import VirtualMachineSnapshotExpansion
 from .virtual_machine_sort import VirtualMachineSort
-from .virtual_machine_to_alternative_restore_options import VirtualMachineToAlternativeRestoreOptions
+from .virtual_machine_to_alternative_restore_options import (
+    VirtualMachineToAlternativeRestoreOptions,
+)
 from .virtual_machine_to_backup import VirtualMachineToBackup
 from .virtual_machine_validation_steps import VirtualMachineValidationSteps
 from .virtual_network import VirtualNetwork
 from .virtual_network_expansion import VirtualNetworkExpansion
 from .virtual_network_from_client import VirtualNetworkFromClient
-from .virtual_network_from_client_for_to_alternative import VirtualNetworkFromClientForToAlternative
+from .virtual_network_from_client_for_to_alternative import (
+    VirtualNetworkFromClientForToAlternative,
+)
 from .virtual_network_sort import VirtualNetworkSort
 from .virtual_network_subnet import VirtualNetworkSubnet
 from .virtual_network_subnet_base import VirtualNetworkSubnetBase
 from .vm_disk_snapshot import VmDiskSnapshot
 from .vm_protection_policy import VmProtectionPolicy
-from .vm_protection_policy_export_query_options import VmProtectionPolicyExportQueryOptions
+from .vm_protection_policy_export_query_options import (
+    VmProtectionPolicyExportQueryOptions,
+)
 from .vm_protection_policy_query_options import VmProtectionPolicyQueryOptions
 from .vm_protection_policy_with_sla import VmProtectionPolicyWithSla
 from .vm_size import VmSize
@@ -1132,11 +1438,19 @@ from .vnet_comparison_result import VnetComparisonResult
 from .vnet_deletion_type import VnetDeletionType
 from .vnet_expansion import VnetExpansion
 from .vnet_policy import VnetPolicy
-from .vnet_policy_additional_protected_resources import VnetPolicyAdditionalProtectedResources
-from .vnet_policy_additional_protected_resources_from_client import VnetPolicyAdditionalProtectedResourcesFromClient
-from .vnet_policy_auto_discovered_protected_resources import VnetPolicyAutoDiscoveredProtectedResources
+from .vnet_policy_additional_protected_resources import (
+    VnetPolicyAdditionalProtectedResources,
+)
+from .vnet_policy_additional_protected_resources_from_client import (
+    VnetPolicyAdditionalProtectedResourcesFromClient,
+)
+from .vnet_policy_auto_discovered_protected_resources import (
+    VnetPolicyAutoDiscoveredProtectedResources,
+)
 from .vnet_policy_azure_account import VnetPolicyAzureAccount
-from .vnet_policy_azure_subscription_with_policies import VnetPolicyAzureSubscriptionWithPolicies
+from .vnet_policy_azure_subscription_with_policies import (
+    VnetPolicyAzureSubscriptionWithPolicies,
+)
 from .vnet_policy_expansion import VnetPolicyExpansion
 from .vnet_policy_sessions_report import VnetPolicySessionsReport
 from .vnet_policy_sessions_report_sort import VnetPolicySessionsReportSort
@@ -1147,8 +1461,12 @@ from .vnet_restore_point import VnetRestorePoint
 from .vnet_restore_point_expansion import VnetRestorePointExpansion
 from .vnet_restore_point_link import VnetRestorePointLink
 from .vnet_restore_point_resource import VnetRestorePointResource
-from .vnet_restore_point_resource_type_with_count import VnetRestorePointResourceTypeWithCount
-from .vnet_restore_point_resources_report_sort import VnetRestorePointResourcesReportSort
+from .vnet_restore_point_resource_type_with_count import (
+    VnetRestorePointResourceTypeWithCount,
+)
+from .vnet_restore_point_resources_report_sort import (
+    VnetRestorePointResourcesReportSort,
+)
 from .vnet_restore_point_restore_type import VnetRestorePointRestoreType
 from .vnet_restored_item import VnetRestoredItem
 from .vnet_to_alternative_restore_options import VnetToAlternativeRestoreOptions
@@ -1161,7 +1479,9 @@ from .weekly_snapshot_schedule import WeeklySnapshotSchedule
 from .weekly_sql_schedule import WeeklySqlSchedule
 from .worker import Worker
 from .worker_configuration_check_result import WorkerConfigurationCheckResult
-from .worker_configuration_check_result_status import WorkerConfigurationCheckResultStatus
+from .worker_configuration_check_result_status import (
+    WorkerConfigurationCheckResultStatus,
+)
 from .worker_configuration_deletion_result import WorkerConfigurationDeletionResult
 from .worker_configuration_expansion import WorkerConfigurationExpansion
 from .worker_configuration_from_client import WorkerConfigurationFromClient
@@ -1170,12 +1490,22 @@ from .worker_configuration_status_result import WorkerConfigurationStatusResult
 from .worker_deployment_location import WorkerDeploymentLocation
 from .worker_export_options import WorkerExportOptions
 from .worker_management_suitable_account import WorkerManagementSuitableAccount
-from .worker_management_suitable_account_subscription import WorkerManagementSuitableAccountSubscription
+from .worker_management_suitable_account_subscription import (
+    WorkerManagementSuitableAccountSubscription,
+)
 from .worker_network_configuration import WorkerNetworkConfiguration
-from .worker_network_configuration_deletion_result import WorkerNetworkConfigurationDeletionResult
-from .worker_network_configuration_export_options import WorkerNetworkConfigurationExportOptions
-from .worker_network_configuration_from_client import WorkerNetworkConfigurationFromClient
-from .worker_network_configuration_links_type_0 import WorkerNetworkConfigurationLinksType0
+from .worker_network_configuration_deletion_result import (
+    WorkerNetworkConfigurationDeletionResult,
+)
+from .worker_network_configuration_export_options import (
+    WorkerNetworkConfigurationExportOptions,
+)
+from .worker_network_configuration_from_client import (
+    WorkerNetworkConfigurationFromClient,
+)
+from .worker_network_configuration_links_type_0 import (
+    WorkerNetworkConfigurationLinksType0,
+)
 from .worker_network_configuration_sort import WorkerNetworkConfigurationSort
 from .worker_network_configuration_status import WorkerNetworkConfigurationStatus
 from .worker_network_configuration_type import WorkerNetworkConfigurationType
@@ -1380,8 +1710,8 @@ __all__ = (
     "BackupWindowSettings",
     "BackupWindowSettingsWindow",
     "BottleneckSeverity",
-    "BottlenecksOverviewReport",
     "BottleneckType",
+    "BottlenecksOverviewReport",
     "BulkVmRestoreOptionsValidationConfig",
     "CertificateInfo",
     "CertificateModel",
@@ -1391,7 +1721,6 @@ __all__ = (
     "ChangePasswordOfCurrentUserMfaResult",
     "ChangePasswordOfCurrentUserMfaValidationData",
     "ChangeUsersPasswordData",
-    "CheckedItem",
     "CheckLog",
     "CheckResponse",
     "CheckResponseAzureAccounts",
@@ -1401,6 +1730,7 @@ __all__ = (
     "CheckResponseRepositoryOwnership",
     "CheckResponseWorkerConfigurations",
     "CheckResultSeverity",
+    "CheckedItem",
     "ClientLoginParameters",
     "Configuration",
     "ConfigurationBackupExportRequest",
@@ -1456,8 +1786,8 @@ __all__ = (
     "CosmosDbPoliciesExportOptions",
     "CosmosDbPolicy",
     "CosmosDbPolicyBackupItem",
-    "CosmosDbPolicyBackupItemsFromClient",
     "CosmosDbPolicyBackupItemType",
+    "CosmosDbPolicyBackupItemsFromClient",
     "CosmosDbPolicyExcludedItem",
     "CosmosDbPolicyExcludedItemsFromClient",
     "CosmosDbPolicyExpansion",
@@ -1498,8 +1828,8 @@ __all__ = (
     "CostEstimationSqlPolicyFromClient",
     "CostEstimationSqlSort",
     "CostEstimationSqlTotals",
-    "CostEstimationTotals",
     "CostEstimationTotalValue",
+    "CostEstimationTotals",
     "CostEstimationVmProtectionPolicyFromClient",
     "CostEstimationWarning",
     "CostEstimationWarningGroup",
@@ -1520,6 +1850,11 @@ __all__ = (
     "DailySqlSchedule",
     "DailyType",
     "DailyTypeNullable",
+    "DataRetrievalExtendOptions",
+    "DataRetrievalJobParameters",
+    "DataRetrievalOptions",
+    "DataRetrievalPriority",
+    "DataRetrievalStatus",
     "Database",
     "DatabaseExpansion",
     "DatabaseExportOptions",
@@ -1531,18 +1866,13 @@ __all__ = (
     "DatabaseSort",
     "DatabaseStatus",
     "DatabaseType",
-    "DataRetrievalExtendOptions",
-    "DataRetrievalJobParameters",
-    "DataRetrievalOptions",
-    "DataRetrievalPriority",
-    "DataRetrievalStatus",
     "DateTimeInfo",
     "DayNumberInMonthHealthCheck",
     "DayOfWeek",
     "DayOfWeekNullable",
+    "DeployServerResult",
     "DeploymentConsumptionResponse",
     "DeploymentConsumptionTenantResponse",
-    "DeployServerResult",
     "DeviceCodeResult",
     "DeviceLoginParameters",
     "DisabledSections",
@@ -1565,11 +1895,11 @@ __all__ = (
     "EventEmailNotificationSettings",
     "ExpandToCosmosDbAccountOptions",
     "ExportLogsType",
-    "FileLevelRestoredFileShare",
-    "FileLevelRestoredItem",
     "FileLevelRestoreJobInfo",
     "FileLevelRestoreJobRestoredFileSharesSort",
     "FileLevelRestoreJobRestoredItemsSort",
+    "FileLevelRestoredFileShare",
+    "FileLevelRestoredItem",
     "FileShare",
     "FileShareBackupDestination",
     "FileShareBackupDestinationFilterOptions",
@@ -1582,8 +1912,8 @@ __all__ = (
     "FileSharePoliciesExportOptions",
     "FileSharePolicy",
     "FileSharePolicyBackupItem",
-    "FileSharePolicyBackupItemsFromClient",
     "FileSharePolicyBackupItemType",
+    "FileSharePolicyBackupItemsFromClient",
     "FileSharePolicyExcludedItem",
     "FileSharePolicyExcludedItemsFromClient",
     "FileSharePolicyExpansion",
@@ -1654,13 +1984,13 @@ __all__ = (
     "KeyVaultSort",
     "LicenseAgreement",
     "LicenseAgreementResult",
+    "LicenseExportOptions",
+    "LicenseInfo",
+    "LicenseType",
     "LicensedResource",
     "LicensedResourceSort",
     "LicensedResourceState",
     "LicensedResourceType",
-    "LicenseExportOptions",
-    "LicenseInfo",
-    "LicenseType",
     "LicensingServer",
     "LicensingServerInfo",
     "LicensingServerStatus",
@@ -1668,10 +1998,10 @@ __all__ = (
     "LinksDictionaryType0",
     "ListAdGroupRequest",
     "LoadCalculatorRequest",
-    "Login",
-    "LoginFromClient",
     "LogItem",
     "LogLineStatus",
+    "Login",
+    "LoginFromClient",
     "ManagementGroup",
     "ManagementGroupSettings",
     "ManagementGroupsListingResult",
@@ -1688,6 +2018,8 @@ __all__ = (
     "MongoDbThroughputScalingType",
     "MongoDbThroughputSettings",
     "Month",
+    "MonthMagnetType",
+    "MonthNullable",
     "MonthlyBackupSchedule",
     "MonthlyCosmosDbSchedule",
     "MonthlyFileShareSchedule",
@@ -1697,8 +2029,6 @@ __all__ = (
     "MonthlySqlSchedule",
     "MonthlyType",
     "MonthlyTypeNullable",
-    "MonthMagnetType",
-    "MonthNullable",
     "NetworkSecurityGroup",
     "NetworkSecurityGroupExpansion",
     "NewCosmosDbPolicyFromClient",
@@ -1897,12 +2227,12 @@ __all__ = (
     "PageOfVmSnapshotLinks",
     "PageOfVnetPolicySessionsReport",
     "PageOfVnetPolicySessionsReportLinks",
-    "PageOfVnetRestoredItem",
-    "PageOfVnetRestoredItemLinks",
     "PageOfVnetRestorePoint",
     "PageOfVnetRestorePointLinks",
     "PageOfVnetRestorePointResource",
     "PageOfVnetRestorePointResourceLinks",
+    "PageOfVnetRestoredItem",
+    "PageOfVnetRestoredItemLinks",
     "PageOfWorker",
     "PageOfWorkerLinks",
     "PageOfWorkerManagementSuitableAccount",
@@ -1914,8 +2244,8 @@ __all__ = (
     "PeriodicallyType",
     "Policy",
     "PolicyBackupItem",
-    "PolicyBackupItemsFromClient",
     "PolicyBackupItemType",
+    "PolicyBackupItemsFromClient",
     "PolicyCosmosDbBackupTier",
     "PolicyCosmosDbBackupWorkload",
     "PolicyExcludedItem",
@@ -1970,13 +2300,13 @@ __all__ = (
     "ProtectedCosmosDbAccountSort",
     "ProtectedDataBackupTier",
     "ProtectedDataBackupTierNullable",
+    "ProtectedDataBatchDeleteBackupConfig",
+    "ProtectedDataBatchDeleteSnapshotsConfig",
+    "ProtectedDataFileShareBatchDeleteSnapshotsConfig",
     "ProtectedDatabase",
     "ProtectedDatabaseExtended",
     "ProtectedDatabaseExtendedSort",
     "ProtectedDatabaseSort",
-    "ProtectedDataBatchDeleteBackupConfig",
-    "ProtectedDataBatchDeleteSnapshotsConfig",
-    "ProtectedDataFileShareBatchDeleteSnapshotsConfig",
     "ProtectedFileShare",
     "ProtectedFileShareExportOptions",
     "ProtectedFileShareExtended",
@@ -2007,6 +2337,7 @@ __all__ = (
     "ProtectionState",
     "ProtectionStatus",
     "ProtectionVMState",
+    "RESTSqlPolicyServerFromClient",
     "Rates",
     "RbacRole",
     "RbacRoleNullable",
@@ -2055,9 +2386,6 @@ __all__ = (
     "ResourceProviderType",
     "ResourceType",
     "RestoreConfigParameters",
-    "RestoredCosmosDbAccount",
-    "RestoredDatabase",
-    "RestoredItem",
     "RestoreJobInfo",
     "RestoreJobRestoredItemsSort",
     "RestoreJobVnetRestoredItemsSort",
@@ -2066,7 +2394,9 @@ __all__ = (
     "RestorePointLink",
     "RestorePointType",
     "RestoreSessionParameters",
-    "RESTSqlPolicyServerFromClient",
+    "RestoredCosmosDbAccount",
+    "RestoredDatabase",
+    "RestoredItem",
     "RetentionDurationType",
     "RetentionDurationTypeNullable",
     "RetentionJobDeletedRestorePointSort",
@@ -2081,8 +2411,8 @@ __all__ = (
     "ServerInfo",
     "ServiceProviderCertificate",
     "ServiceProviderConfiguration",
-    "SessionsSummaryReport",
     "SessionType",
+    "SessionsSummaryReport",
     "SetDeploymentModeRequest",
     "SlaBackupSchedule",
     "SlaComplianceStatus",
@@ -2124,8 +2454,8 @@ __all__ = (
     "SqlPoliciesExportOptions",
     "SqlPolicy",
     "SqlPolicyBackupItem",
-    "SqlPolicyBackupItemsFromClient",
     "SqlPolicyBackupItemType",
+    "SqlPolicyBackupItemsFromClient",
     "SqlPolicyConfigurationTestResult",
     "SqlPolicyDatabaseFromClient",
     "SqlPolicyExcludedItem",
@@ -2181,8 +2511,8 @@ __all__ = (
     "SubscriptionForServiceAccount",
     "SubscriptionPermissionsState",
     "SubscriptionResourceProvidersState",
-    "SubscriptionsListingResult",
     "SubscriptionStatus",
+    "SubscriptionsListingResult",
     "SummaryCountDifference",
     "SupportInfo",
     "SystemInfo",
@@ -2197,10 +2527,10 @@ __all__ = (
     "TenantForServiceAccount",
     "TenantLoadCalculatorResponse",
     "TenantResponse",
-    "TenantsListingResult",
     "TenantSort",
     "TenantWithAccount",
     "TenantWithAccountSort",
+    "TenantsListingResult",
     "TestEmailMessage",
     "TimeWindowSlaSchedule",
     "Timezone",
@@ -2211,6 +2541,7 @@ __all__ = (
     "TopPolicySource",
     "UIOptions",
     "UIOptionsStorageDurationRanges",
+    "UpdateServiceAccountInfo",
     "UpdatedCosmosDbPolicyFromClient",
     "UpdatedFileSharePolicyFromClient",
     "UpdatedOauth2AccountFromClient",
@@ -2221,7 +2552,6 @@ __all__ = (
     "UpdatedStorageTemplateFromClient",
     "UpdatedVmProtectionPolicyFromClient",
     "UpdatedVnetPolicyFromClient",
-    "UpdateServiceAccountInfo",
     "UploadedWebServerCertificate",
     "User",
     "UserAdPermissions",
@@ -2308,15 +2638,15 @@ __all__ = (
     "VnetPolicySessionsReportSort",
     "VnetResourceState",
     "VnetResourceType",
-    "VnetRestoredItem",
     "VnetRestoreOptions",
     "VnetRestorePoint",
     "VnetRestorePointExpansion",
     "VnetRestorePointLink",
     "VnetRestorePointResource",
-    "VnetRestorePointResourcesReportSort",
     "VnetRestorePointResourceTypeWithCount",
+    "VnetRestorePointResourcesReportSort",
     "VnetRestorePointRestoreType",
+    "VnetRestoredItem",
     "VnetToAlternativeRestoreOptions",
     "WeeklyBackupSchedule",
     "WeeklyCosmosDbSchedule",

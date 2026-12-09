@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -70,7 +70,9 @@ class RepositoryConfigurationItem:
         if repository_region_name is not UNSET:
             field_dict["repositoryRegionName"] = repository_region_name
         if repository_immutability_enabled is not UNSET:
-            field_dict["repositoryImmutabilityEnabled"] = repository_immutability_enabled
+            field_dict["repositoryImmutabilityEnabled"] = (
+                repository_immutability_enabled
+            )
         if repository_encryption_enabled is not UNSET:
             field_dict["repositoryEncryptionEnabled"] = repository_encryption_enabled
         if region_resource_id is not UNSET:
@@ -81,7 +83,7 @@ class RepositoryConfigurationItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _repository_id = d.pop("repositoryId", UNSET)
         repository_id: UUID | Unset

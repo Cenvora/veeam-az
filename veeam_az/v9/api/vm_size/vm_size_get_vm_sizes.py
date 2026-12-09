@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -48,8 +48,15 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | list[VmSize] | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | list[VmSize]
+    | None
+):
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -87,8 +94,14 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | list[VmSize]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | list[VmSize]
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -103,7 +116,13 @@ def sync_detailed(
     subscription_id: None | Unset | UUID = UNSET,
     region: str,
     service_account_id: str | Unset = UNSET,
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | list[VmSize]]:
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | list[VmSize]
+]:
     """Get Collection of VM Sizes
 
      The HTTP GET request to the `/cloudInfrastructure/virtualMachineSizes` endpoint retrieves a list of
@@ -116,7 +135,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | list[VmSize]]
@@ -141,7 +160,14 @@ def sync(
     subscription_id: None | Unset | UUID = UNSET,
     region: str,
     service_account_id: str | Unset = UNSET,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | list[VmSize] | None:
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | list[VmSize]
+    | None
+):
     """Get Collection of VM Sizes
 
      The HTTP GET request to the `/cloudInfrastructure/virtualMachineSizes` endpoint retrieves a list of
@@ -154,7 +180,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | list[VmSize]
@@ -174,7 +200,13 @@ async def asyncio_detailed(
     subscription_id: None | Unset | UUID = UNSET,
     region: str,
     service_account_id: str | Unset = UNSET,
-) -> Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | list[VmSize]]:
+) -> Response[
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | list[VmSize]
+]:
     """Get Collection of VM Sizes
 
      The HTTP GET request to the `/cloudInfrastructure/virtualMachineSizes` endpoint retrieves a list of
@@ -187,7 +219,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | list[VmSize]]
@@ -210,7 +242,14 @@ async def asyncio(
     subscription_id: None | Unset | UUID = UNSET,
     region: str,
     service_account_id: str | Unset = UNSET,
-) -> ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | list[VmSize] | None:
+) -> (
+    ProblemDetails400
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetails409
+    | list[VmSize]
+    | None
+):
     """Get Collection of VM Sizes
 
      The HTTP GET request to the `/cloudInfrastructure/virtualMachineSizes` endpoint retrieves a list of
@@ -223,7 +262,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | ProblemDetails409 | list[VmSize]

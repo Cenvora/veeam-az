@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class KeyVaultKeySort(str, Enum):
+class KeyVaultKeySort(StrEnum):
     NAMEASC = "NameAsc"
     NAMEDESC = "NameDesc"
 

@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -39,7 +39,9 @@ def _get_kwargs(
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/api/v8/jobSessions/{health_check_job_session_id}/checkedItems".format(
-            health_check_job_session_id=quote(str(health_check_job_session_id), safe=""),
+            health_check_job_session_id=quote(
+                str(health_check_job_session_id), safe=""
+            ),
         ),
         "params": params,
     }
@@ -48,8 +50,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    PageOfCheckedItem
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+    | None
+):
     if response.status_code == 200:
         response_200 = PageOfCheckedItem.from_dict(response.json())
 
@@ -77,8 +85,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -94,7 +104,9 @@ def sync_detailed(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]:
+) -> Response[
+    PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId
+]:
     """Get Health Check Session Data
 
      The HTTP GET request to the `/jobSessions/{healthCheckJobSessionId}/checkedItems` endpoint retrieves
@@ -109,7 +121,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]
@@ -136,7 +148,13 @@ def sync(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId | None:
+) -> (
+    PageOfCheckedItem
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+    | None
+):
     """Get Health Check Session Data
 
      The HTTP GET request to the `/jobSessions/{healthCheckJobSessionId}/checkedItems` endpoint retrieves
@@ -151,7 +169,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId
@@ -173,7 +191,9 @@ async def asyncio_detailed(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> Response[PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]:
+) -> Response[
+    PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId
+]:
     """Get Health Check Session Data
 
      The HTTP GET request to the `/jobSessions/{healthCheckJobSessionId}/checkedItems` endpoint retrieves
@@ -188,7 +208,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId]
@@ -213,7 +233,13 @@ async def asyncio(
     name_search_pattern: None | str | Unset = UNSET,
     offset: int | Unset = UNSET,
     limit: int | Unset = UNSET,
-) -> PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId | None:
+) -> (
+    PageOfCheckedItem
+    | ProblemDetails401
+    | ProblemDetails403
+    | ProblemDetailsTraceId
+    | None
+):
     """Get Health Check Session Data
 
      The HTTP GET request to the `/jobSessions/{healthCheckJobSessionId}/checkedItems` endpoint retrieves
@@ -228,7 +254,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PageOfCheckedItem | ProblemDetails401 | ProblemDetails403 | ProblemDetailsTraceId

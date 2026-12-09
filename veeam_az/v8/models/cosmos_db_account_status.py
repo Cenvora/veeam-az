@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CosmosDbAccountStatus(str, Enum):
+class CosmosDbAccountStatus(StrEnum):
     CREATING = "Creating"
     DELETED = "Deleted"
     DELETING = "Deleting"

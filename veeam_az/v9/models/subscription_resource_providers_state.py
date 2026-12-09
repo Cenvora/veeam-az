@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionResourceProvidersState(str, Enum):
+class SubscriptionResourceProvidersState(StrEnum):
     AVAILABLEALL = "AvailableAll"
     INSUFFICIENT = "Insufficient"
     UNKNOWN = "Unknown"

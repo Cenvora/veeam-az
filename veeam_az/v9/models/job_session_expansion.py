@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class JobSessionExpansion(str, Enum):
+class JobSessionExpansion(StrEnum):
     ALL = "All"
     CHECKEDITEMS = "CheckedItems"
     DATARETRIEVALPARAMETERS = "DataRetrievalParameters"

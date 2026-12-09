@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -29,8 +29,10 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> (
+    AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None
+):
     if response.status_code == 200:
         response_200 = AzureSubscription.from_dict(response.json())
 
@@ -58,8 +60,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,7 +76,9 @@ def sync_detailed(
     subscription_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Microsoft Azure Subscription Data
 
      The  HTTP GET request to the `/cloudInfrastructure/subscriptions/{subscriptionId}` endpoint
@@ -83,7 +89,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -104,7 +110,9 @@ def sync(
     subscription_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None
+):
     """Get Microsoft Azure Subscription Data
 
      The  HTTP GET request to the `/cloudInfrastructure/subscriptions/{subscriptionId}` endpoint
@@ -115,7 +123,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
@@ -131,7 +139,9 @@ async def asyncio_detailed(
     subscription_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]:
+) -> Response[
+    AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
+]:
     """Get Microsoft Azure Subscription Data
 
      The  HTTP GET request to the `/cloudInfrastructure/subscriptions/{subscriptionId}` endpoint
@@ -142,7 +152,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403]
@@ -161,7 +171,9 @@ async def asyncio(
     subscription_id: UUID,
     *,
     client: AuthenticatedClient | Client,
-) -> AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None:
+) -> (
+    AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403 | None
+):
     """Get Microsoft Azure Subscription Data
 
      The  HTTP GET request to the `/cloudInfrastructure/subscriptions/{subscriptionId}` endpoint
@@ -172,7 +184,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AzureSubscription | ProblemDetails400 | ProblemDetails401 | ProblemDetails403
