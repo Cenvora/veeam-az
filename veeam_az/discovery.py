@@ -106,7 +106,7 @@ async def _serves(client, base_url: str, version: str, timeout: float):
     url = probe_url(base_url, version)
     try:
         response = await client.get(url, timeout=timeout)
-    except Exception as err:
+    except httpx2.HTTPError as err:
         _LOGGER.debug("%s did not answer: %s", url, err)
         return None
 
@@ -220,7 +220,7 @@ async def detect_rest_api(
 
     answered = {
         (port, version)
-        for (port, version), result in zip(attempts, results)
+        for (port, version), result in zip(attempts, results, strict=True)
         if isinstance(result, str)
     }
     if not answered:
