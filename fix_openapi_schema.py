@@ -120,7 +120,7 @@ def main() -> None:
 
     input_path, output_path = sys.argv[1], sys.argv[2]
 
-    with open(input_path, "r", encoding="utf-8") as f:
+    with open(input_path, encoding="utf-8") as f:
         data = json.load(f)
 
     counts = fix(data)

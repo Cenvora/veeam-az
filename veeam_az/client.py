@@ -1,6 +1,6 @@
 import importlib
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 # ----------------------------
@@ -103,9 +103,9 @@ class VeeamClient:
     # ----------------------------
 
     async def connect(self):
-        AuthenticatedClient = getattr(
-            importlib.import_module(f"{self.package}.client"), "AuthenticatedClient"
-        )
+        AuthenticatedClient = importlib.import_module(
+            f"{self.package}.client"
+        ).AuthenticatedClient
 
         # If using a pre-existing token, skip authentication
         if self.token:
@@ -131,18 +131,16 @@ class VeeamClient:
 
     async def _issue_token(self, grant: str, client=None):
         """Call the ``/api/oauth2/token`` endpoint with a password or refresh grant."""
-        Client = getattr(importlib.import_module(f"{self.package}.client"), "Client")
+        Client = importlib.import_module(f"{self.package}.client").Client
         login_authenticate = importlib.import_module(
             f"{self.package}.api.login.login_authenticate"
         )
-        LoginFromClient = getattr(
-            importlib.import_module(f"{self.package}.models.login_from_client"),
-            "LoginFromClient",
-        )
-        GrantType = getattr(
-            importlib.import_module(f"{self.package}.models.grant_type"),
-            "GrantType",
-        )
+        LoginFromClient = importlib.import_module(
+            f"{self.package}.models.login_from_client"
+        ).LoginFromClient
+        GrantType = importlib.import_module(
+            f"{self.package}.models.grant_type"
+        ).GrantType
 
         if grant == "password":
             body = LoginFromClient(
@@ -169,9 +167,7 @@ class VeeamClient:
     def _store_token(self, token, AuthenticatedClient):
         self._access_token = token.access_token
         self._refresh_token = token.refresh_token
-        self._expires_at = datetime.now(timezone.utc) + timedelta(
-            seconds=token.expires_in - 30
-        )
+        self._expires_at = datetime.now(UTC) + timedelta(seconds=token.expires_in - 30)
 
         self._client = AuthenticatedClient(
             base_url=self.host,
@@ -184,13 +180,13 @@ class VeeamClient:
         if self.token:
             return
 
-        if self._expires_at and datetime.now(timezone.utc) < self._expires_at:
+        if self._expires_at and datetime.now(UTC) < self._expires_at:
             return
 
-        Client = getattr(importlib.import_module(f"{self.package}.client"), "Client")
-        AuthenticatedClient = getattr(
-            importlib.import_module(f"{self.package}.client"), "AuthenticatedClient"
-        )
+        Client = importlib.import_module(f"{self.package}.client").Client
+        AuthenticatedClient = importlib.import_module(
+            f"{self.package}.client"
+        ).AuthenticatedClient
 
         # Try the refresh grant first, fall back to password re-authentication.
         try:
@@ -233,4 +229,4 @@ class VeeamClient:
         """
         await self._refresh_token_if_needed()
 
-        return await fn(client=self._client, *args, **kwargs)
+        return await fn(*args, client=self._client, **kwargs)
