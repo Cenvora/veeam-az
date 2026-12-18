@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+
+# Written by codegen/gen.py: hidden from GitHub's language stats and collapsed in diffs.
+crates/veeam-az-core/src/generated.rs linguist-generated
+python/veeam_az/_api.pyi linguist-generated
+python/veeam_az/models.py linguist-generated
+python/veeam_az/models.pyi linguist-generated
+go/vaz/operations.go linguist-generated

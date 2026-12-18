@@ -1,0 +1,311 @@
+//! Find which REST API version, and which port, a VBAZ server answers on, without logging in.
+//!
+//! Every request path carries the API version (`/api/v9/policies/virtualMachines`), and an
+//! appliance answers a version it does not serve with 404. `GET /api/vN/system/about` needs
+//! no body and answers 401 without a token (or 200/403) on every version it does serve, so
+//! probing it for each known version reveals the set. Detection is best-effort: a server that answers nothing gives `Ok(None)`, so
+//! the caller can fall back to a version of its own choosing.
+
+use std::net::Ipv6Addr;
+use std::time::Duration;
+
+use futures::future::join_all;
+use serde::Deserialize;
+use url::Url;
+
+use crate::generated::KNOWN_VERSIONS;
+use crate::{ApiVersion, Error, Result};
+
+/// Ports the REST API answers on, most current first: the appliance publishes its web UI
+/// and REST API on HTTPS.
+pub const DEFAULT_PORTS: [u16; 1] = [443];
+
+/// TLS and timeout settings for the probes.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ProbeOptions {
+    /// Verify the appliance's TLS certificate (VBAZ ships a self-signed one).
+    #[serde(default = "yes")]
+    pub verify_tls: bool,
+    /// Extra PEM CA certificate(s) to trust, e.g. the VBAZ server's own.
+    #[serde(default)]
+    pub ca_pem: Option<String>,
+    /// Per-probe timeout. Probes run concurrently, so this bounds the whole detection.
+    #[serde(default = "probe_timeout")]
+    pub timeout_secs: f64,
+}
+
+impl Default for ProbeOptions {
+    fn default() -> Self {
+        Self {
+            verify_tls: true,
+            ca_pem: None,
+            timeout_secs: probe_timeout(),
+        }
+    }
+}
+
+fn yes() -> bool {
+    true
+}
+fn probe_timeout() -> f64 {
+    8.0
+}
+
+/// Where a server's REST API answers.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RestApiEndpoint {
+    pub port: u16,
+    pub api_version: ApiVersion,
+}
+
+/// The newest API version that both this library and the server at `base_url` speak,
+/// or `None` if no version answered.
+pub async fn detect_api_version(base_url: &str, opts: &ProbeOptions) -> Result<Option<ApiVersion>> {
+    let base = parse_base(base_url)?;
+    let http = build_http(opts.verify_tls, opts.ca_pem.as_deref(), opts.timeout_secs)?;
+    let (served, _) = served_versions(&http, &base).await;
+    Ok(served.into_iter().max())
+}
+
+/// Find the port and API version at once. `ports` are tried in order of preference (the
+/// first port that serves any known version wins, with the newest version served on it);
+/// an empty slice means [`DEFAULT_PORTS`]. `host` is a name or address without scheme or port.
+pub async fn detect_rest_api(
+    host: &str,
+    ports: &[u16],
+    opts: &ProbeOptions,
+) -> Result<Option<RestApiEndpoint>> {
+    let host = host_for_url(host)?;
+    let ports = if ports.is_empty() {
+        &DEFAULT_PORTS[..]
+    } else {
+        ports
+    };
+    let http = build_http(opts.verify_tls, opts.ca_pem.as_deref(), opts.timeout_secs)?;
+    let bases = ports
+        .iter()
+        .map(|port| parse_base(&format!("https://{host}:{port}")).map(|base| (*port, base)))
+        .collect::<Result<Vec<_>>>()?;
+    Ok(pick_endpoint(&http, &bases).await)
+}
+
+/// The first of `bases` (in order) that serves any known version, with its newest one.
+async fn pick_endpoint(http: &reqwest::Client, bases: &[(u16, Url)]) -> Option<RestApiEndpoint> {
+    let sweeps = join_all(bases.iter().map(|(_, base)| served_versions(http, base))).await;
+    bases
+        .iter()
+        .zip(sweeps)
+        .find_map(|((port, _), (served, _))| {
+            served.into_iter().max().map(|api_version| RestApiEndpoint {
+                port: *port,
+                api_version,
+            })
+        })
+}
+
+/// Every known version whose `system/about` endpoint exists on `base` (2xx, 401 or 403),
+/// plus the first transport error seen (for callers that must explain an empty result).
+pub(crate) async fn served_versions(
+    http: &reqwest::Client,
+    base: &Url,
+) -> (Vec<ApiVersion>, Option<reqwest::Error>) {
+    let probes = KNOWN_VERSIONS.iter().map(|v| async move {
+        let mut url = base.clone();
+        url.set_path(&format!(
+            "{}{}/system/about",
+            base.path().trim_end_matches('/'),
+            v.prefix()
+        ));
+        match http.get(url).send().await {
+            Ok(r) if r.status().is_success() || matches!(r.status().as_u16(), 401 | 403) => {
+                Ok(Some(*v))
+            }
+            Ok(_) => Ok(None),
+            Err(e) => Err(e),
+        }
+    });
+    let mut served = Vec::new();
+    let mut first_error = None;
+    for result in join_all(probes).await {
+        match result {
+            Ok(Some(v)) => served.push(v),
+            Ok(None) => {}
+            Err(e) => {
+                first_error.get_or_insert(e);
+            }
+        }
+    }
+    (served, first_error)
+}
+
+/// The appliance root: a trailing `/api` or `/api/vN` (as copied from the API docs) is
+/// dropped, since every request adds its own.
+pub(crate) fn parse_base(base_url: &str) -> Result<Url> {
+    let mut base = Url::parse(base_url.trim_end_matches('/'))
+        .map_err(|e| Error::Config(format!("base_url: {e}")))?;
+    if !matches!(base.scheme(), "https" | "http") {
+        return Err(Error::Config("base_url must be http(s)".into()));
+    }
+    let path = base.path().trim_end_matches('/').to_string();
+    let root = match path.rsplit_once('/') {
+        Some((head, last)) if last.eq_ignore_ascii_case("api") => head,
+        Some((head, last))
+            if last.len() > 1
+                && last.starts_with(['v', 'V'])
+                && last[1..].bytes().all(|b| b.is_ascii_digit())
+                && head.to_ascii_lowercase().ends_with("/api") =>
+        {
+            &head[..head.len() - 4]
+        }
+        _ => &path,
+    };
+    let root = root.to_string();
+    base.set_path(&root);
+    Ok(base)
+}
+
+pub(crate) fn build_http(
+    verify_tls: bool,
+    ca_pem: Option<&str>,
+    timeout_secs: f64,
+) -> Result<reqwest::Client> {
+    // ring keeps the build free of cmake/nasm (aws-lc) on every platform we ship.
+    // Its provider lacks post-quantum key exchange, which VBAZ servers do not offer.
+    #[allow(deprecated)]
+    let _ = rustls::crypto::ring::default_provider().install_default();
+    let timeout = Duration::try_from_secs_f64(timeout_secs)
+        .ok()
+        .filter(|t| !t.is_zero())
+        .ok_or_else(|| Error::Config(format!("timeout must be positive, got {timeout_secs}")))?;
+    let mut builder = reqwest::Client::builder()
+        .timeout(timeout)
+        .user_agent(concat!("veeam-az-core/", env!("CARGO_PKG_VERSION")))
+        .tls_danger_accept_invalid_certs(!verify_tls);
+    if let Some(pem) = ca_pem {
+        for cert in reqwest::Certificate::from_pem_bundle(pem.as_bytes())
+            .map_err(|e| Error::Config(format!("ca_pem: {e}")))?
+        {
+            builder = builder.add_root_certificate(cert);
+        }
+    }
+    builder
+        .build()
+        .map_err(|e| Error::Config(format!("http client: {e}")))
+}
+
+/// `host` as it goes between `https://` and `:port`: IPv6 addresses get brackets.
+fn host_for_url(host: &str) -> Result<String> {
+    let host = host.trim();
+    let bare = host.trim_start_matches('[').trim_end_matches(']');
+    if bare.parse::<Ipv6Addr>().is_ok() {
+        return Ok(format!("[{bare}]"));
+    }
+    if host.is_empty()
+        || host.contains(['/', ':', '@', '?', '#', '[', ']'])
+        || host.contains(char::is_whitespace)
+    {
+        return Err(Error::Config(format!(
+            "host must be a name or address without scheme or port, got {host:?}"
+        )));
+    }
+    Ok(host.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use wiremock::matchers::{method, path};
+    use wiremock::{Mock, MockServer, ResponseTemplate};
+
+    async fn serving(versions: &[&str]) -> MockServer {
+        let server = MockServer::start().await;
+        for v in versions {
+            Mock::given(method("GET"))
+                .and(path(format!("/api/{v}/system/about")))
+                // Anonymous probes get 401 from a real server.
+                .respond_with(ResponseTemplate::new(401))
+                .mount(&server)
+                .await;
+        }
+        server
+    }
+
+    #[tokio::test]
+    async fn preferred_port_wins_over_newer_version() {
+        let preferred = serving(&["v8"]).await;
+        let legacy = serving(&["v8", "v9"]).await;
+        let silent = serving(&[]).await;
+        let http = build_http(false, None, 5.0).unwrap();
+        let base = |s: &MockServer| Url::parse(&s.uri()).unwrap();
+        let bases = [
+            (1, base(&silent)),
+            (443, base(&preferred)),
+            (8443, base(&legacy)),
+        ];
+        let found = pick_endpoint(&http, &bases).await.unwrap();
+        assert_eq!(found.port, 443);
+        assert_eq!(found.api_version.to_string(), "v8");
+        assert_eq!(pick_endpoint(&http, &bases[..1]).await, None);
+    }
+
+    #[tokio::test]
+    async fn detect_api_version_newest_or_none() {
+        let server = serving(&["v8", "v10"]).await;
+        let opts = ProbeOptions {
+            verify_tls: false,
+            ..Default::default()
+        };
+        let v = detect_api_version(&server.uri(), &opts).await.unwrap();
+        // v10 is unknown to this build, so it is never probed.
+        assert_eq!(v.unwrap().to_string(), "v8");
+        let none = serving(&[]).await;
+        assert_eq!(detect_api_version(&none.uri(), &opts).await.unwrap(), None);
+        // Nothing listening: still None, not an error.
+        let closed = ProbeOptions {
+            timeout_secs: 2.0,
+            ..opts.clone()
+        };
+        assert_eq!(
+            detect_api_version("http://127.0.0.1:9", &closed)
+                .await
+                .unwrap(),
+            None
+        );
+        assert!(detect_api_version("ftp://x", &opts).await.is_err());
+        assert!(build_http(true, None, 0.0).is_err());
+    }
+
+    #[test]
+    fn base_drops_api_suffix() {
+        for (given, want) in [
+            ("https://vaz.example.com", "https://vaz.example.com/"),
+            ("https://vaz.example.com/api", "https://vaz.example.com/"),
+            (
+                "https://vaz.example.com/api/v9/",
+                "https://vaz.example.com/",
+            ),
+            (
+                "https://vaz.example.com:8443/proxy/api/v8",
+                "https://vaz.example.com:8443/proxy",
+            ),
+            (
+                "https://vaz.example.com/vault",
+                "https://vaz.example.com/vault",
+            ),
+        ] {
+            assert_eq!(parse_base(given).unwrap().as_str(), want, "{given}");
+        }
+    }
+
+    #[test]
+    fn hosts() {
+        assert_eq!(host_for_url("vaz.example.com").unwrap(), "vaz.example.com");
+        assert_eq!(host_for_url("10.0.0.5").unwrap(), "10.0.0.5");
+        assert_eq!(host_for_url("fe80::1").unwrap(), "[fe80::1]");
+        assert_eq!(host_for_url("[::1]").unwrap(), "[::1]");
+        for bad in ["", "https://vaz", "vaz:443", "vaz/api", "user@vaz", "a b"] {
+            assert!(host_for_url(bad).is_err(), "{bad} accepted");
+        }
+    }
+}
