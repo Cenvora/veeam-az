@@ -16,15 +16,15 @@ One Rust core with Python and Go wrappers for the Veeam Backup for Microsoft Azu
 This project is an independent, open source client for the Veeam Backup for Microsoft Azure <a href="https://helpcenter.veeam.com/references/vbazure/9/rest/">REST API</a>. It is not affiliated with, endorsed by, or sponsored by Veeam Software.
 <!-- Summary -->
 
-> **1.0.** This repository replaces [veeam-az-python](https://github.com/Cenvora/veeam-az-python) and the separate Go SDK. The PyPI package keeps the name `veeam-az`; pin `veeam-az<1` to stay on the 0.x code. [DESIGN.md](DESIGN.md) explains why, and what changes in 1.0.
+> **1.1.** This repository replaces [veeam-az-python](https://github.com/Cenvora/veeam-az-python) and the separate Go SDK. The PyPI package keeps the name `veeam-az`, and 1.1 keeps the 0.x models and imports. [DESIGN.md](DESIGN.md) explains the design and lists what changed from 0.x.
 
 ## Why one core
 
 The HTTP client, login, token refresh, version negotiation and pagination are written once, in Rust. Each language wrapper is a thin layer over that core, so a new Veeam release means one change in one repository instead of one per language.
 
-| | veeam-az 0.4.2 (Python) | veeam-az 1.0 |
+| | veeam-az 0.4.2 (Python) | veeam-az 1.1 |
 | --- | --- | --- |
-| Installed, with dependencies | 16.1 MB, 3,484 files | 3.7 MB, 16 files |
+| Installed, with dependencies | 16.1 MB, 3,484 files | 11.9 MB, 187 files |
 | API versions | one generated package per version | one operation table for all versions |
 | Languages | Python | Python, Go, Rust |
 
@@ -34,7 +34,7 @@ The HTTP client, login, token refresh, version negotiation and pagination are wr
 | Go ≥1.25 | `github.com/Cenvora/veeam-az/go/vaz` | C ABI library loaded with purego (no cgo) |
 | Rust | `veeam-az-core` crate | native |
 
-[benchmarks/](benchmarks/README.md) compares 0.4.2 and 1.0 on startup, memory, latency and CPU.
+[benchmarks/](benchmarks/README.md) compares 0.4.2 and 1.1 on startup, memory, latency and CPU.
 
 ## Supported Versions
 
@@ -84,23 +84,26 @@ maturin develop            # builds the Rust core and installs the Python packag
 ### Python
 
 #### Create a client and connect
+The client keeps the 0.x API: build it, then `connect()` (or let the first call connect).
+
 ```python
 import asyncio
 from veeam_az import VeeamClient
 
 
 async def main():
-    vaz = await VeeamClient.connect(
+    vaz = VeeamClient(
         "https://vaz.example.com",
-        "administrator",
-        "SuperSecretPassword",
-        verify_tls=False,  # VBAZ ships a self-signed certificate
+        verify_ssl=False,  # VBAZ ships a self-signed certificate
+        username="administrator",
+        password="SuperSecretPassword",
     )
-    print(vaz.api_version)  # negotiated, e.g. "v9"
+    await vaz.connect()
+    print(vaz.api_version)  # negotiated, e.g. "9"
 
     # use the client...
 
-    await vaz.logout()
+    await vaz.close()
 
 
 asyncio.run(main())
@@ -109,11 +112,11 @@ asyncio.run(main())
 `VeeamClient` is also an async context manager that logs out on exit:
 
 ```python
-async with await VeeamClient.connect(base_url, username, password) as vaz:
+async with VeeamClient(base_url, username=username, password=password) as vaz:
     ...
 ```
 
-If you leave `api_version` unset, the client picks the newest version that both the server and this library speak. Pass `api_version="v8"` to pin one. Instead of `verify_tls=False`, you can trust the server's own certificate with `ca_pem="-----BEGIN CERTIFICATE-----..."`.
+If you leave `api_version` unset, the client picks the newest version that both the server and this library speak. Pass `api_version="8"` to pin one (`"v8"`, `"8.0"` and `"8.1"` work too, as in 0.x). `verify_ssl` takes `True`, `False`, a CA bundle path or an `ssl.SSLContext`, as in 0.x; `ca_pem="-----BEGIN CERTIFICATE-----..."` trusts a certificate given as text. Instead of a username and password you can pass an existing access token with `token=`; the client uses it as is and never refreshes it.
 
 #### Timeouts
 Every request times out after 30 seconds by default. Pass `timeout=` in seconds to change it.
@@ -125,13 +128,13 @@ The REST API has no endpoint that reports its supported versions. `detect_api_ve
 ```python
 from veeam_az import detect_api_version, detect_rest_api
 
-api_version = await detect_api_version("https://vaz.example.com", verify_tls=False)
+api_version = await detect_api_version("https://vaz.example.com", verify_ssl=False)
 ```
 
 If you don't know the port either, `detect_rest_api` finds both at once. VBAZ serves the REST API on 443 by default; pass `ports=` if yours was changed:
 
 ```python
-endpoint = await detect_rest_api("vaz.example.com", verify_tls=False)
+endpoint = await detect_rest_api("vaz.example.com", verify_ssl=False)
 if endpoint:
     print(endpoint.port, endpoint.api_version)  # e.g. 443 v9
     base_url = f"https://vaz.example.com{endpoint.base_url_suffix}"
@@ -150,27 +153,26 @@ supports("v9", "policy_create_policy", "body")  # True: it takes a request body
 ```
 
 #### Call an API endpoint
-Every operation is a method named after its operation ID in snake_case. Path parameters can be positional, and everything else is a keyword argument. Results are plain JSON (`dict` or `list`), exactly as the server sends them.
-
-```python
-about = await vaz.system_get_about()
-policy = await vaz.policy_get_policy("6f2c7b1e-...")
-sessions = await vaz.policy_start_policy("6f2c7b1e-...")
-```
-
-Generated stubs type every method, argument and result. Responses and request bodies are `TypedDict`s from `veeam_az.models`, and enums are string `Literal`s. A type checker such as [ty](https://github.com/astral-sh/ty) or pyright then catches a misspelt key, a wrong enum value or a bad body before the call is made. At runtime they are still plain dicts, so the typing costs nothing:
+Every operation is a method named after its operation ID in snake_case. Path parameters can be positional, and everything else is a keyword argument. Results are Pydantic models from `veeam_az.models`, with the same class, field and enum names as 0.x:
 
 ```python
 from veeam_az import models
 
-policies: list[models.Policy] = await vaz.policy_get_policies_all()
-new = models.NewPolicyFromClient(tenantId=..., serviceAccountId=..., regions=[...])  # a plain dict at runtime
+policy = await vaz.policy_get_policy("6f2c7b1e-...")  # models.Policy
+policies = await vaz.policy_get_policies_all()  # list[models.Policy]
+for policy in policies:
+    if policy.snapshot_status == models.JobStatus.ERROR:
+        print(policy.name, policy.next_execution_time)  # snake_case fields; datetimes and enums are parsed
 ```
 
-Keys keep the server's camelCase (`policy["nextExecutionTime"]`), and dates, UUIDs and enums stay strings, exactly as they arrive. You can also call any operation by name: `await vaz.call("Policy_GetPolicies", {"Limit": 50})`.
+Request bodies can be models or plain dicts. A field named after a Python builtin gets a trailing underscore (`list_`).
+
+Models accept and keep fields the spec doesn't list (`policy.additional_properties`, `policy["newField"]`), and enums accept values the spec doesn't list yet, so a newer server doesn't break parsing. If the server sends a value that contradicts the spec (a string where the spec says a number, say), that value is dropped to `None` with a warning instead of failing the whole call. `to_dict()` and `from_dict()` convert to and from the server's camelCase JSON. To skip the models, `call_raw("policy_get_policy", {"policyId": id})` and `call_all_raw(...)` return plain JSON.
+
+Code written for 0.x keeps working: `from veeam_az.v9.models import Policy`, `from veeam_az.v9.api.policy import policy_get_policies` with `await vaz.call(policy_get_policies.asyncio, ...)`, `vaz.api("policy")`, and `VeeamAuthenticationError` all resolve to the new classes. The one difference: a failed call raises (see Errors below) instead of returning an error model.
 
 #### Pagination
-List operations take `limit` and `offset` (sent as `Limit` and `Offset`) and return one page (`{"offset", "limit", "totalCount", "results"}`). Every paginated operation has an `_all` twin that follows the pages for you and returns the combined `results`:
+List operations take `offset` and `limit` (sent as `Offset` and `Limit`) and return one page (`models.PageOfPolicy` and the like, with `results` and `total_count`). Every paginated operation has an `_all` twin that follows the pages for you and returns the combined `results`:
 
 ```python
 page = await vaz.policy_get_policies(limit=50, offset=0)
@@ -208,14 +210,23 @@ if err != nil {
 }
 defer c.Logout(ctx)
 
-var policy struct{ ID, Name string }
-err = c.CallInto(ctx, vaz.OpPolicy_GetPolicy, vaz.Params{"policyId": id}, nil, &policy)
+// One typed method per operation, named after its operationId, returning structs from vaz/models.
+policy, err := c.Policy_GetPolicy(ctx, id) // *models.Policy
+fmt.Println(*policy.Name)
 
-policies, err := c.CallAll(ctx, vaz.OpPolicy_GetPolicies, nil)
+// Optional query parameters go in a <Name>Params struct.
+page, err := c.Policy_GetPolicies(ctx, &vaz.Policy_GetPoliciesParams{Limit: vaz.Ptr(int64(50))}) // *models.PageOfPolicy
+
+// <Name>All follows the pagination for you and returns every item.
+policies, err := c.Policy_GetPoliciesAll(ctx, nil) // []models.Policy
 
 // Find the port and API version without credentials (nil ports means 443).
 endpoint, err := vaz.DetectRESTAPI(ctx, "vaz.example.com", nil, vaz.ProbeOptions{InsecureSkipVerify: true})
 ```
+
+Each method's doc comment names the HTTP route and the first API version that has it; calling it against an older server returns a `not_in_version` error.
+
+Fields are pointers, so a field the server left out is `nil`. Date-time fields are `models.Time`, which embeds `time.Time`, reads timestamps with or without a zone, and keeps text it can't parse in `Raw`. When a server sends a value of the wrong type for a field, the call still succeeds: that field is left zero and `Config.OnSpecMismatch` is called, or a warning is logged with `log/slog` if it's nil. The untyped `Call`, `CallInto` and `CallAll` (`json.RawMessage`) take the same operations.
 
 Errors are `*vaz.Error` values. Each has a `Kind`: `api`, `auth`, `session`, `not_in_version`, `unsupported`, `transport` or `argument`. API errors also carry `Status` and `Code`.
 

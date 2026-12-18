@@ -45,11 +45,12 @@ async def make():
             return len(r.results)
 
         return vc, policies
-    vc = await VeeamClient.connect(BASE, "u", "p", api_version=VER, verify_tls=False)
+    vc = VeeamClient(BASE, VER, verify_ssl=False, username="u", password="p")
+    await vc.connect()
 
     async def policies():
-        r = await vc.policy_get_policies(limit=200, offset=0)
-        return len(r["results"])
+        r = await vc.policy_get_policies(limit=200, offset=0)  # models.PageOfPolicy
+        return len(r.results)
 
     return vc, policies
 

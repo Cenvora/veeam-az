@@ -14,6 +14,7 @@ fn cfg(uri: &str, version: Option<&str>) -> Config {
         base_url: uri.to_string(),
         username: "svc_account".to_string(),
         password: "s3cret".to_string(),
+        token: None,
         api_version: version.map(str::to_string),
         verify_tls: false,
         ca_pem: None,

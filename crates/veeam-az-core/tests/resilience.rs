@@ -20,6 +20,7 @@ fn cfg(uri: &str, timeout_secs: f64) -> Config {
         base_url: uri.to_string(),
         username: "svc_account".to_string(),
         password: "s3cret".to_string(),
+        token: None,
         api_version: Some("v8".to_string()),
         verify_tls: false,
         ca_pem: None,
@@ -45,6 +46,7 @@ fn probe(timeout_secs: f64) -> ProbeOptions {
         verify_tls: false,
         ca_pem: None,
         timeout_secs,
+        versions: None,
     }
 }
 

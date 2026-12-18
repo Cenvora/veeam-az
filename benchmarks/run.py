@@ -23,13 +23,8 @@ def free_port():
         return s.getsockname()[1]
 
 
-def tree(p):
-    files = [f for f in Path(p).rglob("*") if f.is_file()]
-    return sum(f.stat().st_size for f in files) / 2**20, len(files)
-
-
 def dist_deps_size(py):
-    """Size and file count of the old SDK's whole install (package + its dependencies)."""
+    """Size, file count and distribution count of an SDK's whole install (package + its dependencies)."""
     code = (
         "import importlib.metadata as m,pathlib,re\n"
         "seen=set();todo=['veeam-az'];size=0;n=0\n"
@@ -84,10 +79,11 @@ def med(sdk, mode, key):
 
 
 old_size, old_files, old_dists = dist_deps_size(OLD_PY)
-new_size, new_files = tree(NEW_PKG)
+new_size, new_files, new_dists = dist_deps_size(NEW_PY)
 rows = [
     ("Install size, package + deps (MB)", old_size, new_size, "{:.1f}"),
     ("Installed files", old_files, new_files, "{:,.0f}"),
+    ("Distributions", old_dists, new_dists, "{:.0f}"),
     ("Import time (ms)", med("old", "startup", "import_s") * 1e3, med("new", "startup", "import_s") * 1e3, "{:.0f}"),
     (
         "Process start to first result (ms)",
@@ -115,8 +111,8 @@ rows = [
     ),
     ("CPU per call (ms)", med("old", "full", "cpu_ms_per_call"), med("new", "full", "cpu_ms_per_call"), "{:.2f}"),
 ]
-print(f"Median of {RUNS} fresh-process runs each; old dependency closure = {old_dists} distributions.\n")
-print("| Metric | veeam-az 0.4.2 | veeam-az 1.0 (Rust core) | Change |")
+print(f"Median of {RUNS} fresh-process runs each.\n")
+print("| Metric | veeam-az 0.4.2 | veeam-az 1.1 (Rust core) | Change |")
 print("|---|---:|---:|---:|")
 higher_better = ("calls/s",)
 for name, o, n, fmt in rows:

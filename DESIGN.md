@@ -9,11 +9,11 @@ The old SDKs were generated separately for each language and API version.
 
 Here, auth, version negotiation, pagination, error mapping and the operation table live once in Rust. The wrappers only translate types.
 
-| | Old Python wheel | This prototype |
+| | Old Python package | 1.1 |
 |---|---|---|
-| Native code | none (all generated Python) | one native extension module |
-| Installed | 16.1 MB, 3,484 files | 3.7 MB, 16 files |
-| Go side | separate SDK | 3.2 MB library and about 330 lines of Go |
+| Native code | none (all generated Python) | one extension module |
+| Installed files, with dependencies | 3,484 | 187 (Pydantic included) |
+| Go side | separate SDK | one shared library and a thin purego wrapper |
 
 ## Layout
 
@@ -31,10 +31,11 @@ go/vaz                      Client over purego; operations.go (generated Op* con
 ## Key decisions
 
 - **One merged operation table, not one client per version.** Each operation records the API versions that have it, and each query parameter records the version that added it. When a call names an operation or parameter the connected server doesn't support, it fails with `NotInVersion` before any request is sent.
-- **Generic JSON calls instead of generated models.** A call is `call(operation, params, body)` and returns the server's JSON. This is what keeps the package small and a new VBAZ release to one spec file. Types come from generated stubs (Python: `_api.pyi` plus `models.pyi`, a `TypedDict` for every schema, merged across all spec versions) and constants (Go). The TypedDicts exist only for type checkers; `models.py` maps each name to `dict` or `str` at runtime, so importing them costs nothing.
-- **Version negotiation.** If `api_version` isn't set, the client probes `GET /api/vN/system/about` for each known version (2xx, 401 or 403 means the version is served) and picks the newest version that both sides know.
+- **Generic calls, generated models.** The core makes every call as `call(operation, params, body)` and returns the server's JSON, so a new VBAZ release is still one spec file. The wrappers parse that JSON into generated types: Pydantic v2 models in Python (`veeam_az.models`, with the 0.x class, field and enum names, merged across all spec versions) and structs in Go (`go/vaz/models`). Both are lenient: unknown fields are kept, unknown enum values are accepted, and a value that contradicts the spec is dropped with a warning instead of failing the call. `call_raw` and `call_all_raw` return the JSON unparsed.
+- **Version negotiation.** If `api_version` isn't set, the client probes `GET /api/vN/system/about` for each known version (2xx, 401 or 403 means the version is served) and picks the newest version that both sides know. Python spells versions as 0.x did (`"8"`, `"9"`); the Rust core and Go use `"v8"`, `"v9"`, and both accept either spelling.
 - **Paths that move.** v8 and v9 share every path apart from the `/api/vN` prefix. If a later version moves an operation, the table keeps the older paths per version and the core sends each call to the path the connected version uses. Parameters that a later version drops stay optional in the stubs.
-- **Auth.** `POST /api/oauth2/token` with a form body (refresh grant first, then the password grant); logout is `DELETE /api/oauth2/token`.
+- **Pagination.** Pages carry `results`, `totalCount` and the `limit` the server applied; the `_all` variants stop on a short page or once `totalCount` is reached.
+- **Auth.** `POST /api/oauth2/token` with a form body (refresh grant first, then the password grant); logout is `DELETE /api/oauth2/token`. A caller can also pass an existing access token, which is used as is and never refreshed.
 - **Errors.** Five categories, identical in all three languages:
   - `Api` (with status and Veeam `errorCode`)
   - `Auth`
@@ -53,13 +54,14 @@ go/vaz                      Client over purego; operations.go (generated Op* con
 - Go users need the native library, which each GitHub release attaches per platform. A `go:embed` of every platform's library (zero setup, a bigger module) is still an option for later.
 - Token refresh is implemented but only exercised by the mock tests, not by a real VBAZ server yet.
 
-## Migration (breaking: 1.0)
+## Migration from 0.x (1.1)
 
-- Responses are dicts and lists, not attrs model objects. Code like `policy.name` becomes `policy["name"]`. The stubs type them as `TypedDict`s (`veeam_az.models`), so a type checker still knows every key; dates, UUIDs and enums stay strings.
-- Errors are raised (`ApiError`, `AuthError`, ...) instead of being returned as an error model, and there is no `UNSET`: a missing optional key is simply absent.
-- Method names follow the spec's operationId in snake_case. The old `vc.call(vc.api("policy").policy_get_policies, limit=50)` call becomes `await vaz.policy_get_policies(limit=50)`.
-- The Home Assistant integrations must pin `veeam-az>=1.0,<2` and update their coordinator code in the same release.
+1.1 keeps the 0.x API wherever it can, so most 0.x code runs unchanged:
 
-## Repositories
+- Results are models again: `policy.snapshot_status`, `models.Policy`, `JobStatus.SUCCESS`. Fields are snake_case, and dates and enums are parsed as in 0.x.
+- The 0.x import paths still work: `veeam_az.v9.models`, `veeam_az.v9.api.policy` (call `policy_get_policies.asyncio` through `vaz.call(...)`), `veeam_az.v9.errors.UnexpectedStatus` (now `ApiError`), and `veeam_az.v9.types.UNSET`, which is now `None`.
+- `VeeamClient(host, api_version, verify_ssl, username=..., password=..., token=..., timeout=...)` and `await client.connect()` work as before; `api_version` accepts the 0.x spellings (`"8"`, `"v8.1"`, `"9.0"`) and `host` may be a bare name or IPv6 address. Leaving `api_version` unset now negotiates the newest version both sides speak.
+- Errors are raised (`ApiError`, `AuthError`, ...) instead of being returned as an error model. `VeeamAuthenticationError` is an alias for `AuthError`.
+- Every operation is also a method in snake_case (`await vaz.policy_get_policies(limit=50)`), which is the recommended style for new code.
 
-The plan is to reuse the original names for the unified SDKs (`Cenvora/veeam-br`, `veeam-365`, `veeam-one`, `veeam-spc` and `veeam-az`, all built the same way). The existing language-specific repos keep their `-python` and `-go` names and are archived once 1.0 ships. The PyPI package keeps the name `veeam-az`.
+The language-specific repos keep their `-python` and `-go` names and are archived. The PyPI package keeps the name `veeam-az`.
